@@ -50,6 +50,34 @@ class McpWireTests(unittest.TestCase):
         self.assertEqual(r[4]["error"]["code"], -32601)
 
 
+class DocToolsMcpTests(unittest.TestCase):
+    def call(self, name, args):
+        from foreman import mcp_server
+        return mcp_server.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": name, "arguments": args}})["result"]
+
+    def test_document_tools_are_registered_and_guard_inputs(self):
+        self.assertIn("document_ingest", TOOLS)
+        self.assertIn("document_check", TOOLS)
+        r = self.call("document_ingest", {"kind": "spec", "text": "Warranty: minimum 24 months\nFrequency: 60 Hz"})
+        self.assertFalse(r["isError"])
+        self.assertIn("text", r["structuredContent"])
+        self.assertTrue(self.call("document_ingest", {"kind": "nope", "text": "x"})["isError"])
+        self.assertTrue(self.call("document_check", {"spec_pdf_base64": "!!", "datasheet_text": "x"})["isError"])
+        import base64
+        notpdf = base64.b64encode(b"hello").decode()
+        self.assertIn("PDF", self.call("document_check", {"spec_pdf_base64": notpdf, "datasheet_text": "x"})["structuredContent"]["error"])
+        big = base64.b64encode(b"%PDF" + b"0" * (12 * 1024 * 1024 + 1)).decode()
+        self.assertIn("12 MB", self.call("document_ingest", {"kind": "spec", "pdf_base64": big})["structuredContent"]["error"])
+
+    def test_document_check_returns_envelope(self):
+        r = self.call("document_check", {"spec_text": "Warranty: minimum 24 months\nWeight: not more than 1.5 kg",
+                                         "datasheet_text": "Warranty: 12 months\nWeight: 1.3 kg", "mode": "switchgear"})
+        self.assertFalse(r["isError"])
+        self.assertEqual(validate_envelope(r["structuredContent"]), [])
+        st = {x["requirement"]: x["status"] for x in r["structuredContent"]["result"]["requirements"]}
+        self.assertEqual(st["Warranty"], "deviate")
+
+
 # ------------------------------------------------------------------ vendor discovery
 PAGE = {
     "https://acme-boards.example/ul891": "Acme Boards\nWe build dead-front switchboards listed to UL 891 in Ohio.\nRatings through 4000 A.\n© 2026 Acme Boards, all rights reserved UL 891 switchboard",

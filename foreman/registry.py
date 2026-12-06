@@ -49,6 +49,22 @@ def _schedule_risk(a):
                              extra_pos=a.get("extra_pos"), n_sims=int(a.get("runs", 2000)), seed=int(a.get("seed", 7)))
 
 
+def _document_ingest(a):
+    from . import doc_tools
+    out = doc_tools.document_ingest(a)
+    if "error" in out:
+        raise ValueError(out["error"])
+    return out
+
+
+def _document_check(a):
+    from . import doc_tools
+    out = doc_tools.document_check(a)
+    if "error" in out and "schema" not in out:
+        raise ValueError(out["error"])
+    return out
+
+
 TOOLS: Dict[str, Dict[str, Any]] = {
     "spec_compliance": {
         "description": "Check a supplier submittal against a spec line by line. Returns comply/deviate/missing/unclear per requirement, citing both documents.",
@@ -98,6 +114,18 @@ TOOLS: Dict[str, Dict[str, Any]] = {
             "urls": {"type": "array", "items": STR, "description": "pages to evaluate instead of searching"},
             "max_results": {"type": "integer"}}},
         "fn": _vendor_discovery},
+    "document_ingest": {
+        "description": "Turn a spec, datasheet or bid (inline text or base64 PDF, 12 MB max) into the plain 'label: value' text the specialists read, with an ingestion report. Never opens caller paths.",
+        "schema": {"type": "object", "required": ["kind"], "properties": {
+            "kind": {"type": "string", "enum": ["spec", "datasheet", "bid"]}, "text": STR,
+            "pdf_base64": {**STR, "description": "base64 of a PDF, up to 12 MB"}, "vendor": STR}},
+        "fn": _document_ingest},
+    "document_check": {
+        "description": "Check a datasheet against a spec, each given as inline text or base64 PDF. Returns the foreman.v1 spec_compliance envelope. mode generic needs no vocabulary; switchgear uses the electrical vocabulary.",
+        "schema": {"type": "object", "properties": {
+            "spec_text": STR, "spec_pdf_base64": STR, "datasheet_text": STR, "datasheet_pdf_base64": STR, "vendor": STR,
+            "mode": {"type": "string", "enum": ["generic", "switchgear"]}}},
+        "fn": _document_check},
     "schedule_risk": {
         "description": "Schedule-driven delivery risk: from the task dependency network and vendor slip history, which POs drive the project finish, and the chance of missing the deadline (seeded Monte Carlo).",
         "schema": {"type": "object", "required": ["tasks_csv", "pos_csv", "history_csv", "as_of", "deadline"], "properties": {
