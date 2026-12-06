@@ -366,7 +366,7 @@ text(s, 5.2, 4.9, 4.05, 1.4,
      "Live dashboard, same run: the memo above, the approval gate below. Every risk on the page opens to its source line; the gate is the only step that cannot be undone.",
      size=11, color=DIM, line_spacing=1.25)
 notes = [
-    "Quote says 38 weeks. This vendor's own history says 38.7 typical and 44.7 at p90, so p90 arrival (2027-10-16) is after the 2027-09-15 need-by date.",
+    "Quote says 38 weeks. This vendor's own history says 38.7 typical and 46.2 at p90, so p90 arrival (2027-10-26) is 41 days after the 2027-09-15 need-by date.",
     "The award itself carries a 75% chance of arriving late.",
     "Missing evidence is shown as missing: no financials for Voltara, no warranty line in its submittal.",
     "Confidence 0.60, and the memo says why.",
