@@ -54,7 +54,7 @@ def document_ingest(args: Dict[str, Any]) -> Dict[str, Any]:
         if err:
             return {"error": err.replace("give text", "give text").replace("pdf_base64 is", "pdf_base64 is")}
         res = ingest_file(path, kind, args.get("vendor"))
-        return {"text": res.get("text", ""), "method": res.get("method"), "kind": kind, "report": res.get("report", {})}
+        return {"text": res.get("text", ""), "raw_text": res.get("raw", ""), "method": res.get("method"), "kind": kind, "report": res.get("report", {})}
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

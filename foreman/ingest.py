@@ -565,6 +565,17 @@ def ingest_file(path: str, kind: str = "datasheet", vendor: Optional[str] = None
     res["method"] = method
     res["kind"] = kind
     res["raw"] = raw
+    if kind != "bid" and not path.lower().endswith(".pdf"):
+        # the vocabulary path drops lines it cannot turn into 'label: value'; say which ones instead of hiding them
+        have = res.get("text", "").lower()
+        lost = []
+        for i, t in enumerate(raw.splitlines(), start=1):
+            toks = re.findall(r"\d+(?:\.\d+)?|[A-Za-z]{4,}", t.lower())
+            if t.strip() and toks and not all(w in have for w in toks):
+                lost.append({"line": i, "text": t.strip()})
+        res.setdefault("report", {})["not_converted_lines"] = lost[:50]
+        if lost:
+            res["report"]["warning"] = f"{len(lost)} line(s) were not converted to 'label: value' and are not in `text`; see raw_text"
     return res
 
 

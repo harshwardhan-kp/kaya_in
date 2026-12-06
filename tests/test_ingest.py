@@ -95,3 +95,21 @@ class LlmCompareTests(unittest.TestCase):
         from foreman import align
         out = align.run("PART 2\nA. Rated short-circuit current shall be minimum 65 kA.\n", "Short-circuit current 100 kA\n", conf_cap=0.55)
         self.assertTrue(all(r["confidence"] <= 0.55 for r in out["result"]["requirements"]))
+
+
+class DocToolsInlineText(unittest.TestCase):
+    def test_unconverted_lines_are_reported_not_dropped(self):
+        from foreman import doc_tools
+        r = doc_tools.document_ingest({"kind": "datasheet", "text": "Voltage 480 V\nBus copper\nEnclosure: NEMA 3R"})
+        self.assertIn("Voltage 480 V", r["raw_text"])
+        lost = [x["text"] for x in r["report"]["not_converted_lines"]]
+        self.assertIn("Voltage 480 V", lost)
+        self.assertIn("warning", r["report"])
+
+    def test_separate_sentences_on_separate_lines_stay_separate(self):
+        from foreman import doc_tools
+        spec = "Switchboard shall be UL 891 listed.\nWarranty shall be five years.\nEnclosure shall be NEMA 3R.\n"
+        d = doc_tools.document_check({"spec_text": spec, "datasheet_text": "UL 891 listed switchboard.\nEnclosure NEMA 3R.\n"})
+        reqs = [r["requirement"] for r in d["result"]["requirements"]]
+        self.assertEqual(len(reqs), 3)
+        self.assertTrue(any("Warranty" in r for r in reqs))

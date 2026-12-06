@@ -1,0 +1,2925 @@
+{
+ "summary": {
+  "spec_compliance": {
+   "pipeline": {
+    "dev": {
+     "deviate": {
+      "tp": 3,
+      "fp": 3,
+      "fn": 6,
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "precision_gold_only": 0.6
+     },
+     "missing": {
+      "tp": 16,
+      "fp": 8,
+      "fn": 11,
+      "precision": 0.6666666666666666,
+      "recall": 0.5925925925925926,
+      "precision_gold_only": 0.8
+     },
+     "status_accuracy": {
+      "n": 61,
+      "correct": 32
+     },
+     "gold_items": 70,
+     "extra_system_findings": 23
+    },
+    "seen": {
+     "deviate": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": null,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 9,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "status_accuracy": {
+      "n": 22,
+      "correct": 0
+     },
+     "gold_items": 22,
+     "extra_system_findings": 6
+    },
+    "heldout": {
+     "deviate": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 14,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "status_accuracy": {
+      "n": 23,
+      "correct": 0
+     },
+     "gold_items": 23,
+     "extra_system_findings": 8
+    },
+    "all": {
+     "deviate": {
+      "tp": 3,
+      "fp": 3,
+      "fn": 9,
+      "precision": 0.5,
+      "recall": 0.25,
+      "precision_gold_only": 0.6
+     },
+     "missing": {
+      "tp": 16,
+      "fp": 11,
+      "fn": 34,
+      "precision": 0.5925925925925926,
+      "recall": 0.32,
+      "precision_gold_only": 0.8
+     },
+     "status_accuracy": {
+      "n": 106,
+      "correct": 32
+     },
+     "gold_items": 115,
+     "extra_system_findings": 37
+    },
+    "extra_findings": {
+     "dev": 23,
+     "seen": 6,
+     "heldout": 8
+    }
+   },
+   "generic": {
+    "dev": {
+     "deviate": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 9,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": 0.0
+     },
+     "missing": {
+      "tp": 7,
+      "fp": 267,
+      "fn": 20,
+      "precision": 0.025547445255474453,
+      "recall": 0.25925925925925924,
+      "precision_gold_only": 0.5384615384615384
+     },
+     "status_accuracy": {
+      "n": 61,
+      "correct": 12
+     },
+     "gold_items": 70,
+     "extra_system_findings": 1155
+    },
+    "seen": {
+     "deviate": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 3,
+      "fp": 60,
+      "fn": 6,
+      "precision": 0.047619047619047616,
+      "recall": 0.3333333333333333,
+      "precision_gold_only": 0.6
+     },
+     "status_accuracy": {
+      "n": 22,
+      "correct": 6
+     },
+     "gold_items": 22,
+     "extra_system_findings": 278
+    },
+    "heldout": {
+     "deviate": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 6,
+      "fp": 78,
+      "fn": 8,
+      "precision": 0.07142857142857142,
+      "recall": 0.42857142857142855,
+      "precision_gold_only": 0.6
+     },
+     "status_accuracy": {
+      "n": 23,
+      "correct": 7
+     },
+     "gold_items": 23,
+     "extra_system_findings": 288
+    },
+    "all": {
+     "deviate": {
+      "tp": 0,
+      "fp": 8,
+      "fn": 12,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": 0.0
+     },
+     "missing": {
+      "tp": 16,
+      "fp": 405,
+      "fn": 34,
+      "precision": 0.03800475059382423,
+      "recall": 0.32,
+      "precision_gold_only": 0.5714285714285714
+     },
+     "status_accuracy": {
+      "n": 106,
+      "correct": 25
+     },
+     "gold_items": 115,
+     "extra_system_findings": 1721
+    },
+    "extra_findings": {
+     "dev": 1155,
+     "seen": 278,
+     "heldout": 288
+    }
+   },
+   "raw": {
+    "dev": {
+     "deviate": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 9,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 3,
+      "fp": 810,
+      "fn": 24,
+      "precision": 0.0036900369003690036,
+      "recall": 0.1111111111111111,
+      "precision_gold_only": 0.1875
+     },
+     "status_accuracy": {
+      "n": 61,
+      "correct": 3
+     },
+     "gold_items": 70,
+     "extra_system_findings": 803
+    },
+    "seen": {
+     "deviate": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 0,
+      "fp": 167,
+      "fn": 9,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "status_accuracy": {
+      "n": 22,
+      "correct": 0
+     },
+     "gold_items": 22,
+     "extra_system_findings": 182
+    },
+    "heldout": {
+     "deviate": {
+      "tp": 0,
+      "fp": 15,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 0,
+      "fp": 298,
+      "fn": 14,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "status_accuracy": {
+      "n": 23,
+      "correct": 0
+     },
+     "gold_items": 23,
+     "extra_system_findings": 363
+    },
+    "all": {
+     "deviate": {
+      "tp": 0,
+      "fp": 20,
+      "fn": 12,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 3,
+      "fp": 1275,
+      "fn": 47,
+      "precision": 0.002347417840375587,
+      "recall": 0.06,
+      "precision_gold_only": 0.1875
+     },
+     "status_accuracy": {
+      "n": 106,
+      "correct": 3
+     },
+     "gold_items": 115,
+     "extra_system_findings": 1348
+    },
+    "extra_findings": {
+     "dev": 803,
+     "seen": 182,
+     "heldout": 363
+    }
+   }
+  },
+  "bid_leveling": {
+   "pipeline": {
+    "dev": {
+     "excluded": {
+      "tp": 22,
+      "fp": 12,
+      "fn": 1,
+      "precision": 0.6470588235294118,
+      "recall": 0.9565217391304348
+     },
+     "not_addressed": {
+      "tp": 14,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.7368421052631579,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 54,
+      "correct": 37
+     },
+     "gold_items": 54
+    },
+    "seen": {
+     "excluded": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null
+     },
+     "not_addressed": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null
+     },
+     "status_accuracy": {
+      "n": 0,
+      "correct": 0
+     },
+     "gold_items": 0
+    },
+    "heldout": {
+     "excluded": {
+      "tp": 1,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.2,
+      "recall": 0.3333333333333333
+     },
+     "not_addressed": {
+      "tp": 4,
+      "fp": 9,
+      "fn": 0,
+      "precision": 0.3076923076923077,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 18,
+      "correct": 5
+     },
+     "gold_items": 18
+    },
+    "all": {
+     "excluded": {
+      "tp": 23,
+      "fp": 16,
+      "fn": 3,
+      "precision": 0.5897435897435898,
+      "recall": 0.8846153846153846
+     },
+     "not_addressed": {
+      "tp": 18,
+      "fp": 14,
+      "fn": 0,
+      "precision": 0.5625,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 72,
+      "correct": 42
+     },
+     "gold_items": 72
+    }
+   },
+   "raw": {
+    "dev": {
+     "excluded": {
+      "tp": 5,
+      "fp": 2,
+      "fn": 18,
+      "precision": 0.7142857142857143,
+      "recall": 0.21739130434782608
+     },
+     "not_addressed": {
+      "tp": 14,
+      "fp": 33,
+      "fn": 0,
+      "precision": 0.2978723404255319,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 54,
+      "correct": 19
+     },
+     "gold_items": 54
+    },
+    "seen": {
+     "excluded": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null
+     },
+     "not_addressed": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null
+     },
+     "status_accuracy": {
+      "n": 0,
+      "correct": 0
+     },
+     "gold_items": 0
+    },
+    "heldout": {
+     "excluded": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": null,
+      "recall": 0.0
+     },
+     "not_addressed": {
+      "tp": 4,
+      "fp": 14,
+      "fn": 0,
+      "precision": 0.2222222222222222,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 18,
+      "correct": 4
+     },
+     "gold_items": 18
+    },
+    "all": {
+     "excluded": {
+      "tp": 5,
+      "fp": 2,
+      "fn": 21,
+      "precision": 0.7142857142857143,
+      "recall": 0.19230769230769232
+     },
+     "not_addressed": {
+      "tp": 18,
+      "fp": 47,
+      "fn": 0,
+      "precision": 0.27692307692307694,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 72,
+      "correct": 23
+     },
+     "gold_items": 72
+    }
+   }
+  },
+  "cases": {
+   "spec_pairs": 16,
+   "spec_items": 115,
+   "bids": 8,
+   "bid_items": 72
+  },
+  "confidence_bins_generic_uncapped": {
+   "dev": {
+    "0.0-0.5": {
+     "n": 54,
+     "correct": 13
+    },
+    "0.5-0.7": {
+     "n": 5,
+     "correct": 1
+    },
+    "0.7-1.0": {
+     "n": 8,
+     "correct": 5
+    }
+   },
+   "seen": {
+    "0.0-0.5": {
+     "n": 11,
+     "correct": 0
+    },
+    "0.5-0.7": {
+     "n": 3,
+     "correct": 3
+    },
+    "0.7-1.0": {
+     "n": 3,
+     "correct": 3
+    }
+   },
+   "heldout": {
+    "0.0-0.5": {
+     "n": 13,
+     "correct": 2
+    },
+    "0.5-0.7": {
+     "n": 7,
+     "correct": 4
+    },
+    "0.7-1.0": {
+     "n": 1,
+     "correct": 1
+    }
+   }
+  },
+  "confidence_cap": {
+   "cap": 0.55,
+   "rows_at_or_above_0.7_uncapped": 12,
+   "rows_at_or_above_0.7_capped": 0
+  }
+ },
+ "detail": {
+  "spec_compliance": [
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "voltage 480Y/277 or 208Y/120",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "indoor enclosure Type 1",
+    "gold": "deviate",
+    "system": "deviate"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "bus material copper",
+    "gold": "deviate",
+    "system": "deviate"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "bus plating silver",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "warranty six years",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "comply with NEMA PB 2",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "factory certified 30 cycle rating",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "communications Modbus/SCADA",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "voltage 480Y/277 or 208Y/120",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "indoor enclosure Type 1",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "bus material copper",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "bus plating silver",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "warranty six years",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "comply with NEMA PB 2",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "factory certified 30 cycle rating",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "communications Modbus/SCADA",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "voltage 480Y/277 or 208Y/120",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "indoor enclosure Type 1",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "bus material copper",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "bus plating silver",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "warranty six years",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "comply with NEMA PB 2",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "factory certified 30 cycle rating",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "communications Modbus/SCADA",
+    "gold": "unclear",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "system 480/277 or 208/120",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "60 Hz",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "bus insulated copper",
+    "gold": "deviate",
+    "system": "deviate"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "current density 1000 A/in2",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "MODBUS to BACnet meter gateway",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "future spaces 15 percent",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "system 480/277 or 208/120",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "60 Hz",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "bus insulated copper",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "current density 1000 A/in2",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "MODBUS to BACnet meter gateway",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "future spaces 15 percent",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "system 480/277 or 208/120",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "60 Hz",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "bus insulated copper",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "current density 1000 A/in2",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "MODBUS to BACnet meter gateway",
+    "gold": "unclear",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "future spaces 15 percent",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "fuel Grade DF-2",
+    "gold": "unclear",
+    "system": "deviate"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "engine speed 1800 rpm",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "permanent magnet excitation",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "warranty five years",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "EPA Tier (latest)",
+    "gold": "unclear",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "sound 85 dBA or less",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "UL 2200",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "steady-state voltage band 1 percent",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "168 hours run time prototype test",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "fuel Grade DF-2",
+    "gold": "comply",
+    "system": "deviate"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "engine speed 1800 rpm",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "permanent magnet excitation",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "warranty five years",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "EPA Tier (latest)",
+    "gold": "unclear",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "sound 85 dBA or less",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "UL 2200",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "steady-state voltage band 1 percent",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "168 hours run time prototype test",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "60 cycle",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "acceptable manufacturers Caterpillar, Cummins",
+    "gold": "deviate",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "60 cycle",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "acceptable manufacturers Caterpillar, Cummins",
+    "gold": "deviate",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "AHRI 550/590",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "UL 465",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "ASME Section VIII",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "ASHRAE 15",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "ASHRAE 90.1",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "hermetically sealed squirrel cage motor",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "carbon rupture disc on evaporator",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "circulator 125 psi 225 F",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "single stage end-suction",
+    "gold": "deviate",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "drip-proof motors",
+    "gold": "deviate",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "mechanical shaft seals",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "UL 778",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "ASME stamped tank 125 psi",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "stainless steel fitted, iron body",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "copper wound",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "55 degree C rating",
+    "gold": "deviate",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "1 inch drain valve with sampler",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "FR-3 oil",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "lifting lugs",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "nitrogen blanket",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "dial-type thermometer",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "3 phase pad-mount",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "UL 795",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "ASHRAE 90.1",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "one-year warranty",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "ASME relief valve",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "2-inch fiberglass insulation",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "stack thermometer",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "5 sq ft heating surface per horsepower",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "AHRI 340/360",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ARI 270",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 33",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 15",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 90.1",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "NFPA 90A",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "UL 1995",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "UL 508C",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "NEMA ICS 7",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "NFPA 70",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "power factor 96%",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "efficiency 96% at 60 Hz",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "short-circuit withstand kA",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "carrier frequency 0.5-15 kHz",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "input frequency tolerance +-3%",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "6-pulse for 200hp and less",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "(no gold item) System voltage: 600 V",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "(no gold item) System voltage: 600 V",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "(no gold item) System voltage: 600 V",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "(no gold item) Voltage regulation: 10 percent",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "(no gold item) Frequency: 500 Hz",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "(no gold item) Sound level: 25 dB",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "(no gold item) Fuel: diesel",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "(no gold item) Voltage regulation: 10 percent",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "(no gold item) Frequency: 500 Hz",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "(no gold item) Sound level: 25 dB",
+    "gold": "-",
+    "system": "deviate"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "(no gold item) Fuel: diesel",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) Listing / standard: IEEE 100",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) Fuel: diesel",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) Engine speed: no more than 1800 RPM",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) Voltage regulation: plus or minus 2%",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) System voltage: 208 VAC",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) System voltage: 480 VAC",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) Listing / standard: IEEE 100",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) Fuel: diesel",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) Engine speed: no more than 1800 RPM",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) Voltage regulation: plus or minus 2%",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) System voltage: 208 VAC",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) System voltage: 480 VAC",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "(no gold item) Enclosure type: Type 1",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "(no gold item) Listing / standard: UL 465",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "(no gold item) Sound level: 78 dbA",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "(no gold item) System voltage: 550/590 V",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "(no gold item) Warranty: one-year",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "(no gold item) Listing / standard: UL 778",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "(no gold item) Warranty: minimum one-year warranty from date of Substantial Completio",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "(no gold item) Communications: BACnet",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "(no gold item) System voltage: 340/360 V",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "(no gold item) System voltage: 600 V",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "(no gold item) Listing / standard: IEEE 519",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "(no gold item) Frequency: 60 Hz",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "(no gold item) Frequency: 120 Hz",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "(no gold item) Frequency: 10,000 Hz",
+    "gold": "-",
+    "system": "unclear"
+   }
+  ],
+  "bid_leveling": [
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S1",
+    "gold": "included",
+    "system": "included"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S2",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S3",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S4",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S6",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S7",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S8",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S9",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S1",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S2",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S3",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S4",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S5",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S6",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S9",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S1",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S2",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S3",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S4",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S5",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S6",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S7",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S9",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "WPI",
+    "scope": "S1",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "WPI",
+    "scope": "S2",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "WPI",
+    "scope": "S3",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "WPI",
+    "scope": "S4",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "WPI",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "WPI",
+    "scope": "S6",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "WPI",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "WPI",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "WPI",
+    "scope": "S9",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsHolland",
+    "scope": "S1",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsHolland",
+    "scope": "S2",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsHolland",
+    "scope": "S3",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsHolland",
+    "scope": "S4",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsHolland",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsHolland",
+    "scope": "S6",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsHolland",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsHolland",
+    "scope": "S8",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsHolland",
+    "scope": "S9",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsEcorse",
+    "scope": "S1",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsEcorse",
+    "scope": "S2",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsEcorse",
+    "scope": "S3",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsEcorse",
+    "scope": "S4",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsEcorse",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsEcorse",
+    "scope": "S6",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsEcorse",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsEcorse",
+    "scope": "S8",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "CumminsEcorse",
+    "scope": "S9",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S1",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S2",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S3",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S4",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S6",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S9",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S1",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S2",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S3",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S4",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S6",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S9",
+    "gold": "included",
+    "system": "excluded"
+   }
+  ],
+  "spec_generic": [
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "voltage 480Y/277 or 208Y/120",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "indoor enclosure Type 1",
+    "gold": "deviate",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "bus material copper",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "bus plating silver",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "warranty six years",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "comply with NEMA PB 2",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "factory certified 30 cycle rating",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "communications Modbus/SCADA",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "voltage 480Y/277 or 208Y/120",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "indoor enclosure Type 1",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "bus material copper",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "bus plating silver",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "warranty six years",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "comply with NEMA PB 2",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "factory certified 30 cycle rating",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "communications Modbus/SCADA",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "voltage 480Y/277 or 208Y/120",
+    "gold": "unclear",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "indoor enclosure Type 1",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "bus material copper",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "bus plating silver",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "warranty six years",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "comply with NEMA PB 2",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "factory certified 30 cycle rating",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "communications Modbus/SCADA",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "system 480/277 or 208/120",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "60 Hz",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "bus insulated copper",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "current density 1000 A/in2",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "MODBUS to BACnet meter gateway",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "future spaces 15 percent",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "system 480/277 or 208/120",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "60 Hz",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "bus insulated copper",
+    "gold": "comply",
+    "system": "deviate"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "current density 1000 A/in2",
+    "gold": "missing",
+    "system": "deviate"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "MODBUS to BACnet meter gateway",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "future spaces 15 percent",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "system 480/277 or 208/120",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "60 Hz",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "bus insulated copper",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "current density 1000 A/in2",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "MODBUS to BACnet meter gateway",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "future spaces 15 percent",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "fuel Grade DF-2",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "engine speed 1800 rpm",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "permanent magnet excitation",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "warranty five years",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "EPA Tier (latest)",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "sound 85 dBA or less",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "UL 2200",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "steady-state voltage band 1 percent",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "168 hours run time prototype test",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "fuel Grade DF-2",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "engine speed 1800 rpm",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "permanent magnet excitation",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "warranty five years",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "EPA Tier (latest)",
+    "gold": "unclear",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "sound 85 dBA or less",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "UL 2200",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "steady-state voltage band 1 percent",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "168 hours run time prototype test",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "60 cycle",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "acceptable manufacturers Caterpillar, Cummins",
+    "gold": "deviate",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "60 cycle",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "acceptable manufacturers Caterpillar, Cummins",
+    "gold": "deviate",
+    "system": "missing"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "AHRI 550/590",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "UL 465",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "ASME Section VIII",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "ASHRAE 15",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "ASHRAE 90.1",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "hermetically sealed squirrel cage motor",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "seen",
+    "case": "spec_uh_chiller__ds_trane_ctv",
+    "item": "carbon rupture disc on evaporator",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "circulator 125 psi 225 F",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "single stage end-suction",
+    "gold": "deviate",
+    "system": "missing"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "drip-proof motors",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "mechanical shaft seals",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "UL 778",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "ASME stamped tank 125 psi",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_pump__ds_grundfos_cr",
+    "item": "stainless steel fitted, iron body",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "copper wound",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "55 degree C rating",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "1 inch drain valve with sampler",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "FR-3 oil",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "lifting lugs",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "nitrogen blanket",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "dial-type thermometer",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "seen",
+    "case": "spec_txst_xfmr__ds_ermco_3ph",
+    "item": "3 phase pad-mount",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "UL 795",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "ASHRAE 90.1",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "one-year warranty",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "ASME relief valve",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "2-inch fiberglass insulation",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "stack thermometer",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "5 sq ft heating surface per horsepower",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "AHRI 340/360",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ARI 270",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 33",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 15",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 90.1",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "NFPA 90A",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "UL 1995",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "UL 508C",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "NEMA ICS 7",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "NFPA 70",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "power factor 96%",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "efficiency 96% at 60 Hz",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "short-circuit withstand kA",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "carrier frequency 0.5-15 kHz",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "input frequency tolerance +-3%",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "6-pulse for 200hp and less",
+    "gold": "comply",
+    "system": "unclear"
+   }
+  ]
+ }
+}

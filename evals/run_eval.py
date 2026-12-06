@@ -49,6 +49,9 @@ def raw_text(doc_id):
 
 
 # ------------------------------------------------------------ spec compliance
+CONF = []  # generic mode: (split, gold, system status, uncapped confidence) per matched gold item
+
+
 def score_spec(mode):
     rows = []  # per gold item: (split, gold, system_status)
     extra = []  # system findings that match no gold item: (split, status)
@@ -80,7 +83,10 @@ def score_spec(mode):
                         continue
                     lab_ok = mode == "generic" or ingest._canon_label(r["requirement"]) == it["label"] or r["requirement"].lower() == it["label"].lower()
                     if lab_ok and re.search(it["value_re"], r["spec_value"], re.I):
-                        sys_status = r["status"]; used.add(i); break
+                        sys_status = r["status"]; used.add(i)
+                        if mode == "generic":
+                            CONF.append((c["split"], it["gold"], r["status"], r["confidence"]))
+                        break
             rows.append((c["split"], it["gold"], sys_status, c["id"], it["key"]))
         for i, r in enumerate(reqs):
             if i not in used:
@@ -154,29 +160,45 @@ def main():
     detail = {"spec_compliance": [], "bid_leveling": []}
     for mode in ("pipeline", "generic", "raw"):
         rows, extra = score_spec(mode)
-        results["spec_compliance"][mode] = {sp: spec_table(rows, extra, sp) for sp in ("dev", "heldout", "all")}
-        results["spec_compliance"][mode]["extra_findings"] = {sp: sum(1 for x in extra if sp == "all" or x[0] == sp) for sp in ("dev", "heldout")}
+        results["spec_compliance"][mode] = {sp: spec_table(rows, extra, sp) for sp in ("dev", "seen", "heldout", "all")}
+        results["spec_compliance"][mode]["extra_findings"] = {sp: sum(1 for x in extra if sp == "all" or x[0] == sp) for sp in ("dev", "seen", "heldout")}
         if mode == "generic":
             detail["spec_generic"] = [{"split": s, "case": c, "item": k, "gold": g, "system": y} for s, g, y, c, k in rows]
             continue
         brows = score_bids(mode)
-        results["bid_leveling"][mode] = {sp: bid_table(brows, sp) for sp in ("dev", "heldout", "all")}
+        results["bid_leveling"][mode] = {sp: bid_table(brows, sp) for sp in ("dev", "seen", "heldout", "all")}
         if mode == "pipeline":
             detail["spec_compliance"] = [{"split": s, "case": c, "item": k, "gold": g, "system": y} for s, g, y, c, k in rows] + \
                 [{"split": s, "case": c, "item": f"(no gold item) {l}: {v[:60]}", "gold": "-", "system": y} for s, y, c, l, v in extra]
             detail["bid_leveling"] = [{"split": s, "vendor": v, "scope": sid, "gold": g, "system": y} for s, g, y, v, sid in brows]
     results["cases"] = {"spec_pairs": len(GOLD["spec_cases"]), "spec_items": sum(len(c["items"]) for c in GOLD["spec_cases"]),
                         "bids": len(GOLD["bid_cases"]), "bid_items": sum(len(c["gold"]) for c in GOLD["bid_cases"])}
+    bins = [(0.0, 0.5), (0.5, 0.7), (0.7, 1.01)]
+    cal = {}
+    for sp in ("dev", "seen", "heldout"):
+        cal[sp] = {}
+        for lo, hi in bins:
+            R = [x for x in CONF if x[0] == sp and lo <= x[3] < hi]
+            cal[sp]["%.1f-%.1f" % (lo, min(hi, 1.0))] = {"n": len(R), "correct": sum(1 for x in R if x[1] == x[2])}
+    results["confidence_bins_generic_uncapped"] = cal
+    results["confidence_cap"] = {"cap": align.PDF_CONF_CAP, "rows_at_or_above_0.7_uncapped": sum(1 for x in CONF if x[3] >= 0.7),
+                                 "rows_at_or_above_0.7_capped": sum(1 for x in CONF if min(x[3], align.PDF_CONF_CAP) >= 0.7)}
     (HERE / "results.json").write_text(json.dumps({"summary": results, "detail": detail}, indent=1))
     md = ["| Specialist | Mode | Split | Gold items | Finding class | Precision (all findings) | Precision (gold items only) | Recall | TP / FP / FN | Status accuracy |", "|---|---|---|---|---|---|---|---|---|---|"]
     for sp_name, key, classes in (("spec_compliance", "spec_compliance", ("deviate", "missing")), ("bid_leveling", "bid_leveling", ("excluded", "not_addressed"))):
         for mode in (("pipeline", "generic", "raw") if key == "spec_compliance" else ("pipeline", "raw")):
-            for split in ("dev", "heldout", "all"):
+            for split in ("dev", "seen", "heldout", "all"):
                 t = results[key][mode][split]
                 for i, cls in enumerate(classes):
                     c = t[cls]
                     acc = t["status_accuracy"]
                     md.append(f"| {sp_name if i == 0 else ''} | {mode if i == 0 else ''} | {split if i == 0 else ''} | {t['gold_items'] if i == 0 else ''} | {cls} | {fmt(c['precision'])} | {fmt(c.get('precision_gold_only', c['precision']))} | {fmt(c['recall'])} | {c['tp']} / {c['fp']} / {c['fn']} | {(str(acc['correct']) + ' / ' + str(acc['n'])) if i == 0 else ''} |")
+    (HERE / "results.md").write_text("\n".join(md) + "\n")
+    md += ["", "Generic mode confidence calibration (uncapped confidence of matched gold items, rows correct / rows):", "", "| Split | conf 0.0-0.5 | 0.5-0.7 | 0.7-1.0 |", "|---|---|---|---|"]
+    for sp, b in cal.items():
+        md.append("| %s | %s |" % (sp, " | ".join("%d / %d" % (v["correct"], v["n"]) for v in b.values())))
+    cc = results["confidence_cap"]
+    md += ["", f"Cap effect: with the PDF cap ({cc['cap']}), rows at confidence >= 0.7 go from {cc['rows_at_or_above_0.7_uncapped']} to {cc['rows_at_or_above_0.7_capped']}."]
     (HERE / "results.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
     print(json.dumps(results["cases"]))

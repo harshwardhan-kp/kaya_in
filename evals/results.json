@@ -26,7 +26,7 @@
      "gold_items": 70,
      "extra_system_findings": 23
     },
-    "heldout": {
+    "seen": {
      "deviate": {
       "tp": 0,
       "fp": 0,
@@ -50,6 +50,30 @@
      "gold_items": 22,
      "extra_system_findings": 6
     },
+    "heldout": {
+     "deviate": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 14,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "status_accuracy": {
+      "n": 23,
+      "correct": 0
+     },
+     "gold_items": 23,
+     "extra_system_findings": 8
+    },
     "all": {
      "deviate": {
       "tp": 3,
@@ -61,22 +85,23 @@
      },
      "missing": {
       "tp": 16,
-      "fp": 10,
-      "fn": 20,
-      "precision": 0.6153846153846154,
-      "recall": 0.4444444444444444,
+      "fp": 11,
+      "fn": 34,
+      "precision": 0.5925925925925926,
+      "recall": 0.32,
       "precision_gold_only": 0.8
      },
      "status_accuracy": {
-      "n": 83,
+      "n": 106,
       "correct": 32
      },
-     "gold_items": 92,
-     "extra_system_findings": 29
+     "gold_items": 115,
+     "extra_system_findings": 37
     },
     "extra_findings": {
      "dev": 23,
-     "heldout": 6
+     "seen": 6,
+     "heldout": 8
     }
    },
    "generic": {
@@ -91,9 +116,9 @@
      },
      "missing": {
       "tp": 7,
-      "fp": 268,
+      "fp": 269,
       "fn": 20,
-      "precision": 0.025454545454545455,
+      "precision": 0.025362318840579712,
       "recall": 0.25925925925925924,
       "precision_gold_only": 0.5384615384615384
      },
@@ -104,7 +129,7 @@
      "gold_items": 70,
      "extra_system_findings": 1155
     },
-    "heldout": {
+    "seen": {
      "deviate": {
       "tp": 0,
       "fp": 2,
@@ -115,9 +140,9 @@
      },
      "missing": {
       "tp": 3,
-      "fp": 61,
+      "fp": 60,
       "fn": 6,
-      "precision": 0.046875,
+      "precision": 0.047619047619047616,
       "recall": 0.3333333333333333,
       "precision_gold_only": 0.6
      },
@@ -126,35 +151,60 @@
       "correct": 6
      },
      "gold_items": 22,
-     "extra_system_findings": 278
+     "extra_system_findings": 281
+    },
+    "heldout": {
+     "deviate": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 6,
+      "fp": 77,
+      "fn": 8,
+      "precision": 0.07228915662650602,
+      "recall": 0.42857142857142855,
+      "precision_gold_only": 0.6
+     },
+     "status_accuracy": {
+      "n": 23,
+      "correct": 7
+     },
+     "gold_items": 23,
+     "extra_system_findings": 288
     },
     "all": {
      "deviate": {
       "tp": 0,
-      "fp": 5,
+      "fp": 8,
       "fn": 12,
       "precision": 0.0,
       "recall": 0.0,
       "precision_gold_only": 0.0
      },
      "missing": {
-      "tp": 10,
-      "fp": 329,
-      "fn": 26,
-      "precision": 0.029498525073746312,
-      "recall": 0.2777777777777778,
-      "precision_gold_only": 0.5555555555555556
+      "tp": 16,
+      "fp": 406,
+      "fn": 34,
+      "precision": 0.037914691943127965,
+      "recall": 0.32,
+      "precision_gold_only": 0.5714285714285714
      },
      "status_accuracy": {
-      "n": 83,
-      "correct": 18
+      "n": 106,
+      "correct": 25
      },
-     "gold_items": 92,
-     "extra_system_findings": 1433
+     "gold_items": 115,
+     "extra_system_findings": 1724
     },
     "extra_findings": {
      "dev": 1155,
-     "heldout": 278
+     "seen": 281,
+     "heldout": 288
     }
    },
    "raw": {
@@ -182,7 +232,7 @@
      "gold_items": 70,
      "extra_system_findings": 803
     },
-    "heldout": {
+    "seen": {
      "deviate": {
       "tp": 0,
       "fp": 3,
@@ -206,10 +256,34 @@
      "gold_items": 22,
      "extra_system_findings": 182
     },
+    "heldout": {
+     "deviate": {
+      "tp": 0,
+      "fp": 15,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 0,
+      "fp": 298,
+      "fn": 14,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "status_accuracy": {
+      "n": 23,
+      "correct": 0
+     },
+     "gold_items": 23,
+     "extra_system_findings": 363
+    },
     "all": {
      "deviate": {
       "tp": 0,
-      "fp": 5,
+      "fp": 20,
       "fn": 12,
       "precision": 0.0,
       "recall": 0.0,
@@ -217,22 +291,23 @@
      },
      "missing": {
       "tp": 3,
-      "fp": 977,
-      "fn": 33,
-      "precision": 0.003061224489795918,
-      "recall": 0.08333333333333333,
+      "fp": 1275,
+      "fn": 47,
+      "precision": 0.002347417840375587,
+      "recall": 0.06,
       "precision_gold_only": 0.1875
      },
      "status_accuracy": {
-      "n": 83,
+      "n": 106,
       "correct": 3
      },
-     "gold_items": 92,
-     "extra_system_findings": 985
+     "gold_items": 115,
+     "extra_system_findings": 1348
     },
     "extra_findings": {
      "dev": 803,
-     "heldout": 182
+     "seen": 182,
+     "heldout": 363
     }
    }
   },
@@ -259,7 +334,7 @@
      },
      "gold_items": 54
     },
-    "heldout": {
+    "seen": {
      "excluded": {
       "tp": 0,
       "fp": 0,
@@ -280,26 +355,47 @@
      },
      "gold_items": 0
     },
-    "all": {
+    "heldout": {
      "excluded": {
-      "tp": 22,
-      "fp": 12,
-      "fn": 1,
-      "precision": 0.6470588235294118,
-      "recall": 0.9565217391304348
+      "tp": 1,
+      "fp": 4,
+      "fn": 2,
+      "precision": 0.2,
+      "recall": 0.3333333333333333
      },
      "not_addressed": {
-      "tp": 14,
-      "fp": 5,
+      "tp": 4,
+      "fp": 9,
       "fn": 0,
-      "precision": 0.7368421052631579,
+      "precision": 0.3076923076923077,
       "recall": 1.0
      },
      "status_accuracy": {
-      "n": 54,
-      "correct": 37
+      "n": 18,
+      "correct": 5
      },
-     "gold_items": 54
+     "gold_items": 18
+    },
+    "all": {
+     "excluded": {
+      "tp": 23,
+      "fp": 16,
+      "fn": 3,
+      "precision": 0.5897435897435898,
+      "recall": 0.8846153846153846
+     },
+     "not_addressed": {
+      "tp": 18,
+      "fp": 14,
+      "fn": 0,
+      "precision": 0.5625,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 72,
+      "correct": 42
+     },
+     "gold_items": 72
     }
    },
    "raw": {
@@ -324,7 +420,7 @@
      },
      "gold_items": 54
     },
-    "heldout": {
+    "seen": {
      "excluded": {
       "tp": 0,
       "fp": 0,
@@ -345,34 +441,104 @@
      },
      "gold_items": 0
     },
+    "heldout": {
+     "excluded": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": null,
+      "recall": 0.0
+     },
+     "not_addressed": {
+      "tp": 4,
+      "fp": 14,
+      "fn": 0,
+      "precision": 0.2222222222222222,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 18,
+      "correct": 4
+     },
+     "gold_items": 18
+    },
     "all": {
      "excluded": {
       "tp": 5,
       "fp": 2,
-      "fn": 18,
+      "fn": 21,
       "precision": 0.7142857142857143,
-      "recall": 0.21739130434782608
+      "recall": 0.19230769230769232
      },
      "not_addressed": {
-      "tp": 14,
-      "fp": 33,
+      "tp": 18,
+      "fp": 47,
       "fn": 0,
-      "precision": 0.2978723404255319,
+      "precision": 0.27692307692307694,
       "recall": 1.0
      },
      "status_accuracy": {
-      "n": 54,
-      "correct": 19
+      "n": 72,
+      "correct": 23
      },
-     "gold_items": 54
+     "gold_items": 72
     }
    }
   },
   "cases": {
-   "spec_pairs": 13,
-   "spec_items": 92,
-   "bids": 6,
-   "bid_items": 54
+   "spec_pairs": 16,
+   "spec_items": 115,
+   "bids": 8,
+   "bid_items": 72
+  },
+  "confidence_bins_generic_uncapped": {
+   "dev": {
+    "0.0-0.5": {
+     "n": 54,
+     "correct": 13
+    },
+    "0.5-0.7": {
+     "n": 5,
+     "correct": 1
+    },
+    "0.7-1.0": {
+     "n": 8,
+     "correct": 5
+    }
+   },
+   "seen": {
+    "0.0-0.5": {
+     "n": 11,
+     "correct": 0
+    },
+    "0.5-0.7": {
+     "n": 3,
+     "correct": 3
+    },
+    "0.7-1.0": {
+     "n": 3,
+     "correct": 3
+    }
+   },
+   "heldout": {
+    "0.0-0.5": {
+     "n": 13,
+     "correct": 2
+    },
+    "0.5-0.7": {
+     "n": 7,
+     "correct": 4
+    },
+    "0.7-1.0": {
+     "n": 1,
+     "correct": 1
+    }
+   }
+  },
+  "confidence_cap": {
+   "cap": 0.55,
+   "rows_at_or_above_0.7_uncapped": 12,
+   "rows_at_or_above_0.7_capped": 0
   }
  },
  "detail": {
@@ -868,156 +1034,317 @@
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "AHRI 550/590",
     "gold": "comply",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "UL 465",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "ASME Section VIII",
     "gold": "comply",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "ASHRAE 15",
     "gold": "comply",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "ASHRAE 90.1",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "hermetically sealed squirrel cage motor",
     "gold": "comply",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "carbon rupture disc on evaporator",
     "gold": "comply",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "circulator 125 psi 225 F",
     "gold": "comply",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "single stage end-suction",
     "gold": "deviate",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "drip-proof motors",
     "gold": "deviate",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "mechanical shaft seals",
     "gold": "comply",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "UL 778",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "ASME stamped tank 125 psi",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "stainless steel fitted, iron body",
     "gold": "comply",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "copper wound",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "55 degree C rating",
     "gold": "deviate",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "1 inch drain valve with sampler",
     "gold": "comply",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "FR-3 oil",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "lifting lugs",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "nitrogen blanket",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "dial-type thermometer",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "3 phase pad-mount",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "UL 795",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "ASHRAE 90.1",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "one-year warranty",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "ASME relief valve",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "2-inch fiberglass insulation",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "stack thermometer",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "5 sq ft heating surface per horsepower",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "AHRI 340/360",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ARI 270",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 33",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 15",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 90.1",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "NFPA 90A",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "UL 1995",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "UL 508C",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "NEMA ICS 7",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "NFPA 70",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "power factor 96%",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "efficiency 96% at 60 Hz",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "short-circuit withstand kA",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "carrier frequency 0.5-15 kHz",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "input frequency tolerance +-3%",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "6-pulse for 200hp and less",
     "gold": "comply",
     "system": "not_found"
    },
@@ -1183,46 +1510,102 @@
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "(no gold item) Enclosure type: Type 1",
     "gold": "-",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "(no gold item) Listing / standard: UL 465",
     "gold": "-",
     "system": "missing"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "(no gold item) Sound level: 78 dbA",
     "gold": "-",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "(no gold item) System voltage: 550/590 V",
     "gold": "-",
     "system": "comply"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "(no gold item) Warranty: one-year",
     "gold": "-",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "(no gold item) Listing / standard: UL 778",
     "gold": "-",
     "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "(no gold item) Warranty: minimum one-year warranty from date of Substantial Completio",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "(no gold item) Communications: BACnet",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "(no gold item) System voltage: 340/360 V",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "(no gold item) System voltage: 600 V",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "(no gold item) Listing / standard: IEEE 519",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "(no gold item) Frequency: 60 Hz",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "(no gold item) Frequency: 120 Hz",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "(no gold item) Frequency: 10,000 Hz",
+    "gold": "-",
+    "system": "unclear"
    }
   ],
   "bid_leveling": [
@@ -1602,6 +1985,132 @@
     "vendor": "CumminsEcorse",
     "scope": "S9",
     "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S1",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S2",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S3",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S4",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S6",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-Stonecrest",
+    "scope": "S9",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S1",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S2",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S3",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S4",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S6",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "ESSE-StoneMtn",
+    "scope": "S9",
+    "gold": "included",
     "system": "excluded"
    }
   ],
@@ -2097,158 +2606,319 @@
     "system": "missing"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "AHRI 550/590",
     "gold": "comply",
     "system": "comply"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "UL 465",
     "gold": "missing",
     "system": "missing"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "ASME Section VIII",
     "gold": "comply",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "ASHRAE 15",
     "gold": "comply",
     "system": "comply"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "ASHRAE 90.1",
     "gold": "missing",
     "system": "missing"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "hermetically sealed squirrel cage motor",
     "gold": "comply",
     "system": "comply"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_uh_chiller__ds_trane_ctv",
     "item": "carbon rupture disc on evaporator",
     "gold": "comply",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "circulator 125 psi 225 F",
     "gold": "comply",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "single stage end-suction",
     "gold": "deviate",
     "system": "missing"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "drip-proof motors",
     "gold": "deviate",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "mechanical shaft seals",
     "gold": "comply",
     "system": "missing"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "UL 778",
     "gold": "missing",
     "system": "missing"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "ASME stamped tank 125 psi",
     "gold": "missing",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "stainless steel fitted, iron body",
     "gold": "comply",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "copper wound",
     "gold": "missing",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "55 degree C rating",
     "gold": "deviate",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "1 inch drain valve with sampler",
     "gold": "comply",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "FR-3 oil",
     "gold": "missing",
     "system": "unclear"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "lifting lugs",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "nitrogen blanket",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "dial-type thermometer",
     "gold": "missing",
     "system": "not_found"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "case": "spec_txst_xfmr__ds_ermco_3ph",
     "item": "3 phase pad-mount",
     "gold": "comply",
     "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "UL 795",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "ASHRAE 90.1",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "one-year warranty",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "ASME relief valve",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "2-inch fiberglass insulation",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "stack thermometer",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_uh_boiler__ds_lochinvar_khb",
+    "item": "5 sq ft heating surface per horsepower",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "AHRI 340/360",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ARI 270",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 33",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 15",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "ASHRAE 90.1",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "NFPA 90A",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_rtu__ds_carrier_48fe",
+    "item": "UL 1995",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "UL 508C",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "NEMA ICS 7",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "NFPA 70",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "power factor 96%",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "efficiency 96% at 60 Hz",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "short-circuit withstand kA",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "carrier frequency 0.5-15 kHz",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "input frequency tolerance +-3%",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_umb_vfd__ds_abb_ach580",
+    "item": "6-pulse for 200hp and less",
+    "gold": "comply",
+    "system": "unclear"
    }
   ]
  }

@@ -174,6 +174,78 @@
    "file": "ds_ermco_3ph.pdf",
    "sha256": "110d2dbf040f431c1fc4c34ad3bc59984619430b53c17f3d782058ab9724be6b",
    "set": "round-2 fresh held-out"
+  },
+  {
+   "id": "spec_uh_boiler",
+   "role": "spec",
+   "title": "University of Houston Section 23 52 33 Hot Water Boilers (public master spec, 08/2023)",
+   "url": "https://www.uh.edu/facilities-planning-construction/vendor-resources/owners-design-criteria/master-specs/pdf/23-5233-hot-water-boilers-08.2023.pdf",
+   "file": "spec_uh_boiler.pdf",
+   "sha256": "33faa8c185cbe385533c80403549bc2ee75cf0b6172a4727a6f69da7c1805239",
+   "set": "round-2 true held-out"
+  },
+  {
+   "id": "ds_lochinvar_khb",
+   "role": "datasheet",
+   "title": "Lochinvar KHB110N Knight boiler specification sheet",
+   "url": "https://res.cloudinary.com/wholesale-plumbing/image/upload/Documents2/Lochinvar_KHB110N_Specification_Sheet.pdf",
+   "file": "ds_lochinvar_khb.pdf",
+   "sha256": "3f50eafd555908e35c795d7b7b3e218b4e4db63205786171f41a294b3bba01f4",
+   "set": "round-2 true held-out"
+  },
+  {
+   "id": "spec_umb_rtu",
+   "role": "spec",
+   "title": "University of Maryland Baltimore Section 23 74 13 Packaged Rooftop Heating and Cooling Units",
+   "url": "https://www.umaryland.edu/media/umb/af/dc/documents/division-23/237413P---Packaged-Rooftop-Heating-and-Cooling-Units4.pdf",
+   "file": "spec_umb_rtu.pdf",
+   "sha256": "8030dae8bff186c72bc6e6a3239ed0d94a83361584ca75902d263ce5b17505f8",
+   "set": "round-2 true held-out"
+  },
+  {
+   "id": "ds_carrier_48fe",
+   "role": "datasheet",
+   "title": "Carrier 48/50FE 3-25 ton rooftop product data (164 pp)",
+   "url": "https://www.shareddocs.com/hvac/docs/1005/Public/0A/48-50FE-4-7-03PD.pdf",
+   "file": "ds_carrier_48fe.pdf",
+   "sha256": "f5854981685fdb37f32aaf39591221165ce80ba3d8b0b4e9081b4e4c87991b82",
+   "set": "round-2 true held-out"
+  },
+  {
+   "id": "spec_umb_vfd",
+   "role": "spec",
+   "title": "University of Maryland Baltimore Section 26 29 23 Variable Frequency Drives (05/2023)",
+   "url": "https://www.umaryland.edu/media/umb/af/dc/documents/division-26/262923-Variable-Frequency-Drives-05-03-2023.pdf",
+   "file": "spec_umb_vfd.pdf",
+   "sha256": "3c97abf557401de088aa16fb94a5a75b964558e643fbc859489b90dab4cab590",
+   "set": "round-2 true held-out"
+  },
+  {
+   "id": "ds_abb_ach580",
+   "role": "datasheet",
+   "title": "ABB ACH580 for HVAC catalog 3AUA0000186691 Rev F",
+   "url": "https://library.e.abb.com/public/3431d5078b6c48cca30250b035ec3b91/ACH580_for_HVAC_catalog_3AUA0000186691_RevF_EN.pdf",
+   "file": "ds_abb_ach580.pdf",
+   "sha256": "da8d6b3fdd298b920b0d24248cdae4d0d405b7d7cd98dbfc2de54297b3a776ba",
+   "set": "round-2 true held-out"
+  },
+  {
+   "id": "bid_stonecrest",
+   "role": "bid",
+   "title": "Energy Systems Southeast quote 21006940, Stonecrest GA community center 100 kW generator / 600 A ATS (06/13/2025)",
+   "url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/stonecrest-meet-bb1d3542d5784e27928d98f1e3b5fc4b/ITEM-Attachment-001-29e9104c630e49d2b9e938bb8c9d62a0.pdf",
+   "file": "bid_stonecrest.pdf",
+   "sha256": "0e84740c01530a453b76b9580e1563ba38fe06aa6ce434a29c9a92b6abcb2f53",
+   "set": "round-2 true held-out"
+  },
+  {
+   "id": "bid_stonemtn",
+   "role": "bid",
+   "title": "Energy Systems Southeast quote 20885912, Stone Mountain GA police 100 kW generator / 800 A ATS (07/18/2024)",
+   "url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/stonemtnga-meet-7479f979554742aca8b085ba02b50d0e/ITEM-Attachment-001-7d12a6177f6e433fb258f786757437d2.pdf",
+   "file": "bid_stonemtn.pdf",
+   "sha256": "f998df80bc9e55e0340594cfe2f90f0b301ccbe2951b753b4514947a91d32b0c",
+   "set": "round-2 true held-out"
   }
  ]
 }

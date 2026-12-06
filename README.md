@@ -157,6 +157,8 @@ Reading it: the 0.5B model is too weak, and the quote check rejected nearly ever
 
 Synthetic spec, three bids, submittals, dossiers, history, schedule and catalogue for a laptop fleet (`python -m foreman run charlie --fresh`; run log in `docs/runs/charlie`). Units here are GB, TB, hours, inches and kg. Result on the unchanged workflow: Brisa recommended at 367,750 leveled; Aster fails on 8 GB memory (spec minimum 16) and a 12 month warranty; Corvid fails on weight (1.6 kg vs 1.5 maximum); Brisa excludes freight and never mentions imaging, which leveling prices from the other bids.
 
+**Measured on real public documents** (details and caveats in the last section; table in `evals/results.md`): the vocabulary-free spec check got 7 of 23 status-correct on a true held-out set and found no deviations; bid exclusion got 5 of 18 on held-out quotes (37 of 54 on dev). These are weak. Everything the numbers do not cover is handed to a person.
+
 What it took, honestly: the first run, with no changes, handed 5 of 10 spec lines to a person as `unclear` or `missing` because the vocabulary did not know "RAM" means memory or "SSD" means storage, and GB and hours were not units. We added those words to `foreman/common.py` and then the run matched all lines. The example also exposed a real bug: a threshold with no unit (`Processor cores: minimum 8` against `10`) was reported as a deviation. It now compares bare numbers numerically (test added). So the engine is not electrical-only, but a new family does need its vocabulary added, and this one is synthetic, not a real tender.
 
 ## Honest limits
@@ -178,11 +180,16 @@ replace them with the buyer's own purchase history, schedule and vendor records.
 
 ```
 foreman/            specialists, shared schema, workflow, MCP server, HTTP server, CLI
+  ingest.py         PDF to text, switchgear-vocabulary document path (round 1)
+  align.py          vocabulary-free spec/datasheet matcher, PDF confidence cap
+  llm_compare.py    opt-in model check for unclear rows (verbatim-quote guard)
+  doc_tools.py      document_ingest / document_check tools (MCP and HTTP)
 dashboard/          single-file web UI (no build step, no CDN)
-data/               synthetic sample projects (alpha, bravo)
-tests/              units, no built-in answers, sources, restart, gate, MCP wire protocol, discovery, schedule risk, extraction check
+data/               synthetic sample projects (alpha, bravo, charlie)
+evals/              real-document eval: fetch.py (URL + SHA-256), run_eval.py, data/ (manifest, gold), results*.md/json
+tests/              units, no built-in answers, sources, restart, gate, MCP wire protocol, discovery, schedule risk, extraction check, ingest/align
 examples/           another agent calling the suite over MCP (stdlib and official SDK)
-docs/               pitch deck and screenshots
+docs/               CONFIDENCE.md, pitch deck (deck/, pdf, pptx), screens/, runs/ (action logs), video/
 ```
 
 ## Confidence and calibration
@@ -201,12 +208,14 @@ See [docs/CONFIDENCE.md](docs/CONFIDENCE.md): every rule that sets a confidence 
 PDF text comes from `pdftotext -layout` when present, with a pure-Python fallback for Flate-compressed text streams. Scanned PDFs return a warning and go to a person.
 From MCP or HTTP, `foreman/doc_tools.py` takes inline text or base64 PDF bytes (`document_ingest`, `document_check`); wiring into the tool registry is owned by the MCP batch.
 
-**Eval set.** 21 public documents listed by URL and SHA-256 in `evals/data/manifest.json` (not committed; `python evals/fetch.py` downloads and verifies). Gold labels are in `evals/data/gold.json`; run `python evals/run_eval.py`.
+**Eval set.** 27 public documents listed by URL and SHA-256 in `evals/data/manifest.json` (not committed; `python evals/fetch.py` downloads and verifies). Gold labels are in `evals/data/gold.json`; `python evals/run_eval.py` writes `evals/results.md` and `evals/results.json`, and the table below is copied from `results.md`. Three splits:
 
-* Dev (70 spec items, 6 bid cases): switchboard specs (Northwestern, Texas State) against Siemens, Noark and Modular sheets; generator specs against Generac sheets; bids Myers/Banning, Quinn/Banning, Polarity/Holland, WPI/Webb, Cummins/Holland, Cummins/Ecorse. The generator cases and the last three bids were the round-1 held-out set. They were seen in round 1, so they are dev now.
-* Fresh held-out (22 spec items, 3 new categories): University of Houston chiller spec with the Trane CenTraVac catalog; Texas State pump spec with the Grundfos CR guide; Texas State pad-mount transformer spec with the ERMCO brochure. Labels were written from the documents before the generic matcher was run on them. There are no fresh held-out bids yet, so bid numbers below are dev only.
-* The generic matcher was run on the fresh held-out set once (4 of 22 status correct, `evals/results_round2_first_run.json`). The harness had a bug that day, which I fixed first. After that I fixed two matcher bugs: standard codes written as "AHRI Standard 550/590" were not read, and "not to exceed" was read as a minimum. The first came from the held-out failure. The post-fix number (6 of 22) is therefore not a clean held-out score. No threshold was tuned on it.
-* Gold labels come from one annotator (AI-assisted). N is small. Treat the numbers as a rough guide.
+* **dev** (70 spec items, 6 bid cases, 54 bid items): switchboard specs (Northwestern, Texas State) against Siemens, Noark and Modular sheets; generator specs against Generac sheets; bids Myers/Banning, Quinn/Banning, Polarity/Holland, WPI/Webb, Cummins/Holland, Cummins/Ecorse. The code and rules were written and tuned against these. **The old "held-out" set (generator specs, last three bids) was contaminated** (seen in round 1, then used while tuning), so it was relabelled dev. Any older claim of a held-out score on it is withdrawn.
+* **seen** (22 spec items): UH chiller spec with the Trane CenTraVac catalog; Texas State pump spec with Grundfos CR; Texas State transformer spec with the ERMCO brochure. I read these documents while labelling and fixed two matcher bugs after the first run (4 of 22 became 6 of 22; first run kept in `evals/results_round2_first_run.json`). Not a clean held-out set.
+* **heldout** (23 spec items, 2 bids with 18 items): chosen and labelled after the rules were frozen, run once, no change afterwards. UH boiler spec with the Lochinvar KHB110N sheet; UMB rooftop unit spec with the Carrier 48/50FE product data; UMB variable frequency drive spec with the ABB ACH580 catalog; two Energy Systems Southeast generator quotes (Stonecrest and Stone Mountain, Georgia, public agenda attachments). The two bids come from the same vendor and format, so they are not independent. Full output: `evals/results_round2_true_heldout.json`. I looked at the system output only after the run. The gold labels were written from grep checks of the documents, one annotator (AI-assisted), and are small in number: treat the numbers as a rough guide.
+
+**What the true held-out run scored (generic mode, no vocabulary):** 7 of 23 spec items status-correct, 0 deviations found (0 of 0 gold deviations in this set, 3 wrong deviate calls), missing recall 6 of 14, 78 unlabelled findings. Bids (switchgear-vocabulary pipeline): 5 of 18 scope items correct; excluded precision 0.20 and recall 0.33 (1 of 3). On dev the same bid pipeline gets 37 of 54, so **the bid rules do not transfer to a different quote format**. The vocabulary pipeline gets 0 of 23 on the new spec categories (it only knows switchboards). These are the real numbers; they are weak.
+
 * "Precision (all findings)" counts every system finding with no gold label as a false positive. "Gold items only" counts only labelled items. Generic mode reads every requirement sentence, so most of its findings are unlabelled.
 * `raw` feeds `pdftotext` output to the line-based specialist with no ingestion.
 
@@ -214,36 +223,60 @@ From MCP or HTTP, `foreman/doc_tools.py` takes inline text or base64 PDF bytes (
 |---|---|---|---|---|---|---|---|---|---|
 | spec_compliance | pipeline | dev | 70 | deviate | 0.50 | 0.60 | 0.33 | 3 / 3 / 6 | 32 / 61 |
 |  |  |  |  | missing | 0.67 | 0.80 | 0.59 | 16 / 8 / 11 |  |
-| spec_compliance | pipeline | heldout | 22 | deviate | n/a | n/a | 0.00 | 0 / 0 / 3 | 0 / 22 |
+| spec_compliance | pipeline | seen | 22 | deviate | n/a | n/a | 0.00 | 0 / 0 / 3 | 0 / 22 |
 |  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 2 / 9 |  |
-| spec_compliance | pipeline | all | 92 | deviate | 0.50 | 0.60 | 0.25 | 3 / 3 / 9 | 32 / 83 |
-|  |  |  |  | missing | 0.62 | 0.80 | 0.44 | 16 / 10 / 20 |  |
+| spec_compliance | pipeline | heldout | 23 | deviate | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 23 |
+|  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 1 / 14 |  |
+| spec_compliance | pipeline | all | 115 | deviate | 0.50 | 0.60 | 0.25 | 3 / 3 / 9 | 32 / 106 |
+|  |  |  |  | missing | 0.59 | 0.80 | 0.32 | 16 / 11 / 34 |  |
 | spec_compliance | generic | dev | 70 | deviate | 0.00 | 0.00 | 0.00 | 0 / 3 / 9 | 12 / 61 |
-|  |  |  |  | missing | 0.03 | 0.54 | 0.26 | 7 / 268 / 20 |  |
-| spec_compliance | generic | heldout | 22 | deviate | 0.00 | n/a | 0.00 | 0 / 2 / 3 | 6 / 22 |
-|  |  |  |  | missing | 0.05 | 0.60 | 0.33 | 3 / 61 / 6 |  |
-| spec_compliance | generic | all | 92 | deviate | 0.00 | 0.00 | 0.00 | 0 / 5 / 12 | 18 / 83 |
-|  |  |  |  | missing | 0.03 | 0.56 | 0.28 | 10 / 329 / 26 |  |
+|  |  |  |  | missing | 0.03 | 0.54 | 0.26 | 7 / 267 / 20 |  |
+| spec_compliance | generic | seen | 22 | deviate | 0.00 | n/a | 0.00 | 0 / 2 / 3 | 6 / 22 |
+|  |  |  |  | missing | 0.05 | 0.60 | 0.33 | 3 / 60 / 6 |  |
+| spec_compliance | generic | heldout | 23 | deviate | 0.00 | n/a | n/a | 0 / 3 / 0 | 7 / 23 |
+|  |  |  |  | missing | 0.07 | 0.60 | 0.43 | 6 / 78 / 8 |  |
+| spec_compliance | generic | all | 115 | deviate | 0.00 | 0.00 | 0.00 | 0 / 8 / 12 | 25 / 106 |
+|  |  |  |  | missing | 0.04 | 0.57 | 0.32 | 16 / 405 / 34 |  |
 | spec_compliance | raw | dev | 70 | deviate | 0.00 | n/a | 0.00 | 0 / 2 / 9 | 3 / 61 |
 |  |  |  |  | missing | 0.00 | 0.19 | 0.11 | 3 / 810 / 24 |  |
-| spec_compliance | raw | heldout | 22 | deviate | 0.00 | n/a | 0.00 | 0 / 3 / 3 | 0 / 22 |
+| spec_compliance | raw | seen | 22 | deviate | 0.00 | n/a | 0.00 | 0 / 3 / 3 | 0 / 22 |
 |  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 167 / 9 |  |
-| spec_compliance | raw | all | 92 | deviate | 0.00 | n/a | 0.00 | 0 / 5 / 12 | 3 / 83 |
-|  |  |  |  | missing | 0.00 | 0.19 | 0.08 | 3 / 977 / 33 |  |
+| spec_compliance | raw | heldout | 23 | deviate | 0.00 | n/a | n/a | 0 / 15 / 0 | 0 / 23 |
+|  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 298 / 14 |  |
+| spec_compliance | raw | all | 115 | deviate | 0.00 | n/a | 0.00 | 0 / 20 / 12 | 3 / 106 |
+|  |  |  |  | missing | 0.00 | 0.19 | 0.06 | 3 / 1275 / 47 |  |
 | bid_leveling | pipeline | dev | 54 | excluded | 0.65 | 0.65 | 0.96 | 22 / 12 / 1 | 37 / 54 |
 |  |  |  |  | not_addressed | 0.74 | 0.74 | 1.00 | 14 / 5 / 0 |  |
-| bid_leveling | pipeline | heldout | 0 | excluded | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 0 |
+| bid_leveling | pipeline | seen | 0 | excluded | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 0 |
 |  |  |  |  | not_addressed | n/a | n/a | n/a | 0 / 0 / 0 |  |
-| bid_leveling | pipeline | all | 54 | excluded | 0.65 | 0.65 | 0.96 | 22 / 12 / 1 | 37 / 54 |
-|  |  |  |  | not_addressed | 0.74 | 0.74 | 1.00 | 14 / 5 / 0 |  |
+| bid_leveling | pipeline | heldout | 18 | excluded | 0.20 | 0.20 | 0.33 | 1 / 4 / 2 | 5 / 18 |
+|  |  |  |  | not_addressed | 0.31 | 0.31 | 1.00 | 4 / 9 / 0 |  |
+| bid_leveling | pipeline | all | 72 | excluded | 0.59 | 0.59 | 0.88 | 23 / 16 / 3 | 42 / 72 |
+|  |  |  |  | not_addressed | 0.56 | 0.56 | 1.00 | 18 / 14 / 0 |  |
 | bid_leveling | raw | dev | 54 | excluded | 0.71 | 0.71 | 0.22 | 5 / 2 / 18 | 19 / 54 |
 |  |  |  |  | not_addressed | 0.30 | 0.30 | 1.00 | 14 / 33 / 0 |  |
-| bid_leveling | raw | heldout | 0 | excluded | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 0 |
+| bid_leveling | raw | seen | 0 | excluded | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 0 |
 |  |  |  |  | not_addressed | n/a | n/a | n/a | 0 / 0 / 0 |  |
-| bid_leveling | raw | all | 54 | excluded | 0.71 | 0.71 | 0.22 | 5 / 2 / 18 | 19 / 54 |
-|  |  |  |  | not_addressed | 0.30 | 0.30 | 1.00 | 14 / 33 / 0 |  |
+| bid_leveling | raw | heldout | 18 | excluded | n/a | n/a | 0.00 | 0 / 0 / 3 | 4 / 18 |
+|  |  |  |  | not_addressed | 0.22 | 0.22 | 1.00 | 4 / 14 / 0 |  |
+| bid_leveling | raw | all | 72 | excluded | 0.71 | 0.71 | 0.19 | 5 / 2 / 21 | 23 / 72 |
+|  |  |  |  | not_addressed | 0.28 | 0.28 | 1.00 | 18 / 47 / 0 |  |
 
-Reading the table: the generic matcher does not reach useful accuracy on `deviate`: 0 of 9 deviations found on dev and 0 of 3 on the fresh held-out set, because most real deviations are qualitative (copper vs aluminium, single-stage vs multistage), and a word-overlap matcher cannot tell that two lines disagree. It marks most items `unclear`, which is the honest answer, but that only sends them to a person. It is more useful for standard codes and numeric limits, and for flagging items the datasheet does not address. The switchgear mode is better on its own category and does nothing on others. Bid exclusion precision is mid (0.5 to 0.75): proposals with merged multi-column text make some included scope look excluded. These are known limits.
+**Confidence cap.** Text read from a PDF layout is never trusted fully, so `align.PDF_CONF_CAP = 0.55` caps every confidence on a PDF-based spec check. Why: uncapped, 12 matched gold items scored 0.7 or higher, and only 9 of them were right (table below). With the cap, none do. The cap makes the number less informative, not the answers better.
+
+Generic modeconfidence calibration (uncapped confidence of matched gold items, rows correct / rows):
+
+| Split | conf 0.0-0.5 | 0.5-0.7 | 0.7-1.0 |
+|---|---|---|---|
+| dev | 13 / 54 | 1 / 5 | 5 / 8 |
+| seen | 0 / 11 | 3 / 3 | 3 / 3 |
+| heldout | 2 / 13 | 4 / 7 | 1 / 1 |
+
+Cap effect: with the PDF cap (0.55), rows at confidence >= 0.7 go from 12 to 0.
+
+**Optional `llm_compare` (off by default).** `--llm` or `FOREMAN_LLM_URL` (any OpenAI-compatible endpoint) sends only `unclear` rows to a model to judge comply or deviate. A verdict is used only if it quotes a line that appears verbatim in both the datasheet and the lines sent; otherwise it is reported as rejected and ignored. It cannot create `missing`. Accepted rows are capped at confidence 0.5. It is **not measured**: it is tested with a fake model only, because no model endpoint was available to this eval run.
+
+Reading the table: the generic matcher does not reach useful accuracy on `deviate`. It found 0 of 12 gold deviations on dev and seen, because most real deviations are qualitative (copper vs aluminium, single-stage vs multistage), and a word-overlap matcher cannot tell that two lines disagree. It marks most items `unclear` or `missing`, which sends them to a person but is not an answer. It is more useful for standard codes and numeric limits. Bid exclusion precision is 0.65 on dev and 0.20 on the held-out quotes. Merged multi-column text makes some included scope look excluded; two attempted fixes did not help on dev and were reverted. These are known limits, not solved problems.
 
 ## Vocabulary, not answers
 The specialists use domain vocabulary (scope items, spec clauses, lead-time categories). That vocabulary is how they read documents. It is not a table of answers: results come from the files you give it, and with no evidence they hand off instead of guessing. Shown on a synthetic laptop spec (see above), where new vocabulary had to be added; not yet on a real non-electrical tender.

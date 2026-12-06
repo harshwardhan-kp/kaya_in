@@ -620,7 +620,7 @@
   },
   {
    "id": "spec_uh_chiller__ds_trane_ctv",
-   "split": "heldout",
+   "split": "seen",
    "spec": "spec_uh_chiller",
    "datasheet": "ds_trane_ctv",
    "items": [
@@ -674,11 +674,11 @@
      "note": "Trane evaporator incorporates a carbon rupture disc per ASHRAE 15."
     }
    ],
-   "origin": "round-2 fresh held-out (new categories)"
+   "origin": "round-2 fresh set, read while labelling and two matcher bugs fixed after first run: \"seen\", not clean"
   },
   {
    "id": "spec_txst_pump__ds_grundfos_cr",
-   "split": "heldout",
+   "split": "seen",
    "spec": "spec_txst_pump",
    "datasheet": "ds_grundfos_cr",
    "items": [
@@ -732,11 +732,11 @@
      "note": "CR: cast iron head and base with stainless steel parts."
     }
    ],
-   "origin": "round-2 fresh held-out (new categories)"
+   "origin": "round-2 fresh set, read while labelling and two matcher bugs fixed after first run: \"seen\", not clean"
   },
   {
    "id": "spec_txst_xfmr__ds_ermco_3ph",
-   "split": "heldout",
+   "split": "seen",
    "spec": "spec_txst_xfmr",
    "datasheet": "ds_ermco_3ph",
    "items": [
@@ -797,7 +797,195 @@
      "note": "Three-phase pad-mounted transformer brochure."
     }
    ],
-   "origin": "round-2 fresh held-out (new categories)"
+   "origin": "round-2 fresh set, read while labelling and two matcher bugs fixed after first run: \"seen\", not clean"
+  },
+  {
+   "id": "spec_uh_boiler__ds_lochinvar_khb",
+   "split": "heldout",
+   "spec": "spec_uh_boiler",
+   "datasheet": "ds_lochinvar_khb",
+   "origin": "round-2 true held-out",
+   "items": [
+    {
+     "key": "UL 795",
+     "label": "(generic)",
+     "value_re": "UL 795",
+     "gold": "missing",
+     "note": "Sheet never cites UL 795 (0 text hits)."
+    },
+    {
+     "key": "ASHRAE 90.1",
+     "label": "(generic)",
+     "value_re": "90\\.1",
+     "gold": "missing",
+     "note": "No 90.1 mention in the sheet."
+    },
+    {
+     "key": "one-year warranty",
+     "label": "(generic)",
+     "value_re": "(?i)one.year|1.year",
+     "gold": "comply",
+     "note": "Sheet lists 15-year limited and 5-year parts warranties."
+    },
+    {
+     "key": "ASME relief valve",
+     "label": "(generic)",
+     "value_re": "(?i)relief valve",
+     "gold": "comply",
+     "note": "Sheet lists a 30 PSI ASME relief valve."
+    },
+    {
+     "key": "2-inch fiberglass insulation",
+     "label": "(generic)",
+     "value_re": "(?i)insulation",
+     "gold": "missing",
+     "note": "No insulation thickness in the 2-page sheet."
+    },
+    {
+     "key": "stack thermometer",
+     "label": "(generic)",
+     "value_re": "(?i)thermometer",
+     "gold": "missing",
+     "note": "Not on the sheet."
+    },
+    {
+     "key": "5 sq ft heating surface per horsepower",
+     "label": "(generic)",
+     "value_re": "(?i)heating surface",
+     "gold": "missing",
+     "note": "Not on the sheet."
+    }
+   ]
+  },
+  {
+   "id": "spec_umb_rtu__ds_carrier_48fe",
+   "split": "heldout",
+   "spec": "spec_umb_rtu",
+   "datasheet": "ds_carrier_48fe",
+   "origin": "round-2 true held-out",
+   "items": [
+    {
+     "key": "AHRI 340/360",
+     "label": "(generic)",
+     "value_re": "340/360",
+     "gold": "comply",
+     "note": "Carrier cites AHRI 340/360."
+    },
+    {
+     "key": "ARI 270",
+     "label": "(generic)",
+     "value_re": "(?i)270",
+     "gold": "missing",
+     "note": "0 hits for 270 in the product data."
+    },
+    {
+     "key": "ASHRAE 33",
+     "label": "(generic)",
+     "value_re": "(?i)standard 33|ASHRAE 33",
+     "gold": "missing",
+     "note": "0 hits."
+    },
+    {
+     "key": "ASHRAE 15",
+     "label": "(generic)",
+     "value_re": "(?i)standard 15|ASHRAE 15",
+     "gold": "comply",
+     "note": "Carrier cites ASHRAE 15."
+    },
+    {
+     "key": "ASHRAE 90.1",
+     "label": "(generic)",
+     "value_re": "90\\.1",
+     "gold": "comply",
+     "note": "Carrier cites 90.1-2016."
+    },
+    {
+     "key": "NFPA 90A",
+     "label": "(generic)",
+     "value_re": "90A",
+     "gold": "comply",
+     "note": "Carrier: insulation and adhesive shall meet NFPA 90A."
+    },
+    {
+     "key": "UL 1995",
+     "label": "(generic)",
+     "value_re": "1995",
+     "gold": "missing",
+     "note": "Carrier cites UL 60335-2-40, not UL 1995."
+    }
+   ]
+  },
+  {
+   "id": "spec_umb_vfd__ds_abb_ach580",
+   "split": "heldout",
+   "spec": "spec_umb_vfd",
+   "datasheet": "ds_abb_ach580",
+   "origin": "round-2 true held-out",
+   "items": [
+    {
+     "key": "UL 508C",
+     "label": "(generic)",
+     "value_re": "508C",
+     "gold": "missing",
+     "note": "ABB catalog has no UL 508 mention."
+    },
+    {
+     "key": "NEMA ICS 7",
+     "label": "(generic)",
+     "value_re": "ICS 7",
+     "gold": "missing",
+     "note": "No NEMA ICS in the catalog."
+    },
+    {
+     "key": "NFPA 70",
+     "label": "(generic)",
+     "value_re": "NFPA 70",
+     "gold": "missing",
+     "note": "No NFPA in the catalog."
+    },
+    {
+     "key": "power factor 96%",
+     "label": "(generic)",
+     "value_re": "96% under",
+     "gold": "comply",
+     "note": "ABB ACH580-01 power factor 0.98."
+    },
+    {
+     "key": "efficiency 96% at 60 Hz",
+     "label": "(generic)",
+     "value_re": "96% at 60",
+     "gold": "missing",
+     "note": "Catalog gives no efficiency figure."
+    },
+    {
+     "key": "short-circuit withstand kA",
+     "label": "(generic)",
+     "value_re": "(?i)Withstand",
+     "gold": "missing",
+     "note": "No kA rating in the catalog."
+    },
+    {
+     "key": "carrier frequency 0.5-15 kHz",
+     "label": "(generic)",
+     "value_re": "(?i)Carrier Frequency",
+     "gold": "missing",
+     "note": "No carrier frequency range in the catalog."
+    },
+    {
+     "key": "input frequency tolerance +-3%",
+     "label": "(generic)",
+     "value_re": "(?i)Frequency Tolerance",
+     "gold": "comply",
+     "note": "ABB input 48 to 63 Hz covers 60 Hz +-3%."
+    },
+    {
+     "key": "6-pulse for 200hp and less",
+     "label": "(generic)",
+     "value_re": "(?i)6-Pulse",
+     "gold": "comply",
+     "note": "ACH580-01 is a six-pulse drive with DC choke."
+    }
+   ]
   }
  ],
  "bid_cases": [
@@ -908,6 +1096,42 @@
    },
    "note": "Delivery to jobsite priced. Otherwise same notes as the Holland quote.",
    "origin": "round-1 held-out, used as dev from round 2"
+  },
+  {
+   "split": "heldout",
+   "doc": "bid_stonecrest",
+   "vendor": "ESSE-Stonecrest",
+   "origin": "round-2 true held-out",
+   "gold": {
+    "S1": "included",
+    "S2": "excluded",
+    "S3": "included",
+    "S4": "included",
+    "S5": "excluded",
+    "S6": "included",
+    "S7": "not_addressed",
+    "S8": "not_addressed",
+    "S9": "included"
+   },
+   "note": "LTL freight included, offloading not included. Installation, startup, 1 h training listed. NETA by others. Permit included in gas installation line."
+  },
+  {
+   "split": "heldout",
+   "doc": "bid_stonemtn",
+   "vendor": "ESSE-StoneMtn",
+   "origin": "round-2 true held-out",
+   "gold": {
+    "S1": "included",
+    "S2": "included",
+    "S3": "included",
+    "S4": "included",
+    "S5": "excluded",
+    "S6": "included",
+    "S7": "not_addressed",
+    "S8": "not_addressed",
+    "S9": "included"
+   },
+   "note": "FOB jobsite freight, crane setting included. NETA by others. Permit included in gas installation line."
   }
  ],
  "annotation": "Labels written by one annotator (the engineer who built Foreman, an AI-assisted workflow) from reading the source documents, before the held-out cases were run. Not independently double-labelled. Items marked unclear are ones where a human reviewer could reasonably go either way; they are scored as 'not a deviate or missing finding'. Round 2: the round-1 held-out cases are now dev cases (they were seen). A fresh held-out set (new categories) was added after the generic matcher was frozen."

@@ -164,6 +164,9 @@ def spec_statements(text: str) -> List[Dict[str, Any]]:
                 blocks.append((start, " ".join(cur)))
                 cur = []
             continue
+        if cur and re.search(r"[.;]$", cur[-1]) and re.match(r"\s*[A-Z]", ln) and not _ENUM.match(ln):
+            blocks.append((start, " ".join(cur)))  # a finished sentence followed by a new capitalised line is a new statement
+            cur = []
         if _ENUM.match(ln) and cur:
             blocks.append((start, " ".join(cur)))
             cur = []
