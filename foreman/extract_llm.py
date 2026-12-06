@@ -34,11 +34,20 @@ AGENT = "doc_extract"
 SYSTEM = (
     "You extract technical facts from a supplier document for a procurement system. "
     "Reply with JSON only: {\"items\": [{\"label\": str, \"value\": str, \"quote\": str}]}. "
-    "label: a short name for the property (for example 'Main bus ampacity', 'Warranty', 'Delivery time'). "
+    "label: a short property name such as 'Main bus ampacity', 'Warranty', 'Delivery time', 'Voltage', 'Enclosure type', 'Listing'. "
     "value: the value with its unit, using only words and numbers that appear in the quote. "
-    "quote: the exact words copied from the document that state the fact, unchanged. "
-    "Extract only facts that are explicitly stated. Never guess, convert or infer. If nothing is stated, return {\"items\": []}."
+    "quote: the exact words copied from the document, unchanged, containing the value. "
+    "Return one item for EVERY separate fact: ratings, dimensions, weights, times, standards, materials, models. "
+    "Never guess, convert or infer. If the document says a value is optional, extra cost or possible, still quote it exactly. "
+    "Example document: 'The unit is rated 480 V and weighs 90 kg. Delivery is 12 weeks.' "
+    "Example reply: {\"items\": [{\"label\": \"Voltage\", \"value\": \"480 V\", \"quote\": \"The unit is rated 480 V\"}, "
+    "{\"label\": \"Weight\", \"value\": \"90 kg\", \"quote\": \"weighs 90 kg\"}, "
+    "{\"label\": \"Delivery time\", \"value\": \"12 weeks\", \"quote\": \"Delivery is 12 weeks\"}]}"
 )
+
+# Words that make a quoted fact conditional (optional, extra cost, possible). Such facts are kept visible
+# but are NOT passed on as the offered value, so a paid upgrade cannot be read as the base offer.
+CONDITIONAL = re.compile(r"\b(?:extend\w*|upgrade\w*|optional|option|upcharge|for a fee|extra cost|additional cost|at extra|possible|may be|can be|could|if requested|available as)\b", re.I)
 
 
 def configured() -> bool:
@@ -99,7 +108,8 @@ def validate(items: Any, source_text: str) -> Tuple[List[Dict[str, Any]], List[D
         if key in seen:
             continue
         seen.add(key)
-        accepted.append({"label": label, "value": value, "quote": quote, "lines": list(loc)})
+        cond = CONDITIONAL.search(quote)
+        accepted.append({"label": label, "value": value, "quote": quote, "lines": list(loc), "conditional": bool(cond)})
     return accepted, rejected
 
 
@@ -135,7 +145,11 @@ def run(text: str, doc_name: str = "document", timeout: int = 300, call_model=No
                                      "error": f"{type(e).__name__}: {e}"}, [], 0.0,
                              ["the model call failed or returned unusable output: nothing was extracted, nothing was guessed"], t)
     items = parsed.get("items") if isinstance(parsed, dict) else None
-    accepted, rejected = validate(items, text)
+    accepted_all, rejected = validate(items, text)
+    accepted = [a for a in accepted_all if not a["conditional"]]
+    conditional = [a for a in accepted_all if a["conditional"]]
+    if conditional:
+        reasons.append(f"{len(conditional)} extracted fact(s) are optional or conditional in the source (quote says option, upgrade, extension or similar) and were not used as the offered value")
     if rejected:
         reasons.append(f"{len(rejected)} model item(s) were rejected by the verbatim-quote check and not used")
     if not accepted:
@@ -145,7 +159,7 @@ def run(text: str, doc_name: str = "document", timeout: int = 300, call_model=No
                         [source(doc_name, f"line {a['lines'][0]}" if a["lines"][0] == a["lines"][1] else f"lines {a['lines'][0]}-{a['lines'][1]}", a["quote"])],
                         0.6, "extracted", {"label": a["label"], "value": a["value"]})
                 for i, a in enumerate(accepted, start=1)]
-    result = {"doc": doc_name, "accepted": accepted, "rejected": rejected,
+    result = {"doc": doc_name, "accepted": accepted, "conditional_not_used": conditional, "rejected": rejected,
               "extracted_text": "\n".join(f"{a['label']}: {a['value']}" for a in accepted),
               "model_run": {**info, "wall_seconds_incl_validation": round(t.ms() / 1000, 2), "cost_usd": 0.0,
                             "cost_note": "local open-weight model: no per-call fee; the cost is the machine's compute time shown above"}}
