@@ -117,3 +117,15 @@ data/               synthetic sample projects (alpha, bravo)
 tests/              30 tests: units, no built-in answers, sources, restart, gate, MCP
 docs/               pitch deck and screenshots
 ```
+
+## Confidence and calibration
+See [docs/CONFIDENCE.md](docs/CONFIDENCE.md): every rule that sets a confidence number, and a walk-forward calibration check for lead time (`evals/lead_time_backtest.py`). Result is mixed and reported as is: about right on one sample dataset, too narrow on the one with lengthening lead times.
+
+## Sample run logs
+`docs/runs/alpha` and `docs/runs/bravo` hold the real action log (`actions.jsonl`) and final state from running `python -m foreman run <dataset> --fresh` on the synthetic data.
+
+## Vocabulary, not answers
+The specialists use domain vocabulary (scope items, spec clauses, lead-time categories). That vocabulary is how they read documents. It is not a table of answers: results come from the files you give it, and with no evidence they hand off instead of guessing. Not yet shown on a real, non-electrical spec; that is on the list below.
+
+## Not done yet
+Real-document (PDF) ingestion and an evaluation table on real documents; discovery from live public sources; an open-weight extraction model; testing the MCP server against an official client SDK.
