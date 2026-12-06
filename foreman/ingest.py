@@ -495,7 +495,10 @@ def to_bid(text: str, vendor: Optional[str] = None) -> Dict[str, Any]:
         if len(s) < 8 or s in seen:
             continue
         seen.add(s)
-        if _EXCL.search(s):
+        # a price line that says "taxes excluded" is a pricing basis, not a scope exclusion
+        s_chk = re.sub(r"\b(?:sales )?tax(?:es)?\s+(?:are\s+)?(?:excluded|not included)|(?:excluding|excludes?|exclusive of)\s+(?:sales )?tax(?:es)?",
+                       "", s, flags=re.I)
+        if _EXCL.search(s_chk):
             exclusions.append(f"- {s}")
         elif _COND.search(s):
             conditions.append(f"- {s}")

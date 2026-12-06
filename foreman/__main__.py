@@ -6,6 +6,8 @@
   serve [--port 8765]                            dashboard + HTTP API
   mcp                                            MCP server on stdio (for Amber or any MCP client)
   tool <name> <args.json>                        call one specialist directly
+  ingest FILE [--kind spec|datasheet|bid] [--vendor NAME]   PDF or text -> normalised text + report
+  check-docs SPEC DATASHEET [--vendor NAME]      PDF/text spec + datasheet -> spec_compliance envelope
 """
 from __future__ import annotations
 
@@ -70,6 +72,19 @@ def main(argv=None) -> int:
         from .registry import call
         args = json.loads(Path(a[2]).read_text()) if len(a) > 2 else {}
         print(json.dumps(call(a[1], args), indent=2))
+        return 0
+    if cmd == "ingest":
+        from .ingest import ingest_file
+        kind = a[a.index("--kind") + 1] if "--kind" in a else "datasheet"
+        vendor = a[a.index("--vendor") + 1] if "--vendor" in a else None
+        res = ingest_file(a[1], kind, vendor)
+        print(res["text"])
+        print(json.dumps({"method": res.get("method"), **res.get("report", {})}, indent=2), file=sys.stderr)
+        return 0
+    if cmd == "check-docs":
+        from .ingest import check_documents
+        vendor = a[a.index("--vendor") + 1] if "--vendor" in a else None
+        print(json.dumps(check_documents(a[1], a[2], vendor), indent=2))
         return 0
     print(__doc__)
     return 2

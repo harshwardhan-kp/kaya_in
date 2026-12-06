@@ -95,7 +95,7 @@ Examples are in `data/alpha/` and `data/bravo/`.
 
 ## Honest limits
 
-* Parsing expects `label: value` text and the bid layout above. PDFs and scans must be converted to text first. A messy layout becomes `unclear` or `missing` and goes to a person, it is not guessed.
+* Parsing expects `label: value` text and the bid layout above. PDFs are converted by `foreman/ingest.py` (see the eval section for how well); scanned PDFs are not read. A messy layout becomes `unclear` or `missing` and goes to a person, it is not guessed.
 * Label matching uses a small domain vocabulary (short-circuit rating, ampacity, enclosure, and so on) plus token overlap. A new product family may need more vocabulary in `foreman/common.py`.
 * Lead-time and delay ranges are empirical quantiles of the supplied history, not a forecasting model.
 * Vendor discovery from the open web is not built: `product_discovery` searches a catalogue you supply.
@@ -124,10 +124,50 @@ See [docs/CONFIDENCE.md](docs/CONFIDENCE.md): every rule that sets a confidence 
 ## Sample run logs
 `docs/runs/alpha` and `docs/runs/bravo` hold the real action log (`actions.jsonl`) and final state from running `python -m foreman run <dataset> --fresh` on the synthetic data.
 
+## Real documents: PDF ingestion and measured accuracy
+
+`python -m foreman ingest FILE.pdf --kind spec|datasheet|bid` turns a PDF into the plain text the specialists read, and `python -m foreman check-docs SPEC.pdf DATASHEET.pdf` runs spec compliance on two PDFs. It uses `pdftotext -layout` when present, with a pure-Python fallback that only handles Flate-compressed text streams. Scanned PDFs return a warning and go to a person. Ingestion handles dot leaders, column tables, wrapped lines, repeated headers and footers, and prose requirements. `foreman/spec_compliance.py` got small optional parameters so the ingested labels are only compared with datasheet lines of the same label.
+
+**Eval set.** 15 public documents, listed by URL and SHA-256 in `evals/data/manifest.json` (not committed; `python evals/fetch.py` downloads and verifies them). 10 spec/datasheet pairs (70 requirement items) and 6 bid cases (9 scope items each, 54 items). Gold labels are in `evals/data/gold.json`. Run `python evals/run_eval.py`.
+
+* Dev split: switchboard specs (Northwestern, Texas State) with Siemens RapidSBx, Noark MxS and Modular UL891 sheets; bids Myers/Banning, Quinn/Banning, Polarity/Holland. Rules were adjusted using these.
+* Held-out split: generator specs (Northwestern, Texas State) with Generac SD175 and MD1000 sheets; bids WPI/Webb County, Cummins/Holland, Cummins/Ecorse. No rule was adjusted after looking at held-out results. Disclosure: held-out was run once before tuning (`evals/results_v0_before_tuning.json`) and again after tuning on dev.
+* Gold labels come from one annotator (AI-assisted), written before the held-out run. N is small. Treat the numbers as a rough guide, not a benchmark.
+* "raw" feeds `pdftotext` output straight to the specialist with no ingestion, to show what the ingestion layer adds.
+
+| Specialist | Mode | Split | Gold items | Finding class | Precision | Recall | TP / FP / FN | Status accuracy |
+|---|---|---|---|---|---|---|---|---|
+| spec_compliance | pipeline | dev | 48 | deviate | 1.00 | 0.60 | 3 / 0 / 2 | 32 / 42 |
+|  |  |  |  | missing | 0.84 | 0.70 | 16 / 3 / 7 |  |
+| spec_compliance | pipeline | heldout | 22 | deviate | 0.00 | 0.00 | 0 / 3 / 4 | 0 / 19 |
+|  |  |  |  | missing | 0.00 | 0.00 | 0 / 5 / 4 |  |
+| spec_compliance | pipeline | all | 70 | deviate | 0.50 | 0.33 | 3 / 3 / 6 | 32 / 61 |
+|  |  |  |  | missing | 0.67 | 0.59 | 16 / 8 / 11 |  |
+| spec_compliance | raw | dev | 48 | deviate | 0.00 | 0.00 | 0 / 2 / 5 | 3 / 42 |
+|  |  |  |  | missing | 0.01 | 0.13 | 3 / 422 / 20 |  |
+| spec_compliance | raw | heldout | 22 | deviate | n/a | 0.00 | 0 / 0 / 4 | 0 / 19 |
+|  |  |  |  | missing | 0.00 | 0.00 | 0 / 388 / 4 |  |
+| spec_compliance | raw | all | 70 | deviate | 0.00 | 0.00 | 0 / 2 / 9 | 3 / 61 |
+|  |  |  |  | missing | 0.00 | 0.11 | 3 / 810 / 24 |  |
+| bid_leveling | pipeline | dev | 27 | excluded | 0.50 | 0.88 | 7 / 7 / 1 | 17 / 27 |
+|  |  |  |  | not_addressed | 0.75 | 1.00 | 9 / 3 / 0 |  |
+| bid_leveling | pipeline | heldout | 27 | excluded | 0.75 | 1.00 | 15 / 5 / 0 | 20 / 27 |
+|  |  |  |  | not_addressed | 0.71 | 1.00 | 5 / 2 / 0 |  |
+| bid_leveling | pipeline | all | 54 | excluded | 0.65 | 0.96 | 22 / 12 / 1 | 37 / 54 |
+|  |  |  |  | not_addressed | 0.74 | 1.00 | 14 / 5 / 0 |  |
+| bid_leveling | raw | dev | 27 | excluded | n/a | 0.00 | 0 / 0 / 8 | 9 / 27 |
+|  |  |  |  | not_addressed | 0.33 | 1.00 | 9 / 18 / 0 |  |
+| bid_leveling | raw | heldout | 27 | excluded | 0.71 | 0.33 | 5 / 2 / 10 | 10 / 27 |
+|  |  |  |  | not_addressed | 0.25 | 1.00 | 5 / 15 / 0 |  |
+| bid_leveling | raw | all | 54 | excluded | 0.71 | 0.22 | 5 / 2 / 18 | 19 / 54 |
+|  |  |  |  | not_addressed | 0.30 | 1.00 | 14 / 33 / 0 |  |
+
+Reading the table: the dev numbers are partly tuned, so they are optimistic. The held-out spec numbers are poor: the attribute vocabulary was built for switchboards and does not cover generator terms (table rows with a unit column, frequency regulation, manufacturer lists, THD, NFPA wording), and the specialist hands most of those items to a person as `missing` or `unclear` rather than guessing. Bid exclusion recall is high but precision is mid (about 0.5 to 0.75): merged text blocks from multi-column proposals make some included scope look excluded. Both are known limits.
+
 ## Vocabulary, not answers
 The specialists use domain vocabulary (scope items, spec clauses, lead-time categories). That vocabulary is how they read documents. It is not a table of answers: results come from the files you give it, and with no evidence they hand off instead of guessing. Not yet shown on a real, non-electrical spec; that is on the list below.
 
 ## Not done yet
-Real-document (PDF) ingestion and an evaluation table on real documents; discovery from live public sources; an open-weight extraction model; testing the MCP server against an official client SDK.
+Better held-out accuracy on non-switchboard documents and a larger, multi-annotator eval set; discovery from live public sources; an open-weight extraction model; testing the MCP server against an official client SDK.
 
 CI: the workflow is in `docs/ci.yml.example` (copy to `.github/workflows/ci.yml`); it was not pushed as a workflow because the push token has no `workflow` scope. Locally: `python -W error::ResourceWarning -m unittest discover -s tests` passes.
