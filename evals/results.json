@@ -141,9 +141,9 @@
      },
      "missing": {
       "tp": 7,
-      "fp": 268,
+      "fp": 269,
       "fn": 20,
-      "precision": 0.025454545454545455,
+      "precision": 0.025362318840579712,
       "recall": 0.25925925925925924,
       "precision_gold_only": 0.5384615384615384
      },
@@ -165,11 +165,11 @@
      },
      "missing": {
       "tp": 3,
-      "fp": 59,
+      "fp": 61,
       "fn": 6,
-      "precision": 0.04838709677419355,
+      "precision": 0.046875,
       "recall": 0.3333333333333333,
-      "precision_gold_only": 1.0
+      "precision_gold_only": 0.6
      },
      "status_accuracy": {
       "n": 22,
@@ -189,9 +189,9 @@
      },
      "missing": {
       "tp": 6,
-      "fp": 77,
+      "fp": 79,
       "fn": 8,
-      "precision": 0.07228915662650602,
+      "precision": 0.07058823529411765,
       "recall": 0.42857142857142855,
       "precision_gold_only": 0.6
      },
@@ -237,11 +237,11 @@
      },
      "missing": {
       "tp": 24,
-      "fp": 502,
+      "fp": 507,
       "fn": 38,
-      "precision": 0.045627376425855515,
+      "precision": 0.04519774011299435,
       "recall": 0.3870967741935484,
-      "precision_gold_only": 0.6857142857142857
+      "precision_gold_only": 0.6486486486486487
      },
      "status_accuracy": {
       "n": 129,
@@ -390,26 +390,47 @@
    "pipeline": {
     "dev": {
      "excluded": {
-      "tp": 22,
-      "fp": 12,
-      "fn": 1,
-      "precision": 0.6470588235294118,
-      "recall": 0.9565217391304348
+      "tp": 21,
+      "fp": 9,
+      "fn": 2,
+      "precision": 0.7,
+      "recall": 0.9130434782608695
      },
      "not_addressed": {
       "tp": 14,
-      "fp": 5,
+      "fp": 3,
       "fn": 0,
-      "precision": 0.7368421052631579,
+      "precision": 0.8235294117647058,
       "recall": 1.0
      },
      "status_accuracy": {
       "n": 54,
-      "correct": 37
+      "correct": 41
      },
      "gold_items": 54
     },
     "seen": {
+     "excluded": {
+      "tp": 1,
+      "fp": 3,
+      "fn": 2,
+      "precision": 0.25,
+      "recall": 0.3333333333333333
+     },
+     "not_addressed": {
+      "tp": 4,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 18,
+      "correct": 11
+     },
+     "gold_items": 18
+    },
+    "heldout": {
      "excluded": {
       "tp": 0,
       "fp": 0,
@@ -430,27 +451,6 @@
      },
      "gold_items": 0
     },
-    "heldout": {
-     "excluded": {
-      "tp": 1,
-      "fp": 4,
-      "fn": 2,
-      "precision": 0.2,
-      "recall": 0.3333333333333333
-     },
-     "not_addressed": {
-      "tp": 4,
-      "fp": 9,
-      "fn": 0,
-      "precision": 0.3076923076923077,
-      "recall": 1.0
-     },
-     "status_accuracy": {
-      "n": 18,
-      "correct": 5
-     },
-     "gold_items": 18
-    },
     "heldout2": {
      "excluded": {
       "tp": 3,
@@ -461,35 +461,35 @@
      },
      "not_addressed": {
       "tp": 10,
-      "fp": 12,
+      "fp": 10,
       "fn": 0,
-      "precision": 0.45454545454545453,
+      "precision": 0.5,
       "recall": 1.0
      },
      "status_accuracy": {
       "n": 27,
-      "correct": 13
+      "correct": 15
      },
      "gold_items": 27
     },
     "all": {
      "excluded": {
-      "tp": 26,
-      "fp": 18,
-      "fn": 6,
-      "precision": 0.5909090909090909,
-      "recall": 0.8125
+      "tp": 25,
+      "fp": 14,
+      "fn": 7,
+      "precision": 0.6410256410256411,
+      "recall": 0.78125
      },
      "not_addressed": {
       "tp": 28,
-      "fp": 26,
+      "fp": 17,
       "fn": 0,
-      "precision": 0.5185185185185185,
+      "precision": 0.6222222222222222,
       "recall": 1.0
      },
      "status_accuracy": {
       "n": 99,
-      "correct": 55
+      "correct": 67
      },
      "gold_items": 99
     }
@@ -520,27 +520,6 @@
      "excluded": {
       "tp": 0,
       "fp": 0,
-      "fn": 0,
-      "precision": null,
-      "recall": null
-     },
-     "not_addressed": {
-      "tp": 0,
-      "fp": 0,
-      "fn": 0,
-      "precision": null,
-      "recall": null
-     },
-     "status_accuracy": {
-      "n": 0,
-      "correct": 0
-     },
-     "gold_items": 0
-    },
-    "heldout": {
-     "excluded": {
-      "tp": 0,
-      "fp": 0,
       "fn": 3,
       "precision": null,
       "recall": 0.0
@@ -557,6 +536,27 @@
       "correct": 4
      },
      "gold_items": 18
+    },
+    "heldout": {
+     "excluded": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null
+     },
+     "not_addressed": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null
+     },
+     "status_accuracy": {
+      "n": 0,
+      "correct": 0
+     },
+     "gold_items": 0
     },
     "heldout2": {
      "excluded": {
@@ -2117,7 +2117,7 @@
     "vendor": "Quinn",
     "scope": "S4",
     "gold": "included",
-    "system": "excluded"
+    "system": "included"
    },
    {
     "split": "dev",
@@ -2152,7 +2152,7 @@
     "vendor": "Quinn",
     "scope": "S9",
     "gold": "included",
-    "system": "excluded"
+    "system": "included"
    },
    {
     "split": "dev",
@@ -2180,7 +2180,7 @@
     "vendor": "Polarity",
     "scope": "S4",
     "gold": "included",
-    "system": "not_addressed"
+    "system": "included"
    },
    {
     "split": "dev",
@@ -2222,7 +2222,7 @@
     "vendor": "WPI",
     "scope": "S1",
     "gold": "included",
-    "system": "not_addressed"
+    "system": "included"
    },
    {
     "split": "dev",
@@ -2243,7 +2243,7 @@
     "vendor": "WPI",
     "scope": "S4",
     "gold": "excluded",
-    "system": "excluded"
+    "system": "included"
    },
    {
     "split": "dev",
@@ -2369,7 +2369,7 @@
     "vendor": "CumminsEcorse",
     "scope": "S4",
     "gold": "included",
-    "system": "excluded"
+    "system": "included"
    },
    {
     "split": "dev",
@@ -2407,126 +2407,126 @@
     "system": "excluded"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-Stonecrest",
     "scope": "S1",
     "gold": "included",
     "system": "excluded"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-Stonecrest",
     "scope": "S2",
     "gold": "excluded",
     "system": "excluded"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-Stonecrest",
     "scope": "S3",
     "gold": "included",
     "system": "not_addressed"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-Stonecrest",
     "scope": "S4",
     "gold": "included",
-    "system": "not_addressed"
+    "system": "included"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-Stonecrest",
     "scope": "S5",
     "gold": "excluded",
     "system": "not_addressed"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-Stonecrest",
     "scope": "S6",
     "gold": "included",
-    "system": "not_addressed"
+    "system": "included"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-Stonecrest",
     "scope": "S7",
     "gold": "not_addressed",
     "system": "not_addressed"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-Stonecrest",
     "scope": "S8",
     "gold": "not_addressed",
     "system": "not_addressed"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-Stonecrest",
     "scope": "S9",
     "gold": "included",
-    "system": "not_addressed"
+    "system": "included"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-StoneMtn",
     "scope": "S1",
     "gold": "included",
-    "system": "not_addressed"
+    "system": "included"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-StoneMtn",
     "scope": "S2",
     "gold": "included",
     "system": "not_addressed"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-StoneMtn",
     "scope": "S3",
     "gold": "included",
     "system": "excluded"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-StoneMtn",
     "scope": "S4",
     "gold": "included",
-    "system": "not_addressed"
+    "system": "included"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-StoneMtn",
     "scope": "S5",
     "gold": "excluded",
     "system": "not_addressed"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-StoneMtn",
     "scope": "S6",
     "gold": "included",
-    "system": "excluded"
+    "system": "included"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-StoneMtn",
     "scope": "S7",
     "gold": "not_addressed",
     "system": "not_addressed"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-StoneMtn",
     "scope": "S8",
     "gold": "not_addressed",
     "system": "not_addressed"
    },
    {
-    "split": "heldout",
+    "split": "seen",
     "vendor": "ESSE-StoneMtn",
     "scope": "S9",
     "gold": "included",
@@ -2558,7 +2558,7 @@
     "vendor": "TotalEnergy",
     "scope": "S4",
     "gold": "included",
-    "system": "not_addressed"
+    "system": "included"
    },
    {
     "split": "heldout2",
@@ -2719,7 +2719,7 @@
     "vendor": "FMPower",
     "scope": "S9",
     "gold": "included",
-    "system": "not_addressed"
+    "system": "included"
    }
   ],
   "spec_generic": [
@@ -3274,7 +3274,7 @@
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "single stage end-suction",
     "gold": "deviate",
-    "system": "unclear"
+    "system": "missing"
    },
    {
     "split": "seen",
@@ -3288,7 +3288,7 @@
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "mechanical shaft seals",
     "gold": "comply",
-    "system": "unclear"
+    "system": "missing"
    },
    {
     "split": "seen",

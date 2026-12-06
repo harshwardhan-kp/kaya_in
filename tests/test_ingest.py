@@ -124,3 +124,13 @@ class GroupedHandoff(unittest.TestCase):
         self.assertEqual(sum(1 for f in d["findings"] if "needs_review" in str(f)), 1)
         self.assertEqual(len(d["result"]["handoff"]), 1)
         self.assertEqual(len(d["result"]["requirements"]), 3)
+
+
+class UnpricedScope(unittest.TestCase):
+    def test_unpriced_positive_scope_lines_become_unpriced_items(self):
+        from foreman import ingest
+        t = "- Startup by factory authorized technician\n- Freight to job site.\n- NETA testing by others\n- Fuel not included\n"
+        r = ingest.to_bid(t, "V")
+        self.assertEqual(r["items"], 2)
+        self.assertNotIn("$", "".join(l for l in r["text"].splitlines() if l.startswith("- Startup")))
+        self.assertEqual(r["exclusions"], 2)

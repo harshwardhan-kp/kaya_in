@@ -484,6 +484,14 @@ _COND = re.compile(r"escalat|surcharge|subject to change|valid|liquidated|back ?
                    r"after (?:receipt|approval|submittal)|\bARO\b|\bADA\b", re.I)
 
 
+# Unpriced scope statements ("Freight to job site", "Startup by factory technician"). A priced line is not the only way a quote
+# says something is included. Used only when the statement has no negation and is not an exclusion; nothing gets a price.
+_POS_SCOPE = re.compile(r"\bfreight\b[^.]{0,40}\b(?:job ?site|site|destination)\b|\bdeliver\w*\b[^.]{0,30}\b(?:job ?site|site)\b|"
+                        r"\boff-?load\w*|\bcrane\b|\brigging\b|\binstall(?:ation|ing|ed)?\b|\bstart-?\s?up\b|\bcommissioning\b|"
+                        r"\btraining\b|\bpermits?\b", re.I)
+_NEG = re.compile(r"\b(?:not|no|nor|without|excl\w*|others?|except|unless|additional|extra|if required|optional|cost)\b", re.I)
+
+
 def _statements(text: str) -> List[Tuple[str, Line]]:
     out: List[Tuple[str, Line]] = []
     buf, first = "", None
@@ -501,7 +509,7 @@ def _statements(text: str) -> List[Tuple[str, Line]]:
     return out
 
 
-def to_bid(text: str, vendor: Optional[str] = None) -> Dict[str, Any]:
+def to_bid(text: str, vendor: Optional[str] = None, unpriced: bool = True) -> Dict[str, Any]:
     """Proposal text -> the bid layout bid_leveling.parse_bid reads.
 
     Exclusions: any statement that says excluded / not included / by others / does not include.
@@ -523,6 +531,8 @@ def to_bid(text: str, vendor: Optional[str] = None) -> Dict[str, Any]:
         m = re.match(r"^(?:(\d+)\s+)?(.{4,70}?)[\s:]+\$\s*([0-9][0-9,]*(?:\.\d+)?)\b", s)
         if m and not re.search(r"total|tax|sub-?total|escalat", s, re.I):
             items.append(f"- {m.group(2).strip(' .:')} | {m.group(1) or 1} | ${m.group(3)}")
+        elif unpriced and not _EXCL.search(s_chk) and not _NEG.search(s) and _POS_SCOPE.search(s) and len(s) <= 160:
+            items.append(f"- {s.strip(' .:')} | 1 |")
     head = []
     if vendor:
         head.append(f"Vendor: {vendor}")

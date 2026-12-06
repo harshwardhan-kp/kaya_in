@@ -1286,10 +1286,10 @@
    "origin": "round-1 held-out, used as dev from round 2"
   },
   {
-   "split": "heldout",
+   "split": "seen",
    "doc": "bid_stonecrest",
    "vendor": "ESSE-Stonecrest",
-   "origin": "round-2 true held-out",
+   "origin": "round-2 held-out; first run 5/18, then used to design the unpriced-scope rule, so now seen",
    "gold": {
     "S1": "included",
     "S2": "excluded",
@@ -1304,10 +1304,10 @@
    "note": "LTL freight included, offloading not included. Installation, startup, 1 h training listed. NETA by others. Permit included in gas installation line."
   },
   {
-   "split": "heldout",
+   "split": "seen",
    "doc": "bid_stonemtn",
    "vendor": "ESSE-StoneMtn",
-   "origin": "round-2 true held-out",
+   "origin": "round-2 held-out; first run 5/18, then used to design the unpriced-scope rule, so now seen",
    "gold": {
     "S1": "included",
     "S2": "included",
