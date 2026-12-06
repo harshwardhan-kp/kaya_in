@@ -1,28 +1,29 @@
-Foreman demo video - narration script (approx 2 min 7 s)
+Foreman demo video: final narration script (about 2 min 10 s).
+Scene markers start with //. They are not spoken.
 
-[Title]
-Foreman. Six procurement specialists that Amber can rely on, without a person checking every answer.
+// TITLE
+Foreman. Eight procurement specialists that Amber can rely on, without a person checking every answer.
 
-[Problem]
+// PROBLEM
 A late switchgear, or one exclusion missed in a bid, costs weeks. Today that checking is done by hand, and the cheapest number is rarely the cheapest bid.
 
-[Run]
-Here is Foreman on a four-eighty-volt switchboard package. One goal goes in: order by December fourteenth, within budget, delivered by September twenty twenty-seven. The conductor runs six specialists in sequence. Each one does one job, and hands its result to the next in the same structured envelope.
+// THE RUN
+Here is Foreman on a four-eighty-volt switchboard package. One goal goes in: order by December fourteenth, within budget, delivered by September twenty twenty-seven. The conductor runs six workflow specialists in sequence. Each one does one job, and hands its result to the next in the same structured envelope.
 
-[Memo]
+// AWARD MEMO
 The award memo is the hero. It recommends Voltara at five hundred fifteen thousand, leveled. Not the quoted four sixty-eight five, because leveling priced the freight and commissioning Voltara left out, using only the other bids' own numbers. Northgrid was cheapest, and it is out: fifty kA against a sixty-five kA spec, aluminum bus against copper, and an expired price validity.
 
-[Trust]
+// EVIDENCE
 Every claim carries its source: the document, the line, and the quoted text. A finding with no source is withheld, and forces a human handoff. Missing evidence is shown as missing. Confidence is on every finding, and the memo says why it is only point six.
 
-[History]
+// DELIVERY RISK
 The check that matters most: the quote says thirty-eight weeks, but this vendor's own history says forty-four point seven at p ninety, landing after the need-by date. The award itself carries a seventy-five percent chance of arriving late.
 
-[Crash]
+// RESTART SAFE
 The conductor is restart safe. Crash it after leveling, and it resumes, skipping finished steps. Nothing runs twice. Every action is logged.
 
-[Gate - climax]
+// HUMAN GATE
 And then it stops. The award cannot be undone, so a person decides. Approving only drafts the notice. Foreman never sends anything itself.
 
-[Close]
-It runs offline, in about forty milliseconds, at zero cost, with no packages to install. And the same code runs a second dataset it was never tuned for. Foreman: agents you can check, and a person where it counts.
+// RESULT
+It runs offline, in about forty milliseconds, at zero cost, with no packages to install. And the same code runs a second dataset, with different labels and units. Foreman: agents you can check, and a person where it counts.

@@ -1,0 +1,557 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0F1114;width:1600px;height:900px;overflow:hidden;font-family:'Noto Sans',sans-serif;color:#E8E6E1}
+:root{--bg:#0F1114;--panel:#171A1F;--panel2:#1D2128;--line:#2A2F37;--acc:#FF8A2A;--text:#E8E6E1;--mute:#8B919B;--dim:#5b616b;--ok:#4CC38A;--bad:#F2766B;--warn:#F0C04A;--mono:'Noto Sans Mono',monospace}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:hidden}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 500px at var(--gx,30%) 20%,rgba(255,138,42,.10),transparent 70%),#0F1114}
+#grid{position:absolute;inset:-60px;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px}
+#content{position:absolute;left:0;top:0;width:1600px;height:750px;overflow:hidden}
+.sc{position:absolute;left:0;top:0;width:1600px;height:750px;opacity:0;will-change:transform,opacity}
+.cam{position:absolute;left:0;top:0;width:1600px;height:750px;transform-origin:0 0}
+.abs{position:absolute}
+.mono{font-family:var(--mono)}
+.kick{font:600 15px var(--mono);letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
+.mute{color:var(--mute)}
+.card{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+#band{position:absolute;left:0;top:750px;width:1600px;height:150px;background:#0A0C0F;border-top:1px solid #2a2f37}
+#band:before{content:'';position:absolute;left:0;top:-1px;height:2px;width:var(--prog,0%);background:var(--acc);box-shadow:0 0 14px rgba(255,138,42,.9)}
+#caps{position:absolute;left:80px;right:80px;top:0;height:150px}
+.cap{position:absolute;left:0;right:0;top:0;height:150px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 14px;font:600 44px 'Noto Sans';letter-spacing:-.005em;line-height:1.15;text-align:center;opacity:0}
+.cap span{display:inline-block;will-change:transform,opacity,filter}
+#hud{position:absolute;left:0;top:0;width:1600px;height:80px;pointer-events:none}
+#sweep{position:absolute;top:0;height:750px;width:340px;left:-400px;background:linear-gradient(90deg,transparent,rgba(255,138,42,.0) 10%,rgba(255,138,42,.20) 70%,rgba(255,170,90,.95) 99%,transparent);filter:blur(1px);mix-blend-mode:screen}
+.pill{display:inline-block;font:600 15px var(--mono);letter-spacing:.08em;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--mute)}
+.h1{font-weight:800;letter-spacing:-.02em}
+.jsonc{font:500 25px/1.5 var(--mono);color:#cfd3da;white-space:pre}
+.jk{color:#8fb7ff}.jv{color:#ffd28a}.js{color:#9be3b7}
+.node{position:absolute;width:150px;height:96px;border-radius:14px;background:var(--panel);border:1px solid var(--line);padding:14px 14px}
+.node .n{font:600 12px var(--mono);color:var(--dim);letter-spacing:.1em}
+.node .t{font:700 18px/1.15 'Noto Sans';margin-top:6px}
+.dotx{position:absolute;right:12px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--dim)}
+.env{position:absolute;width:116px;height:74px;border-radius:12px;background:linear-gradient(180deg,#2a2218,#1c1812);border:2px solid var(--acc);box-shadow:0 0 30px rgba(255,138,42,.55)}
+.env .f{position:absolute;left:0;right:0;top:0;height:36px;border-bottom:2px solid rgba(255,138,42,.6);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env b{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:700 13px var(--mono);color:var(--acc);letter-spacing:.05em}
+</style></head>
+<body>
+<div id="stage">
+ <div id="bg"><div id="grid"></div></div>
+ <div id="content"></div>
+ <div id="sweep"></div>
+ <div id="hud"></div>
+ <div id="band"><div id="caps"></div></div>
+</div>
+<script src="data.js"></script><script src="warp.js"></script>
+<script>
+// ---------- helpers ----------
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const E={lin:x=>x,io:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,out:x=>1-Math.pow(1-x,3),outq:x=>1-Math.pow(1-x,5),
+ back:x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},in:x=>x*x*x};
+const P=(t,a,b,e=E.out)=>e(clamp((t-a)/(b-a)));
+const L=(a,b,x)=>a+(b-a)*x;
+function K(t,pts,e=E.io){if(t<=pts[0][0])return pts[0][1];for(let i=0;i<pts.length-1;i++){if(t<=pts[i+1][0]){const [t0,v0]=pts[i],[t1,v1]=pts[i+1];return L(v0,v1,e((t-t0)/(t1-t0)))}}return pts[pts.length-1][1]}
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const $=(h,parent)=>{const d=document.createElement('div');d.innerHTML=h.trim();const e=d.firstElementChild;if(parent)parent.appendChild(e);return e};
+function S(e,o){ // set style props
+ const x=o.x??0,y=o.y??0,s=o.s??1,r=o.r??0;
+ e.style.transform=`translate(${x}px,${y}px) scale(${o.sx??s},${o.sy??s}) rotate(${r}deg)`;
+ if(o.o!==undefined)e.style.opacity=o.o;
+ if(o.b!==undefined)e.style.filter=o.b>0.05?`blur(${o.b}px)`:'none';
+}
+function camT(c,cx,cy,s){c.style.transform=`translate(${800-cx*s}px,${375-cy*s}px) scale(${s})`}
+function typed(str,t,a,b){const n=Math.floor(str.length*P(t,a,b,E.lin));return str.slice(0,n)}
+function count(t,a,b,v0,v1){return L(v0,v1,P(t,a,b,E.outq))}
+const ACC='#FF8A2A';
+const IMG=n=>`shots/${n}.png`;
+
+// ---------- timeline ----------
+const T=[0,7.4,18.0,36.5,61.0,79.0,93.5,103.0,112.5,127.4];
+const NAMES=['01 · INTRO','02 · PROBLEM','03 · THE RUN','04 · AWARD MEMO','05 · EVIDENCE','06 · DELIVERY RISK','07 · RESTART SAFE','08 · HUMAN GATE','09 · RESULT'];
+const CAPS=[
+[0.0,0.81,"Foreman."],[1.5,4.55,"Eight procurement specialists that Amber can rely on,"],[4.86,6.95,"without a person checking every answer."],
+[7.85,8.72,"A late switchgear,"],[9.02,10.54,"or one exclusion missed in a bid,"],[10.88,11.96,"costs weeks."],[12.57,14.59,"Today that checking is done by hand,"],[14.95,17.39,"and the cheapest number is rarely the cheapest bid."],
+[18.35,21.12,"Here is Foreman on a 480 V switchboard package."],[21.59,22.52,"One goal goes in:"],[23.02,25.17,"order by December 14,"],[25.48,27.3,"within budget, delivered by September 2027."],[28.32,30.89,"The conductor runs six workflow specialists in sequence."],[31.29,32.63,"Each one does one job,"],[32.93,36.14,"and hands its result to the next in the same structured envelope."],
+[36.99,38.35,"The award memo is the hero."],[38.89,42.14,"It recommends Voltara at 515,000, leveled."],[42.65,44.44,"Not the quoted 468,500,"],[44.82,48.05,"because leveling priced the freight and commissioning Voltara left out,"],[48.4,50.48,"using only the other bids' own numbers."],[51.31,52.62,"Northgrid was cheapest,"],[52.94,53.55,"and it is out:"],[54.08,56.58,"50 kA against a 65 kA spec,"],[57.03,58.58,"aluminum bus against copper,"],[59.0,60.56,"and an expired price validity."],
+[61.4,63.03,"Every claim carries its source:"],[63.47,64.82,"the document, the line,"],[65.18,66.26,"and the quoted text."],[66.79,70.63,"A finding with no source is withheld, and forces a human handoff."],[71.25,73.16,"Missing evidence is shown as missing."],[74.0,75.61,"Confidence is on every finding,"],[76.15,78.47,"and the memo says why it is only 0.6."],
+[79.27,80.74,"The check that matters most:"],[81.39,83.06,"the quote says 38 weeks,"],[83.52,85.21,"but this vendor's own history says"],[85.56,87.4,"44.7 weeks at P90,"],[87.83,89.18,"landing after the need-by date."],[89.73,90.44,"The award itself carries"],[90.75,93.08,"a 75 percent chance of arriving late."],
+[93.87,95.33,"The conductor is restart safe."],[96.01,99.6,"Crash it after leveling, and it resumes, skipping finished steps."],[100.03,100.98,"Nothing runs twice."],[101.51,102.5,"Every action is logged."],
+[103.14,104.17,"And then it stops."],[104.76,107.45,"The award cannot be undone, so a person decides."],[108.07,109.97,"Approving only drafts the notice."],[110.46,112.0,"Foreman never sends anything itself."],
+[112.97,115.37,"It runs offline, in about 40 milliseconds,"],[115.72,118.0,"at zero cost, with no packages to install."],[118.66,121.99,"And the same code runs a second dataset, with different labels and units."],[122.83,123.22,"Foreman:"],[123.8,124.71,"agents you can check,"],[125.12,126.8,"and a person where it counts."]];
+const EMPH=new Set(['foreman.','foreman:','voltara','northgrid','amber','human','withheld','missing','person','source:','resumes,','stops.','crash','twice.','logged.','restart','offline,','zero','late.','p90,','0.6.','hero.','envelope.','cheapest','hand,','weeks.','answer.','leveled.','out:','decides.','drafts','never']);
+const isEmph=w=>/\d/.test(w)||EMPH.has(w.toLowerCase());
+
+// ---------- DOM ----------
+const content=document.getElementById('content');
+const caps=document.getElementById('caps');
+const hud=document.getElementById('hud');
+const bandEl=document.getElementById('band');
+const sweep=document.getElementById('sweep');
+const bg=document.getElementById('bg'), grid=document.getElementById('grid');
+const MARK=`<svg width="30" height="30" viewBox="0 0 24 24"><path fill="#ff8a2a" d="M12 2 22 9v13h-6v-8h-8v8H2V9z"/></svg>`;
+const hudLogo=$(`<div class="abs" style="left:44px;top:26px;display:flex;align-items:center;gap:12px">${MARK}<div style="font:700 20px 'Noto Sans';letter-spacing:.2em">FORE<span style="color:${ACC}">MAN</span></div></div>`,hud);
+const hudTag=$(`<div class="abs mono" style="right:44px;top:30px;font:500 14px var(--mono);letter-spacing:.12em;color:#5b616b">SYNTHETIC SAMPLE DATA · LIVE OUTPUT OF THE REAL RUN</div>`,hud);
+const hudScene=$(`<div class="abs mono" style="right:44px;top:56px;font:600 14px var(--mono);letter-spacing:.18em;color:${ACC}"></div>`,hud);
+
+// captions
+const capEls=CAPS.map(([a,b,txt])=>{
+ const el=$(`<div class="cap"></div>`,caps);const ws=txt.split(' ');const tot=ws.reduce((s,w)=>s+w.length+1,0);let cum=0;
+ const spans=ws.map(w=>{const sp=document.createElement('span');sp.textContent=w;el.appendChild(sp);const st=a+(cum/tot)*(b-a)*0.92;cum+=w.length+1;return {sp,st,em:isEmph(w)}});
+ return {a,b,el,spans};
+});
+
+const scenes=[];
+function addScene(i,init,up){const root=$(`<div class="sc"><div class="cam"></div></div>`,content);const cam=root.firstChild;const o=init(cam)||{};scenes.push({i,root,cam,up,t0:T[i],t1:T[i+1],o})}
+
+// ===== S1 intro =====
+addScene(0,cam=>{
+ const o={};
+ o.parts=[];
+ for(let k=0;k<16;k++){const e=$(`<div class="abs" style="width:${70+(k%4)*18}px;height:${46+(k%4)*10}px;border:2px solid rgba(255,138,42,.35);border-radius:10px"></div>`,cam);o.parts.push({e,x:(k*173)%1600,y:(k*97)%700,sp:12+(k%5)*7,ph:k})}
+ o.house=$(`<svg class="abs" style="left:700px;top:150px" width="200" height="200" viewBox="0 0 24 24"><path id="hp" d="M12 2 22 9v13h-6v-8h-8v8H2V9z" fill="rgba(255,138,42,0)" stroke="#ff8a2a" stroke-width=".5" stroke-dasharray="80" stroke-dashoffset="80"/></svg>`,cam);
+ o.word=$(`<div class="abs h1" style="left:0;width:1600px;top:350px;text-align:center;font-size:150px;line-height:1;letter-spacing:.14em;white-space:nowrap"></div>`,cam);
+ 'FOREMAN'.split('').forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.display='inline-block';s.style.color=i<4?'#E8E6E1':ACC;o.word.appendChild(s)});
+ o.line=$(`<div class="abs" style="left:640px;top:530px;width:320px;height:3px;background:${ACC};transform-origin:50% 50%;box-shadow:0 0 18px ${ACC}"></div>`,cam);
+ o.tag=$(`<div class="abs" style="left:0;width:1600px;top:560px;text-align:center;font:500 30px 'Noto Sans';color:#8B919B;letter-spacing:.02em">Procurement agents you can check, and a person where it counts</div>`,cam);
+ o.tag2=$(`<div class="abs mono" style="left:0;width:1600px;top:630px;text-align:center;font:500 18px var(--mono);letter-spacing:.2em;color:#5b616b">KAYA AI GRAND CHALLENGE · TRACK 3 · BUILT FOR AMBER</div>`,cam);
+ return o},
+(t,lt,cam,o)=>{
+ camT(cam,800,375,K(t,[[0,1.0],[7.8,1.07]],E.lin));
+ o.parts.forEach(p=>{const x=(p.x+t*p.sp)%1700-50,y=p.y+Math.sin(t*0.8+p.ph)*18;S(p.e,{x,y,r:Math.sin(t+p.ph)*8,o:0.5*P(t,0.2,1.2)})});
+ const d=P(t,0.15,1.5,E.io);o.house.querySelector('#hp').setAttribute('stroke-dashoffset',80*(1-d));
+ o.house.querySelector('#hp').setAttribute('fill',`rgba(255,138,42,${P(t,1.3,2.0)})`);
+ S(o.house,{y:L(40,0,P(t,0.1,1.1,E.back)),s:L(.7,1,P(t,0.1,1.1,E.back)),o:P(t,0.1,0.5)});
+ [...o.word.children].forEach((s,i)=>{const p=P(t,0.35+i*0.08,0.95+i*0.08,E.back);S(s,{y:L(60,0,p),o:P(t,0.35+i*0.08,0.7+i*0.08),b:(1-p)*8})});
+ o.word.style.letterSpacing=L(0.5,0.14,P(t,0.35,2.4,E.out))+'em';
+ S(o.line,{sx:P(t,1.4,2.4,E.io),o:1});
+ S(o.tag,{y:L(20,0,P(t,2.2,3.0)),o:P(t,2.2,3.0)}); S(o.tag2,{o:P(t,3.6,4.4)*0.9});
+});
+
+// ===== S2 problem =====
+addScene(1,cam=>{
+ const o={};
+ o.l1=$(`<div class="abs h1" style="left:100px;top:170px;font-size:84px;line-height:1.02;width:640px;white-space:nowrap">A late switchgear</div>`,cam);
+ o.l2=$(`<div class="abs h1" style="left:100px;top:268px;font-size:84px;line-height:1.02;width:700px;color:#8B919B;white-space:nowrap">one missed exclusion</div>`,cam);
+ o.l3=$(`<div class="abs h1" style="left:100px;top:386px;font-size:150px;line-height:1;color:${ACC};white-space:nowrap">= weeks.</div>`,cam);
+ o.cap=$(`<div class="abs mono" style="left:100px;top:110px;font:600 15px var(--mono);letter-spacing:.18em;color:#8B919B">THE PROBLEM</div>`,cam);
+ o.chart=$(`<div class="abs" style="left:380px;top:100px;width:840px;height:560px"></div>`,cam);
+ o.ct=$(`<div class="abs kick" style="left:0;top:0;width:840px;line-height:1.5">Quoted vs leveled price<br><span style="color:#5b616b;font-size:13px;letter-spacing:.12em">PROJECT ALPHA · SYNTHETIC BIDS · BUDGET 560,000</span></div>`,o.chart);
+ const rows=[['Voltara',468500],['Northgrid',477500],['Calder',544500]];
+ o.rows=rows.map(([n,v],i)=>{const y=110+i*130;
+  const lab=$(`<div class="abs" style="left:0;top:${y}px;width:660px;font:700 26px 'Noto Sans'">${n}</div>`,o.chart);
+  const bar=$(`<div class="abs" style="left:0;top:${y+42}px;height:54px;width:0;border-radius:10px;background:linear-gradient(90deg,#3a414c,#4b5360)"></div>`,o.chart);
+  const val=$(`<div class="abs mono" style="left:0;top:${y+52}px;font:700 28px var(--mono)"></div>`,o.chart);
+  return {n,v,lab,bar,val,y}});
+ const bud=560000, W=640; o.W=W; o.bud=bud;
+ o.budget=$(`<div class="abs" style="left:${W}px;top:90px;width:2px;height:410px;background:repeating-linear-gradient(180deg,#8B919B 0 6px,transparent 6px 12px)"></div>`,o.chart);
+ o.budl=$(`<div class="abs mono" style="left:${W-70}px;top:508px;width:140px;text-align:center;font:600 14px var(--mono);color:#8B919B;letter-spacing:.1em">BUDGET</div>`,o.chart);
+ o.seg=D.adders.map((a,i)=>{const e=$(`<div class="abs" style="top:${110+42+0}px;height:54px;width:0;border-radius:4px;background:repeating-linear-gradient(135deg,#ff8a2a 0 8px,#d9701a 8px 16px)"></div>`,o.chart);return {e,a}});
+ o.badge=$(`<div class="pill abs" style="left:0;top:0;background:#1f2a22;border-color:#2e6a4d;color:#aef0cd;font-size:14px">LOWEST QUOTE</div>`,o.chart);
+ o.out=$(`<div class="pill abs" style="left:0;top:0;background:#2a1816;border-color:#7a3a33;color:#ffb8b0;font-size:14px">STILL QUOTED, NOT PRICED FOR SCOPE</div>`,o.chart);
+ o.lv=$(`<div class="pill abs" style="left:0;top:0;background:#2a2218;border-color:#8a5a22;color:#ffc88a;font-size:14px">LEVELED 515,000</div>`,o.chart);
+ return o},
+(t,lt,cam,o)=>{
+ camT(cam,800,375,K(t,[[7.4,1.0],[18,1.035]],E.lin));
+ const sl=(e,a,y0)=>{const p=P(t,a,a+0.45,E.back);S(e,{y:L(y0,0,p),sx:L(.92,1,p),sy:L(.92,1,p),o:P(t,a,a+.2),b:(1-p)*10})};
+ sl(o.cap,7.6,20);sl(o.l1,7.85,50);sl(o.l2,9.02,50);
+ const p3=P(t,10.88,11.45,E.back);S(o.l3,{y:L(70,0,p3),sx:L(1.25,1,p3),sy:L(1.25,1,p3),o:P(t,10.88,11.1),b:(1-p3)*14});
+ // shake at 'weeks'
+ if(t>10.9&&t<11.5){o.l3.style.transform+=` translate(${Math.sin(t*90)*5*(1-P(t,10.9,11.5))}px,0)`}
+ // fade text col after 12.4
+ const fo=1-P(t,12.3,12.9);o.l1.style.opacity=fo*P(t,7.85,8.05);o.l2.style.opacity=fo*P(t,9.02,9.22);o.l3.style.opacity=fo*P(t,10.88,11.1);o.cap.style.opacity=fo*P(t,7.6,7.8);
+ S(o.chart,{x:L(520,0,P(t,12.4,13.1,E.io)),o:P(t,12.4,12.8)});
+ o.rows.forEach((r,i)=>{
+  const p=P(t,12.9+i*0.5,13.7+i*0.5,E.outq);const w=r.v/o.bud*o.W*p;r.bar.style.width=w+'px';
+  r.val.textContent=fmt(r.v*p);r.val.style.left=(w+16)+'px';r.val.style.opacity=P(t,12.9+i*.5,13.2+i*.5);
+  r.lab.style.opacity=P(t,12.9+i*.5,13.2+i*.5);
+ });
+ // badge lowest quote
+ const vr=o.rows[0]; S(o.badge,{x:490,y:vr.y+8,o:P(t,14.1,14.5)*(1-P(t,16.7,17.0)),sx:L(.8,1,P(t,14.1,14.5,E.back)),sy:L(.8,1,P(t,14.1,14.5,E.back))});
+ // adders stack on voltara bar
+ let acc=vr.v; const base=vr.v/o.bud*o.W; let cx=base;
+ o.seg.forEach((s,i)=>{const p=P(t,15.2+i*0.55,15.9+i*0.55,E.outq);const w=s.a.estimate/o.bud*o.W*p;s.e.style.left=cx+'px';s.e.style.width=w+'px';s.e.style.top=(vr.y+42)+'px';cx+=s.a.estimate/o.bud*o.W});
+ const tot=count(t,15.2,17.2,vr.v,515000);
+ if(t>15.2){vr.val.textContent=fmt(tot);vr.val.style.left=(tot/o.bud*o.W+16)+'px'}
+ S(o.lv,{x:300,y:vr.y+8,o:P(t,16.9,17.3)*1,sx:L(.8,1,P(t,16.9,17.3,E.back)),sy:L(.8,1,P(t,16.9,17.3,E.back))});
+ S(o.out,{x:4,y:o.rows[1].y+0,o:0});
+});
+
+// ===== S3 run =====
+addScene(2,cam=>{
+ const o={};
+ o.goal=$(`<div class="card" style="left:100px;top:100px;width:1400px;height:112px;padding:20px 30px"><div class="kick" style="margin-bottom:8px">Goal</div><div class="mono" id="gt" style="font:500 20px/1.35 var(--mono);color:#E8E6E1;white-space:nowrap;overflow:hidden"></div></div>`,cam);
+ o.gt=o.goal.querySelector('#gt');
+ o.chips=['ORDER BY 2026-12-14','BUDGET 560,000','DELIVER BY 2027-09-15'].map((s,i)=>$(`<div class="pill abs" style="left:${100+i*330}px;top:228px;font-size:19px;padding:9px 16px;border-color:#8a5a22;color:#ffc88a;background:#2a2218">${s}</div>`,cam));
+ o.cond=$(`<div class="abs" style="left:100px;top:300px;width:1400px;height:44px;border-radius:10px;background:linear-gradient(90deg,#2a2218,#1a1d22);border:1px solid #8a5a22;transform-origin:0 50%"><div class="mono" style="position:absolute;left:20px;top:10px;font:700 17px var(--mono);letter-spacing:.2em;color:${ACC}">CONDUCTOR</div><div id="cn" class="mono" style="position:absolute;right:20px;top:10px;font:600 17px var(--mono);letter-spacing:.12em;color:#ffc88a"></div></div>`,cam);
+ o.cn=o.cond.querySelector('#cn');
+ const names=['Vendor pre-qual','Spec compliance','Bid leveling','Lead time','Delivery risk','Product discovery','Award memo'];
+ const st=['hum','hum','ok','ok','hum','hum','ok'];
+ o.nodes=names.map((n,i)=>{const x=100+i*(150+24);const e=$(`<div class="node" style="left:${x}px;top:376px"><div class="n">STEP ${i+1}</div><div class="t">${n}</div><div class="dotx"></div></div>`,cam);return {e,x,st:st[i],dot:e.querySelector('.dotx')}});
+ o.gx=100+7*(150+24)+10;
+ o.gate=$(`<div class="abs" style="left:${o.gx}px;top:372px;width:104px;height:104px;border-radius:20px;background:#2a2218;border:2px solid ${ACC};display:flex;align-items:center;justify-content:center;text-align:center;font:700 14px/1.2 var(--mono);color:${ACC};letter-spacing:.08em;box-shadow:0 0 0 rgba(255,138,42,.0)">HUMAN<br>GATE</div>`,cam);
+ o.links=[...Array(7)].map((_,i)=>{const x=100+i*(174)+150;return $(`<div class="abs" style="left:${x}px;top:422px;width:24px;height:2px;background:#3a414c;transform-origin:0 50%"></div>`,cam)});
+ o.sa=$(`<div class="abs mono" style="left:100px;top:262px;width:1400px;font:500 17px var(--mono);letter-spacing:.08em;color:#8B919B">+ 2 more specialists run standalone: <span style="color:#ffc88a">schedule_risk</span> · <span style="color:#ffc88a">vendor_discovery</span></div>`,cam);
+ o.env=$(`<div class="env"><div class="f"></div><b>foreman.v1</b></div>`,cam);
+ o.json=$(`<div class="card" style="left:330px;top:490px;width:940px;height:252px;padding:14px 32px;border-color:#8a5a22;background:#14161a;overflow:hidden"><div class="jsonc" id="jj" style="font-size:23px;line-height:1.36"></div></div>`,cam);
+ o.jj=o.json.querySelector('#jj');
+ return o},
+(t,lt,cam,o)=>{
+ camT(cam,800,375,K(t,[[18,1.0],[36.5,1.035]],E.lin));
+ const gl=D.project;
+ o.gt.textContent=typed(gl,t,18.5,21.4)+(t<21.6&&Math.floor(t*3)%2?'▌':'');
+ o.goal.style.opacity=P(t,18.2,18.7);
+ o.chips.forEach((c,i)=>{const a=[23.0,25.5,26.5][i];const p=P(t,a,a+.4,E.back);S(c,{y:L(14,0,p),sx:L(.85,1,p),sy:L(.85,1,p),o:P(t,a,a+.15)})});
+ // conductor bar
+ S(o.cond,{sx:P(t,28.3,29.0,E.io),o:P(t,28.3,28.5)});
+ const nvis=Math.min(6,Math.floor((t-28.7)/0.33)+1);o.cn.textContent=t>28.7?`${Math.max(0,nvis)} SPECIALISTS`+(t>30.9?' + MEMO':''):'';
+ o.nodes.forEach((n,i)=>{const a=28.7+i*0.33;const p=P(t,a,a+.45,E.back);S(n.e,{y:L(40,0,p),sx:L(.85,1,p),sy:L(.85,1,p),o:P(t,a,a+.2)});
+  // dot color after envelope visits
+  const arrive=31.5+i*0.62;const done=t>arrive;n.dot.style.background=done?(n.st==='hum'?ACC:'#4CC38A'):'#5b616b';n.dot.style.boxShadow=done&&t<arrive+.5?`0 0 ${20*(1-(t-arrive)/.5)}px ${n.st==='hum'?ACC:'#4CC38A'}`:'none';
+  n.e.style.borderColor=(t>arrive&&t<arrive+.5)?ACC:'';});
+ o.links.forEach((l,i)=>{if(i<7)S(l,{sx:P(t,29.2+i*.25,29.7+i*.25),o:P(t,29.2+i*.25,29.4+i*.25)})});
+ S(o.sa,{o:P(t,30.2,30.7)*(1-P(t,36,36.4))});
+ S(o.gate,{o:P(t,30.9,31.3),sx:L(.8,1,P(t,30.9,31.4,E.back)),sy:L(.8,1,P(t,30.9,31.4,E.back))});
+ o.gate.style.boxShadow=`0 0 ${20+14*Math.sin(t*5)}px rgba(255,138,42,${t>31?0.5:0})`;
+ // envelope hops: positions along nodes then gate
+ const pos=[...o.nodes.map(n=>n.x+17),o.gx-6];
+ const hop=(t-31.3)/0.62;const hi=clamp(Math.floor(hop),0,6);const hf=clamp(hop-hi,0,1);
+ let ex=pos[Math.min(hi,6)],nx=pos[Math.min(hi+1,7)];
+ const x=L(ex,nx,E.io(hf));const y=K(hf,[[0,376+10],[0.5,376-70],[1,376+10]],E.io);
+ const hide=t<31.3||t>31.3+7*0.62+0.1;
+ S(o.env,{x,y:y-6,o:hide?0:1,r:Math.sin(hf*Math.PI)*-6,sx:1+Math.sin(hf*Math.PI)*.12,sy:1+Math.sin(hf*Math.PI)*.12});
+ // json card
+ const jp=P(t,33.0,33.5,E.back);S(o.json,{y:L(40,0,jp),o:P(t,33.0,33.3)});
+ const E_=D.env;
+ const lines=[`{`,`  "schema": "${E_.schema}",`,`  "agent": "${E_.agent}",`,`  "status": "${E_.status}",`,`  "confidence": ${E_.confidence},`,`  "findings": [ ${E_.findings} items, each with its sources ],`,`  "handoff": [ ${E_.handoff} reasons for a human ]`,`}`];
+ const nshow=Math.floor(P(t,33.2,35.2,E.lin)*lines.length+0.0001);
+ o.jj.innerHTML=lines.slice(0,Math.min(nshow+1,lines.length)).map(l=>l.replace(/"([a-z_]+)":/,'<span class="jk">"$1":</span>').replace(/: ("[^"]+")/,': <span class="js">$1</span>').replace(/: ([0-9.]+)/,': <span class="jv">$1</span>')).join('\n');
+ if(t>36.0){const f=P(t,36.0,36.5);o.gate.style.boxShadow=`0 0 ${40+30*f}px rgba(255,138,42,${.5+.4*f})`}
+});
+
+// ===== S4 memo =====
+const HERO_W=1300, HERO_S=HERO_W/1316; // css px -> scene px
+addScene(3,cam=>{
+ const o={};
+ o.hero=$(`<div class="abs" style="left:150px;top:150px;width:${HERO_W}px;height:${Math.round(314.7*HERO_S)}px;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)"><img src="${IMG('hero')}" style="width:100%;height:100%;display:block"></div>`,cam);
+ const hbox=(x,y,w,h)=>$(`<div class="abs" style="left:${150+x*HERO_S}px;top:${150+y*HERO_S}px;width:${w*HERO_S}px;height:${h*HERO_S}px;border:3px solid ${ACC};border-radius:10px;box-shadow:0 0 24px rgba(255,138,42,.8)"></div>`,cam);
+ o.hb1=hbox(26,56,640,62); o.hb2=hbox(22,158,118,54);
+ o.mat=$(`<div class="abs" style="left:110px;top:90px;width:560px;height:620px;border-radius:16px;overflow:hidden;border:1px solid #2a2f37;background:#171a1f"><div id="mz" style="position:absolute;left:0;top:0;width:560px;height:480px;transform-origin:0 0"><img id="mi" src="${IMG('matrix')}" style="position:absolute;left:0;top:0;width:560px"></div></div>`,cam);
+ o.mi=o.mat.querySelector('#mz');
+ const mbox=(cx,cy)=>$(`<div class="abs" style="left:${cx}px;top:${cy}px;width:46px;height:34px;border:3px solid ${ACC};border-radius:8px;box-shadow:0 0 18px rgba(255,138,42,.9)"></div>`,o.mat.querySelector('#mz'));
+ // matrix.png 1013x866 -> width 560: scale .5528; css-> factor .5528*2
+ const m=560/1013;
+ o.mboxes=[[444,183],[444,214],[444,276]].map(([x,y])=>mbox(x*2*m-23,y*2*m-17));
+  // equation
+ o.eq=$(`<div class="abs" style="left:780px;top:70px;width:720px;height:600px"></div>`,cam);
+ o.eqrows=[['QUOTED BASE · VOLTARA',468500,'#8B919B',''],['FREIGHT TO SITE · excluded',22500,ACC,'+'],['SITE COMMISSIONING · excluded',19250,ACC,'+'],['OPERATOR TRAINING · not addressed',4750,ACC,'+']].map(([l,v,c,s],i)=>$(`<div class="abs" style="left:0;top:${i*84}px;width:760px;height:72px;border-bottom:1px solid #2a2f37"><div class="mono" style="position:absolute;left:0;top:20px;font:600 19px var(--mono);letter-spacing:.06em;color:${c}">${l}</div><div class="mono" data-v="${v}" style="position:absolute;right:0;top:12px;font:700 40px var(--mono);color:${c==='#8B919B'?'#E8E6E1':ACC}"></div></div>`,o.eq));
+ o.basis=$(`<div class="abs mono" style="left:0;top:350px;width:760px;font:500 19px/1.5 var(--mono);color:#8B919B">gap estimates = median of the 2 other bids' own prices for the same item</div>`,o.eq);
+ o.total=$(`<div class="abs" style="left:0;top:445px;width:720px;height:150px"><div class="mono" style="font:600 20px var(--mono);letter-spacing:.18em;color:${ACC}">LEVELED PRICE</div><div class="mono" id="tv" style="font:800 110px/1.1 var(--mono);letter-spacing:-.02em;color:#E8E6E1"></div></div>`,o.eq);
+ o.tv=o.total.querySelector('#tv');
+ // bid cards
+ o.cards=[['Calder',544500,'ok'],['Northgrid',477500,'out'],['Voltara',515000,'rec']].map(([n,v,k],i)=>{
+  const x=100+i*470;const e=$(`<div class="card" style="left:${x}px;top:120px;width:440px;height:200px;padding:24px 28px"><div class="mono" style="font:600 16px var(--mono);letter-spacing:.14em;color:#8B919B">LEVELED BID</div><div style="font:800 40px 'Noto Sans';margin-top:4px">${n}</div><div class="mono" style="font:700 44px var(--mono);margin-top:6px">${fmt(v)}</div></div>`,cam);
+  const tag=$(`<div class="pill abs" style="right:20px;top:22px;font-size:14px"></div>`,e);
+  return {n,e,tag,k,x}});
+ o.reasons=[['Short-circuit rating','submittal 50 kA, spec minimum 65 kA'],['Bus material','submittal Aluminum, spec tin-plated copper'],['Bid validity','ended 2026-12-02, before the decision date']].map(([a,b],i)=>$(`<div class="abs" style="left:570px;top:${345+i*112}px;width:440px;padding:16px 22px;border:1px solid #7a3a33;border-left:6px solid #F2766B;border-radius:12px;background:#221614"><div class="mono" style="font:600 15px var(--mono);letter-spacing:.12em;color:#F2766B">✗ ${a.toUpperCase()}</div><div style="font:600 24px/1.3 'Noto Sans';margin-top:6px">${b}</div></div>`,cam));
+ o.vnote=$(`<div class="abs" style="left:1040px;top:350px;width:440px;padding:22px;border:1px solid #2e6a4d;border-radius:12px;background:#142019"><div class="mono" style="font:600 15px var(--mono);letter-spacing:.12em;color:#4CC38A">RECOMMENDED</div><div style="font:600 24px/1.35 'Noto Sans';margin-top:6px">Lowest leveled price among eligible bids</div></div>`,cam);
+ o.cnote=$(`<div class="abs" style="left:100px;top:350px;width:440px;padding:22px;border:1px solid #2a2f37;border-radius:12px;background:#16191e"><div class="mono" style="font:600 15px var(--mono);letter-spacing:.12em;color:#8B919B">ELIGIBLE, HIGHER</div><div style="font:600 24px/1.35 'Noto Sans';margin-top:6px">Exceptions to review: escalation, no liquidated damages</div></div>`,cam);
+ return o},
+(t,lt,cam,o)=>{
+ camT(cam,800,375,1);
+ // Beat A hero
+ const ha=P(t,36.5,37.3,E.outq), hx=1-P(t,42.2,42.9,E.in);
+ const hzoom=K(t,[[36.5,1],[38.6,1],[39.6,1.55],[41.0,1.55],[41.9,2.0],[42.3,2.0]],E.io);
+ const hcx=K(t,[[36.5,800],[38.6,800],[39.6,500],[41.0,500],[41.9,330],[42.3,330]],E.io), hcy=K(t,[[36.5,300],[38.6,300],[39.6,240],[41,240],[41.9,300],[42.3,300]],E.io);
+ camT(cam,hcx,hcy,hzoom);
+ S(o.hero,{y:L(70,0,ha),sx:L(.94,1,ha),sy:L(.94,1,ha),o:Math.min(P(t,36.5,37),1-P(t,42.2,42.7))});
+ S(o.hb1,{o:P(t,38.9,39.2)*(1-P(t,40.9,41.2)),sx:P(t,38.9,39.6,E.out)});
+ o.hb1.style.transformOrigin='0 50%';
+ S(o.hb2,{o:P(t,41.0,41.3)*(1-P(t,42.0,42.4)),sx:L(.6,1,P(t,41.0,41.4,E.back)),sy:L(.6,1,P(t,41.0,41.4,E.back))});
+ // Beat B matrix + equation: camera reset
+ if(t>=42.3){camT(cam,800,375,K(t,[[42.3,1.0],[51,1.0],[51.3,1.0]],E.lin))}
+ const mo=Math.min(P(t,42.4,43.0),1-P(t,50.6,51.2));
+ S(o.mat,{x:L(-40,0,P(t,42.4,43.1,E.outq)),o:mo*(t<42.3?0:1)});
+ const mz=K(t,[[42.65,1],[44.8,1],[45.8,1.0],[47.9,1.0]],E.io);
+ // zoom into voltara column on matrix itself
+ const ms=K(t,[[44.2,1],[45.3,1.7],[48.2,1.7],[49.0,1]],E.io);
+ const zp=K(t,[[44.2,0],[45.3,1],[48.2,1],[49.0,0]],E.io);
+ const fx=L(280,440,zp),fy=L(310,255,zp);
+ o.mi.style.transform=`translate(${280-fx*ms+ (fx-280)*0}px,${310-fy*ms}px) scale(${ms})`;
+ o.mboxes.forEach((b,i)=>{const a=[44.9,46.2,47.3][i];const p=P(t,a,a+.35,E.back);b.style.opacity=P(t,a,a+.15)*(1-P(t,49.2,49.5));b.style.transform=`scale(${L(1.6,1,p)})`;
+   b.style.transformOrigin='50% 50%'});
+ S(o.eq,{o:mo*(t<42.3?0:1),x:L(50,0,P(t,42.5,43.2,E.outq))});
+ o.eqrows.forEach((r,i)=>{const a=[42.9,44.95,46.25,47.35][i];const p=P(t,a,a+.5,E.back);S(r,{x:L(40,0,p),o:P(t,a,a+.25)});
+   const v=+r.querySelector('[data-v]').dataset.v;r.querySelector('[data-v]').textContent=(i?'+':'')+fmt(count(t,a,a+.8,0,v))});
+ S(o.basis,{o:P(t,48.5,49.0)*(1-P(t,50.6,51.0))});
+ o.total.style.opacity=P(t,48.4,48.9);
+ o.tv.textContent=t>48.4?fmt(count(t,48.4,50.2,468500,515000)):'';
+ o.tv.style.color=t>50.2?ACC:'#E8E6E1';
+ // Beat C bid cards
+ const cc=Math.min(P(t,51.2,51.8),1);
+ o.cards.forEach((c,i)=>{const a=51.2+i*0.25;const p=P(t,a,a+.5,E.back);const outp=P(t,54.0,54.6);
+   S(c.e,{y:L(60,0,p)+(c.k==='out'?0:0),sx:L(.92,1,p),sy:L(.92,1,p),o:Math.min(P(t,a,a+.2),t>=61?0:1)*(t<51?0:1)});
+   if(c.k==='out'){c.tag.textContent=t<54.0?'CHEAPEST QUOTE':'OUT';c.tag.style.background=t<54.0?'#1f2a22':'#2a1816';c.tag.style.borderColor=t<54.0?'#2e6a4d':'#7a3a33';c.tag.style.color=t<54.0?'#aef0cd':'#ffb8b0';
+     c.e.style.borderColor=t<54.0?'#2a2f37':'#7a3a33';
+     if(t>=54.0)S(c.e,{y:0,s:1,o:Math.min(1,1)})}
+   else if(c.k==='rec'){c.tag.textContent=t>51.3?'RECOMMENDED':'';c.tag.style.background='#1f2a22';c.tag.style.borderColor='#2e6a4d';c.tag.style.color='#aef0cd';c.e.style.borderColor=t>52?'#2e6a4d':'#2a2f37'}
+   else {c.tag.textContent='ELIGIBLE';}
+ });
+ // card strike for northgrid at 53.6
+ const ng=o.cards[1];ng.e.style.opacity=(t<51?0:1)*(t>=61?0:1)*(t>54?L(1,.75,P(t,54,54.8)):1)*P(t,51.2+.25,51.7);
+ const rs=[54.1,57.0,59.0];
+ o.reasons.forEach((r,i)=>{const p=P(t,rs[i],rs[i]+.5,E.back);S(r,{x:L(-50,0,p),o:P(t,rs[i],rs[i]+.2)*(t>=61?0:1)})});
+ S(o.vnote,{o:P(t,52.4,52.9)*(t>=60.9?0:1)});S(o.cnote,{o:P(t,52.0,52.5)*(t>=60.9?0:1)});
+ // overall cross-fade between beats handled above
+ if(t>=42.3&&t<51.0){ // dim hero/cards not visible
+  o.hero.style.opacity=0}
+ const shift=t>=51.2&&t<61?1:0;
+});
+
+// ===== S5 trust =====
+addScene(4,cam=>{
+ const o={};
+ o.kick=$(`<div class="abs kick" style="left:100px;top:112px">Every claim carries its source</div>`,cam);
+ o.f1=$(`<div class="card" style="left:100px;top:150px;width:760px;height:430px;padding:28px 32px"><div class="mono" style="font:600 15px var(--mono);letter-spacing:.12em;color:#8B919B">FINDING · ${D.cal_claim.split(':')[0].toUpperCase()} · RISK · CONFIDENCE 0.85</div><div style="font:700 30px/1.25 'Noto Sans';margin-top:10px">${D.cal_claim}</div><div style="margin-top:28px;display:flex;gap:14px"><span class="pill" id="p1" style="font-size:18px;padding:9px 16px">DOC · ${D.cal_quote.doc}</span><span class="pill" id="p2" style="font-size:18px;padding:9px 16px">${D.cal_quote.locator.toUpperCase()}</span></div><div id="q" class="mono" style="margin-top:22px;padding:22px 26px;border-left:5px solid ${ACC};background:#101215;border-radius:10px;font:500 24px/1.45 var(--mono);color:#ffd28a;min-height:140px"></div></div>`,cam);
+ o.p1=o.f1.querySelector('#p1');o.p2=o.f1.querySelector('#p2');o.q=o.f1.querySelector('#q');
+ o.f2=$(`<div class="card" style="left:920px;top:150px;width:580px;height:300px;padding:26px 28px;transform-origin:50% 50%"><div class="mono" style="font:600 15px var(--mono);letter-spacing:.12em;color:#8B919B">VOLTARA · PRE-QUAL</div><div style="font:700 28px/1.25 'Noto Sans';margin-top:10px">Financial strength (current ratio)</div><div class="mono" style="margin-top:22px;font:500 22px var(--mono);color:#8B919B" id="srcs">sources: none</div><div id="stamp" style="position:absolute;right:26px;top:208px;transform:rotate(-8deg);border:4px solid ${ACC};color:${ACC};padding:6px 18px;border-radius:10px;font:800 40px 'Noto Sans';letter-spacing:.08em;opacity:0">WITHHELD</div></div>`,cam);
+ o.stamp=o.f2.querySelector('#stamp');o.srcs=o.f2.querySelector('#srcs');
+ o.hand=$(`<div class="abs" style="left:920px;top:470px;width:580px;padding:20px 26px;border:1px solid #8a5a22;border-radius:14px;background:#2a2218"><div class="mono" style="font:700 16px var(--mono);letter-spacing:.16em;color:${ACC}">▸ HUMAN HANDOFF · REQUIRED</div><div style="font:600 24px/1.3 'Noto Sans';margin-top:6px">Voltara: no evidence for Financial strength (current ratio)</div></div>`,cam);
+ o.miss=$(`<div class="abs" style="left:920px;top:612px;width:580px;padding:14px 26px;border:1px dashed #5b616b;border-radius:14px;color:#8B919B;font:600 24px 'Noto Sans'">Missing evidence is shown as <span style="color:#E8E6E1">missing</span>, not guessed.</div>`,cam);
+ o.ring=$(`<div class="abs" style="left:110px;top:230px;width:300px;height:300px;border-radius:50%;background:conic-gradient(${ACC} 0%,#2a2f37 0)"><div style="position:absolute;inset:26px;border-radius:50%;background:#0F1114;display:flex;flex-direction:column;align-items:center;justify-content:center"><div id="rv" class="mono" style="font:800 92px/1 var(--mono)">0.00</div><div class="mono" style="font:600 15px var(--mono);letter-spacing:.18em;color:#8B919B;margin-top:6px">MEMO CONFIDENCE</div></div></div>`,cam);
+ o.rv=o.ring.querySelector('#rv');
+ o.oq=D.open_q.map((q,i)=>$(`<div class="abs" style="left:470px;top:${190+i*118}px;width:1030px;padding:18px 26px;border:1px solid #2a2f37;border-radius:14px;background:#171a1f;font:600 25px/1.3 'Noto Sans'"><span class="mono" style="font:700 15px var(--mono);letter-spacing:.14em;color:${ACC};display:block;margin-bottom:4px">OPEN QUESTION ${i+1}</span>${q.replace(/^\[[^\]]+\]\s*/,'')}</div>`,cam));
+ o.kick2=$(`<div class="abs kick" style="left:110px;top:112px">Confidence is on every finding</div>`,cam);
+ return o},
+(t,lt,cam,o)=>{
+ camT(cam,800,375,K(t,[[61,1.0],[66,1.04],[70.6,1.0],[79,1.0]],E.io));
+ const A=Math.min(1,1)*(1-P(t,73.6,74.0));
+ const grp1=1-P(t,73.6,74.2);
+ S(o.kick,{o:P(t,61.2,61.6)*grp1});
+ S(o.f1,{y:L(40,0,P(t,61.4,62.1,E.back)),o:P(t,61.4,61.8)*grp1});
+ o.p1.style.background=t>63.5?'#2a2218':'';o.p1.style.color=t>63.5?'#ffc88a':'';o.p1.style.borderColor=t>63.5?'#8a5a22':'';
+ o.p2.style.background=t>64.3?'#2a2218':'';o.p2.style.color=t>64.3?'#ffc88a':'';o.p2.style.borderColor=t>64.3?'#8a5a22':'';
+ S(o.p1,{o:t>63.4?1:0.4});S(o.p2,{o:t>64.2?1:0.4});
+ o.q.textContent=typed('“'+D.cal_quote.quote.replace(/^- /,'')+'”',t,65.2,66.4);
+ const f2in=P(t,66.8,67.4,E.back);S(o.f2,{y:L(40,0,f2in),o:P(t,66.8,67.2)*grp1});
+ const sp=P(t,68.6,68.95,E.back);S(o.stamp,{r:-8,sx:L(2.2,1,sp),sy:L(2.2,1,sp),o:P(t,68.6,68.8)});
+ if(t>68.6&&t<69.2){o.f2.style.transform+=` translate(${Math.sin(t*80)*6*(1-P(t,68.6,69.2))}px,0)`}
+ S(o.hand,{y:L(30,0,P(t,69.6,70.2,E.back)),o:P(t,69.6,70.0)*grp1});
+ S(o.miss,{y:L(30,0,P(t,71.3,71.9,E.back)),o:P(t,71.3,71.7)*grp1});
+ o.srcs.textContent=t>71.3?'sources: none · status: MISSING':'sources: none';
+ // confidence beat
+ const g2=P(t,73.9,74.5);S(o.ring,{o:g2*(1-P(t,78.6,79)),sx:L(.85,1,P(t,73.9,74.7,E.back)),sy:L(.85,1,P(t,73.9,74.7,E.back))});
+ const cv=count(t,74.4,76.0,0,D.conf);o.rv.textContent=cv.toFixed(2);
+ o.ring.style.background=`conic-gradient(${D.conf>=.75?'#4CC38A':D.conf>=.5?'#F0C04A':'#F2766B'} ${cv*100}%,#2a2f37 0)`;
+ S(o.kick2,{o:g2*(1-P(t,78.6,79))});
+ o.oq.forEach((q,i)=>{const a=76.3+i*0.6;const p=P(t,a,a+.5,E.back);S(q,{x:L(60,0,p),o:P(t,a,a+.2)*(1-P(t,78.6,79))})});
+});
+
+// ===== S6 history =====
+addScene(5,cam=>{
+ const o={};const ld=D.lead;
+ o.kick=$(`<div class="abs kick" style="left:100px;top:112px">Lead-time check · vendor history vs the quote</div>`,cam);
+ o.axis=$(`<div class="abs" style="left:100px;top:350px;width:1400px;height:3px;background:#3a414c"></div>`,cam);
+ // date axis Aug 15 2027 .. Oct 31 2027 (days)
+ const d0=Date.UTC(2027,7,15),d1=Date.UTC(2027,9,31);const X=(s)=>{const [y,m,d]=s.split('-').map(Number);return 100+(Date.UTC(y,m-1,d)-d0)/(d1-d0)*1400};
+ o.X=X;
+ o.ticks=[['2027-08-15','AUG 15'],['2027-09-01','SEP 1'],['2027-09-15','SEP 15'],['2027-10-01','OCT 1'],['2027-10-15','OCT 15'],['2027-10-31','OCT 31']].map(([d,l])=>$(`<div class="abs mono" style="left:${X(d)-40}px;top:364px;width:80px;text-align:center;font:500 15px var(--mono);color:#5b616b">${l}</div>`,cam));
+ const asof=Date.UTC(2026,11,7);const qd=new Date(asof+38*7*86400000);const qs=qd.getUTCFullYear()+'-'+String(qd.getUTCMonth()+1).padStart(2,'0')+'-'+String(qd.getUTCDate()).padStart(2,'0');
+ o.qx=X(qs);o.p50x=X(ld.p50_date);o.p90x=X(ld.p90_date);o.nbx=X(ld.need_by);
+ o.zone=$(`<div class="abs" style="left:${o.nbx}px;top:250px;width:${o.p90x-o.nbx}px;height:100px;background:repeating-linear-gradient(135deg,rgba(242,118,107,.30) 0 10px,rgba(242,118,107,.12) 10px 20px);border:1px solid #7a3a33;border-radius:6px;transform-origin:0 50%"></div>`,cam);
+ o.zl=$(`<div class="abs mono" style="left:${o.nbx}px;top:222px;width:${o.p90x-o.nbx}px;text-align:center;font:700 22px var(--mono);color:#F2766B;letter-spacing:.06em">31 DAYS PAST NEED-BY</div>`,cam);
+ const mk=(x,c,lab,sub,top,h)=>{const e=$(`<div class="abs" style="left:${x-1}px;top:${top}px;width:3px;height:${h}px;background:${c};transform-origin:50% 100%"></div>`,cam);const l=$(`<div class="abs" style="left:${x-130}px;top:${top-70}px;width:260px;text-align:center"><div class="mono" style="font:700 22px var(--mono);color:${c}">${lab}</div><div class="mono" style="font:500 15px var(--mono);color:#8B919B;margin-top:2px">${sub}</div></div>`,cam);return {e,l}};
+ o.mq=mk(o.qx,'#E8E6E1','QUOTE 38 WK',qs,270,80);
+ o.mn=mk(o.nbx,'#4CC38A','NEED-BY',ld.need_by,270,80);
+ o.m50=mk(o.p50x,'#F0C04A','P50 '+ld.history_weeks.p50+' WK',ld.p50_date,400,70);
+ o.m90=mk(o.p90x,'#F2766B','P90 '+ld.history_weeks.p90+' WK',ld.p90_date,400,70);
+ o.m50.e.style.transformOrigin=o.m90.e.style.transformOrigin='50% 0';
+ [o.m50,o.m90].forEach(m=>{m.l.style.top=(470)+'px'});
+ o.dist=$(`<div class="abs" style="left:${o.p50x-120}px;top:420px;width:${o.p90x-o.p50x+190}px;height:20px;border-radius:10px;background:linear-gradient(90deg,rgba(240,192,74,.0),rgba(240,192,74,.55) 25%,rgba(242,118,107,.8));transform-origin:0 50%"></div>`,cam);
+ o.src=$(`<div class="abs mono" style="left:100px;top:640px;font:500 17px var(--mono);color:#5b616b">history: this vendor's own delivery record (p10 ${ld.history_weeks.p10} · p50 ${ld.history_weeks.p50} · p90 ${ld.history_weeks.p90} weeks)</div>`,cam);
+ // gauge
+ o.g=$(`<div class="abs" style="left:520px;top:130px;width:560px;height:520px"></div>`,cam);
+ o.gsvg=$(`<svg class="abs" style="left:0;top:20px" width="560" height="340" viewBox="0 0 560 340"><path d="M 40 300 A 240 240 0 0 1 520 300" fill="none" stroke="#2a2f37" stroke-width="34" stroke-linecap="round"/><path id="ga" d="M 40 300 A 240 240 0 0 1 520 300" fill="none" stroke="#F2766B" stroke-width="34" stroke-linecap="round" stroke-dasharray="754" stroke-dashoffset="754"/></svg>`,o.g);
+ o.gv=$(`<div class="mono" style="position:absolute;left:0;top:190px;width:560px;text-align:center;font:800 130px/1 var(--mono)">0%</div>`,o.g);
+ o.gl=$(`<div class="mono" style="position:absolute;left:-100px;top:340px;width:760px;text-align:center;font:600 20px var(--mono);letter-spacing:.14em;color:#8B919B">CHANCE THE AWARD ARRIVES AFTER 2027-09-15</div>`,o.g);
+ return o},
+(t,lt,cam,o)=>{
+ camT(cam,K(t,[[83,800],[86.5,960],[89,1000],[90.2,800]],E.io),K(t,[[83,375],[86.5,380],[89,380],[90.2,375]],E.io),K(t,[[79,1],[83,1],[86.5,1.14],[89,1.14],[90.2,1]],E.io));
+ const A=1-P(t,89.9,90.6);
+ S(o.kick,{o:P(t,79.3,79.7)*A});
+ S(o.axis,{sx:P(t,79.4,80.4,E.io),o:A});o.axis.style.transformOrigin='0 50%';
+ o.ticks.forEach((e,i)=>S(e,{o:P(t,80+i*.1,80.4+i*.1)*A}));
+ const m=(mm,a,dy=0)=>{const p=P(t,a,a+.5,E.back);S(mm.e,{sy:p,o:P(t,a,a+.15)*A});S(mm.l,{y:L(20,0,p),o:P(t,a+.1,a+.4)*A})};
+ m(o.mn,80.8);m(o.mq,81.4);m(o.m50,83.6);
+ const p90=P(t,85.6,86.2,E.back);S(o.m90.e,{sy:p90,o:P(t,85.6,85.8)*A});S(o.m90.l,{y:L(20,0,p90),o:P(t,85.7,86.1)*A});
+ S(o.dist,{sx:P(t,84.2,86.4,E.io),o:P(t,84.2,84.5)*A});
+ S(o.zone,{sx:P(t,87.4,88.4,E.io),o:P(t,87.4,87.6)*A});
+ S(o.zl,{o:P(t,88.2,88.7)*A,y:L(10,0,P(t,88.2,88.7))});
+ S(o.src,{o:P(t,84,85)*A});
+ // gauge
+ const gp=P(t,90.7,92.8,E.outq);const gi=P(t,90.5,91.0);
+ o.g.style.opacity=gi;o.gsvg.querySelector('#ga').setAttribute('stroke-dashoffset',754*(1-0.75*gp));
+ o.gv.textContent=Math.round(75*gp)+'%';o.gv.style.color=gp>.95?'#F2766B':'#E8E6E1';
+ o.g.style.transform=`translate(${L(0,0,0)}px,${L(30,0,P(t,90.5,91.1,E.back))}px)`;
+});
+
+// ===== S7 restart safe =====
+addScene(6,cam=>{
+ const o={};
+ o.kick=$(`<div class="abs kick" style="left:100px;top:112px">Restart safe · every action logged</div>`,cam);
+ const names=['Vendor pre-qual','Spec compliance','Bid leveling','Lead time','Delivery risk','Product discovery','Award memo'];
+ const steps=['prequal','compliance','leveling','lead_time','risk','discovery','memo'];
+ o.nodes=names.map((n,i)=>{const x=100+i*(150+24);const e=$(`<div class="node" style="left:${x}px;top:170px"><div class="n">STEP ${i+1}</div><div class="t">${n}</div><div class="dotx"></div><div class="mono tg" style="position:absolute;left:2px;top:104px;white-space:nowrap;font:700 12px var(--mono);letter-spacing:.06em;color:#8B919B"></div></div>`,cam);return {e,dot:e.querySelector('.dotx'),tg:e.querySelector('.tg')}});
+ o.crash=$(`<div class="abs" style="left:0;top:0;width:1600px;height:750px;background:radial-gradient(800px 400px at 40% 35%,rgba(242,118,107,.55),transparent 70%);opacity:0"></div>`,cam);
+ o.ctext=$(`<div class="abs h1" style="left:100px;top:300px;width:900px;font-size:76px;color:#F2766B;letter-spacing:.04em;opacity:0">PROCESS KILLED</div>`,cam);
+ o.rtext=$(`<div class="abs h1" style="left:100px;top:300px;width:900px;font-size:76px;color:#4CC38A;letter-spacing:.02em;opacity:0">RESUMED</div>`,cam);
+ o.log=$(`<div class="card" style="left:100px;top:400px;width:1400px;height:320px;padding:18px 26px;overflow:hidden;background:#101215"><div class="mono" style="font:600 14px var(--mono);letter-spacing:.16em;color:#8B919B;margin-bottom:8px" id="lh"></div><div id="lg" class="mono" style="font:500 19px/1.55 var(--mono);color:#cfd3da;white-space:pre"></div></div>`,cam);
+ o.lh=o.log.querySelector('#lh');o.lg=o.log.querySelector('#lg');
+ return o},
+(t,lt,cam,o)=>{
+ camT(cam,800,375,1);
+ const shake=(t>97.2&&t<97.9)?Math.sin(t*95)*7*(1-P(t,97.2,97.9)):0;cam.style.transform+=` translate(${shake}px,${shake*0.6}px)`;
+ S(o.kick,{o:P(t,93.7,94.1)});
+ const idx={prequal:0,compliance:1,leveling:2,lead_time:3,risk:4,discovery:5,memo:6};
+ o.nodes.forEach((n,i)=>{const a=93.9+i*.12;const p=P(t,a,a+.4,E.back);
+  const runT=[95.6,96.5,97.1,98.6,99.0,99.4,99.8][i];
+  const done=t>runT && !(i>2&&t<98.2);
+  const resumed=t>98.0&&i<3;
+  n.dot.style.background=done?(resumed?'#5b616b':'#4CC38A'):'#5b616b';
+  n.tg.textContent=resumed?'SKIPPED · DONE':(done?'DONE ×1':'');
+  n.tg.style.color=resumed?'#8B919B':'#4CC38A';
+  const crashed=t>97.2&&t<98.0&&i>=3;
+  n.e.style.borderColor=crashed?'#F2766B':(done?(resumed?'#3a414c':'#2e6a4d'):'#2A2F37');
+  S(n.e,{y:L(30,0,p),o:P(t,a,a+.2)*(crashed?.45:1)});
+ });
+ o.crash.style.opacity=(t>97.15&&t<98.1)?(1-P(t,97.15,98.1))*0.9*P(t,97.15,97.25):0;
+ S(o.ctext,{o:(t>97.2&&t<98.2)?1-P(t,97.8,98.2):0,sx:L(1.3,1,P(t,97.2,97.45,E.back)),sy:L(1.3,1,P(t,97.2,97.45,E.back))});
+ S(o.rtext,{o:(t>98.1&&t<100.6)?P(t,98.1,98.4)*(1-P(t,100.0,100.6)):0,y:L(20,0,P(t,98.1,98.5))});
+ // log
+ const log=D.log; // show window of real events with typed reveal
+ const n=Math.floor(P(t,94.5,102.4,E.lin)*log.length);
+ const fmtE=e=>{const tt=(e.ts||'').slice(11,19);let s=(e.event||'').padEnd(26);if(e.step)s+=e.step.padEnd(12);if(e.agent)s+=(' '+e.agent);if(e.status)s+=('  '+e.status);if(e.confidence!=null)s+=('  conf '+e.confidence);return tt+'  '+s};
+ const vis=log.slice(0,n+1);const win=vis.slice(-8);
+ o.lg.innerHTML=win.map(e=>{const c=e.event==='crash_simulated'?'#F2766B':e.event==='step_skipped_already_done'?'#8B919B':e.event==='gate_opened'?ACC:'#cfd3da';return `<div style="color:${c}">${fmtE(e)}</div>`}).join('');
+ o.lh.textContent=`ACTION LOG · ${Math.min(n+1,log.length)} OF ${log.length} ENTRIES · REAL CRASH + RESUME RUN`;
+});
+
+// ===== S8 gate =====
+addScene(7,cam=>{
+ const o={};
+ o.glow=$(`<div class="abs" style="left:0;top:0;width:1600px;height:750px;background:radial-gradient(700px 360px at 50% 48%,rgba(255,138,42,.28),transparent 70%);opacity:0"></div>`,cam);
+ o.kick=$(`<div class="abs kick" style="left:0;width:1600px;text-align:center;top:92px;font-size:18px">The only irreversible step</div>`,cam);
+ o.g1=$(`<img class="abs" src="${IMG('gate')}" style="left:230px;top:200px;width:1140px;border-radius:18px;box-shadow:0 30px 100px rgba(0,0,0,.7);transform-origin:50% 50%">`,cam);
+ o.g2=$(`<img class="abs" src="${IMG('gate_approved')}" style="left:480px;top:56px;width:640px;border-radius:18px;box-shadow:0 30px 100px rgba(0,0,0,.7);transform-origin:50% 50%;opacity:0">`,cam);
+ o.cur=$(`<svg class="abs" width="44" height="44" viewBox="0 0 24 24" style="left:0;top:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))"><path d="M4 2 4 20 9 15 12.5 22 15 21 11.7 14 18.5 14z" fill="#fff" stroke="#111" stroke-width="1.2"/></svg>`,cam);
+ o.rip=$(`<div class="abs" style="width:30px;height:30px;border-radius:50%;border:4px solid ${ACC}"></div>`,cam);
+ o.chip1=$(`<div class="pill abs" style="left:360px;top:684px;font-size:24px;padding:12px 24px;background:#1f2a22;border-color:#2e6a4d;color:#aef0cd">DRAFTED, NOT SENT</div>`,cam);
+ o.chip2=$(`<div class="pill abs" style="left:700px;top:684px;font-size:24px;padding:12px 24px">NOTHING LEAVES FOREMAN</div>`,cam);
+ return o},
+(t,lt,cam,o)=>{
+ // scale of g1: 1140/1013 = 1.1253 ; approve btn center in png px (150,290) -> scene
+ const sc=1140/1013;const bx=230+150*sc, by=200+290*sc;
+ const z=K(t,[[103,1],[104.8,1],[105.8,1.5],[108,1.5],[108.6,1.0],[110.4,1.0],[111.5,1.0],[112.5,1.0]],E.io);
+ const fx=K(t,[[103,800],[104.8,800],[105.8,bx+170],[108,bx+170],[108.6,800],[110.4,800],[111.5,800],[112.5,800]],E.io);
+ const fy=K(t,[[103,375],[104.8,375],[105.8,by-10],[108,by-10],[108.6,375],[110.4,375],[111.5,330],[112.5,330]],E.io);
+ camT(cam,fx,fy,z);
+ o.glow.style.opacity=P(t,103.1,104.0)*(0.7+0.3*Math.sin(t*4))*(1-P(t,109,110));
+ S(o.kick,{o:P(t,103.3,103.9)*(1-P(t,108,108.4)),y:L(20,0,P(t,103.3,103.9))});
+ const gin=P(t,103.14,104.0,E.back);
+ const swap=P(t,108.0,108.5);
+ S(o.g1,{y:L(100,0,gin),sx:L(.9,1,gin),sy:L(.9,1,gin),o:gin*(1-swap)*(t>103?1:0)});
+ // pulse on buttons
+ if(t>104.3&&t<107.4)o.g1.style.filter=`drop-shadow(0 0 ${14+10*Math.sin(t*6)}px rgba(255,138,42,.55))`;
+ // cursor
+ const cp=P(t,106.0,107.5,E.io);const cx=L(1500,bx+10,cp),cy=L(640,by+8,cp)+Math.sin(cp*Math.PI)*-40;
+ S(o.cur,{x:cx,y:cy,o:P(t,105.9,106.2)*(1-P(t,108.2,108.6)),sx:t>107.4&&t<107.55?.85:1,sy:t>107.4&&t<107.55?.85:1});
+ const rp=P(t,107.5,108.2);S(o.rip,{x:bx-8,y:by-6,sx:L(1,5,rp),sy:L(1,5,rp),o:t>107.5?(1-rp):0});
+ S(o.g2,{y:L(40,0,swap),o:swap*(t<112.8?1:0),sx:L(.96,1,swap),sy:L(.96,1,swap)});
+ S(o.chip1,{o:P(t,108.5,109.0),y:L(20,0,P(t,108.5,109.0))});S(o.chip2,{o:P(t,110.5,111.0),y:L(20,0,P(t,110.5,111.0))});
+});
+
+// ===== S9 close =====
+addScene(8,cam=>{
+ const o={};
+ o.stats=[['~40 ms','workflow run time (README)',112.97],['$0','cost to run, fully offline',115.72],['0','packages to install',116.8]].map(([v,l,a],i)=>({a,e:$(`<div class="card" style="left:${100+i*470}px;top:230px;width:440px;height:260px;padding:34px 34px"><div class="mono" style="font:800 78px/1.1 var(--mono);color:${ACC}">${v}</div><div class="mono" style="font:500 19px/1.4 var(--mono);color:#8B919B;margin-top:12px;letter-spacing:.04em">${l}</div></div>`,cam),v}));
+ o.ds=$(`<div class="abs" style="left:100px;top:392px;width:1400px;height:300px"></div>`,cam);
+ o.dsk=$(`<div class="abs kick" style="left:100px;top:136px">A second dataset it was never tuned for</div>`,cam);
+ o.tabs=[['alpha','Alpha · switchboard'],['bravo','Bravo · generator'],['charlie','Charlie · laptops']].map(([k,l],i)=>$(`<div class="pill abs" style="left:${100+i*270}px;top:176px;font-size:18px;padding:9px 16px">${l}</div>`,cam));
+ o.bimg=$(`<div class="abs" style="left:100px;top:236px;width:1400px;height:360px;border-radius:14px;overflow:hidden;border:1px solid #2a2f37"><img id="b1" src="${IMG('bravo_hero')}" style="width:1400px;position:absolute;left:0;top:0"><img id="c1" src="${IMG('charlie_hero')}" style="width:1400px;position:absolute;left:0;top:0;opacity:0"></div>`,cam);
+ o.b1=o.bimg.querySelector('#b1');o.c1=o.bimg.querySelector('#c1');
+ o.endbg=$(`<div class="abs" style="left:0;top:0;width:1600px;height:750px;background:#0F1114;opacity:0"></div>`,cam);
+ o.mark=$(`<svg class="abs" style="left:720px;top:130px;opacity:0" width="160" height="160" viewBox="0 0 24 24"><path fill="#ff8a2a" d="M12 2 22 9v13h-6v-8h-8v8H2V9z"/></svg>`,cam);
+ o.word=$(`<div class="abs h1" style="left:0;width:1600px;top:310px;text-align:center;font-size:130px;line-height:1;letter-spacing:.14em;opacity:0">FORE<span style="color:${ACC}">MAN</span></div>`,cam);
+ o.tag=$(`<div class="abs" style="left:0;width:1600px;top:470px;text-align:center;font:600 38px 'Noto Sans';opacity:0">Agents you can check, and a person where it counts.</div>`,cam);
+ o.url=$(`<div class="abs mono" style="left:0;width:1600px;top:560px;text-align:center;font:500 24px var(--mono);color:#8B919B;letter-spacing:.06em;opacity:0">github.com/harshwardhan-kp/kaya_in</div>`,cam);
+ o.url2=$(`<div class="abs mono" style="left:0;width:1600px;top:610px;text-align:center;font:500 16px var(--mono);color:#5b616b;letter-spacing:.2em;opacity:0">KAYA AI GRAND CHALLENGE · TRACK 3 · SYNTHETIC SAMPLE DATA</div>`,cam);
+ return o},
+(t,lt,cam,o)=>{
+ camT(cam,800,375,K(t,[[112.5,1.0],[122.5,1.04]],E.lin));
+ const endp=P(t,122.6,123.4);
+ o.stats.forEach((s,i)=>{const p=P(t,s.a,s.a+.5,E.back);S(s.e,{y:L(50,0,p),sx:L(.9,1,p),sy:L(.9,1,p),o:P(t,s.a,s.a+.2)*(1-P(t,118.3,118.7))});
+  const num=s.e.firstChild;
+  if(i===0)num.textContent='~'+Math.round(count(t,112.97,114.4,0,40))+' ms';
+  if(i===2)num.textContent=String(Math.round(count(t,116.8,117.4,9,0)));
+  if(i===1)num.textContent='$'+(count(t,115.72,116.4,3,0)).toFixed(0);});
+ const dp=P(t,118.7,119.2);
+ S(o.dsk,{o:dp*(1-endp)});
+ o.tabs.forEach((e,i)=>{const act=i===0?t<119.8:i===1?(t>=119.8&&t<121.2):t>=121.2;S(e,{o:dp*(1-endp)});e.style.background=act?'#2a2218':'';e.style.color=act?ACC:'';e.style.borderColor=act?'#8a5a22':''});
+ o.bimg.style.opacity=dp*(1-endp);o.bimg.style.transform=`translateY(${L(30,0,dp)}px)`;
+ o.b1.style.opacity=t<121.2?1:0;o.c1.style.opacity=P(t,121.2,121.6);
+ o.endbg.style.opacity=endp;
+ S(o.mark,{o:P(t,122.8,123.4),sx:L(.7,1,P(t,122.8,123.6,E.back)),sy:L(.7,1,P(t,122.8,123.6,E.back))});
+ S(o.word,{o:P(t,123.0,123.6),y:L(30,0,P(t,123.0,123.8))});
+ S(o.tag,{o:P(t,123.8,124.5),y:L(20,0,P(t,123.8,124.5))});
+ S(o.url,{o:P(t,125.1,125.7)});S(o.url2,{o:P(t,125.5,126.1)});
+});
+
+// ---------- render ----------
+const TR=0.6;
+function renderOld(t){
+ // bg motion
+ grid.style.transform=`translate(${-(t*9)%60}px,${-(t*5)%60}px)`;
+ bg.style.setProperty('--gx',(30+20*Math.sin(t*.15))+'%');
+ // hud
+ const si=T.findIndex((v,i)=>t>=v&&t<T[i+1]);const sidx=si<0?8:si;
+ hudScene.textContent=NAMES[sidx];
+ hudLogo.style.opacity=t<2.2?0:Math.min(1,(t-2.2)/0.5);
+ hudTag.style.opacity=t<3?0:1;
+ bandEl.style.setProperty('--prog',(t/126.8*100)+'%');
+ // scenes
+ scenes.forEach(s=>{
+  const a=s.t0-0.0,b=s.t1;
+  const inp=s.i===0?1:P(t,a,a+.5,E.out);const outp=s.i===8?0:P(t,b-0.35,b+0.15,E.in);
+  const vis=t>=a-0.05&&t<=b+0.3;
+  s.root.style.display=vis?'block':'none';
+  if(!vis)return;
+  const o=Math.min(inp,1-outp);
+  const sc=s.i===0?1:L(1.05,1,inp)*L(1,0.96,outp);
+  s.root.style.opacity=o;
+  s.root.style.transform=`scale(${sc})`;s.root.style.transformOrigin='50% 50%';
+  s.root.style.filter=(1-inp>0.02||outp>0.02)?`blur(${((1-inp)+outp)*6}px)`:'none';
+  s.up(t,t-s.t0,s.cam,s.o);
+ });
+ // sweep on boundaries
+ let sx=-500,so=0;
+ for(let i=1;i<T.length-1;i++){const b=T[i];if(t>b-0.4&&t<b+0.55){const p=(t-(b-0.4))/0.95;sx=L(-400,1700,E.io(p));so=1}}
+ sweep.style.left=sx+'px';sweep.style.opacity=so;
+ // captions
+ capEls.forEach(c=>{
+  const vis=t>=c.a-0.2&&t<=c.b+0.45;
+  c.el.style.opacity=vis?1:0; if(!vis){c.el.style.display='none';return}
+  c.el.style.display='flex';
+  const outp=P(t,c.b+0.1,c.b+0.42,E.in);
+  c.el.style.opacity=1-outp;
+  c.spans.forEach(w=>{
+   const p=P(t,w.st-0.22,w.st+0.08,E.back);const spoken=t>=w.st;
+   S(w.sp,{y:L(26,0,p)+outp*-8,o:P(t,w.st-0.22,w.st-0.05),b:(1-p)*5});
+   w.sp.style.color=w.em?(spoken?ACC:'#7a5a3a'):(spoken?'#F4F2EE':'#6b717b');
+  });
+ });
+};
+window.WARP=window.WARP||null; // [[t_new,t_old],...]
+function toOld(tn){const w=window.WARP;if(!w)return tn;if(tn<=w[0][0])return w[0][1]+(tn-w[0][0]);for(let i=0;i<w.length-1;i++){if(tn<=w[i+1][0]){const [a,b]=w[i],[c,d]=w[i+1];return b+(d-b)*(tn-a)/(c-a)}}const [a,b]=w[w.length-1];return b+(tn-a)}
+window.render=function(tn){renderOld(toOld(tn))};
+render(0);
+</script>
+</body></html>

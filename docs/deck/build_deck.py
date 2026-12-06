@@ -156,7 +156,7 @@ s = slide()
 rect(s, 0, 0, 0.14, SH, fill=ACC)
 wordmark(s, 0.95, 1.85, mark=0.62, font_size=40)
 text(s, 0.98, 2.75, 10.8, 1.2,
-     "Six procurement specialists that Amber can rely on without a person checking every answer",
+     "Eight procurement specialists that Amber can rely on, without a person checking every answer",
      size=21, color=MUTE, line_spacing=1.2)
 text(s, 0.98, 4.05, 11, 0.35, "KAYA AI GRAND CHALLENGE · TRACK 03: VERTICAL AGENTS · ROUND 1",
      size=12.5, color=ACC2, font=MONO, bold=True, spacing=1.5)
@@ -188,7 +188,7 @@ footer(s, 2)
 # ================= S3: suite =================
 s = slide()
 kicker(s, "The suite")
-headline(s, "Six specialists, one shared envelope, each output feeds the next")
+headline(s, "Eight specialists, one shared envelope. Six hand work to each other.")
 suite = [
     ("spec_compliance", "Submittal vs spec, line by line. Units converted. Supplier exceptions surfaced."),
     ("bid_leveling", "One common scope. Hidden gaps priced only from other bids. Risky terms flagged."),
@@ -196,13 +196,17 @@ suite = [
     ("delivery_risk", "Chance each open PO lands after need-on-site, from the vendor's own slips."),
     ("vendor_prequal", "Pass / flag / fail with evidence. No evidence means unknown, never pass."),
     ("product_discovery", "True equivalents from a supplied catalogue, with shortfalls explained."),
+    ("schedule_risk", "Which late POs move the project end date: critical path plus a seeded Monte Carlo."),
+    ("vendor_discovery", "Real companies from fetched web pages, quotes checked. Leads for a person to verify."),
 ]
 for i, (t, b) in enumerate(suite):
-    x = 0.9 + (i % 3) * 3.95
-    y = 2.3 + (i // 3) * 1.95
-    card_title_body(s, x, y, 3.7, 1.7, t, b, tsize=12.5, bsize=11.5)
+    x = 0.9 + (i % 4) * 2.93
+    y = 2.3 + (i // 4) * 2.0
+    card_title_body(s, x, y, 2.78, 1.8, t, b, tsize=11.5, bsize=10.5)
+    if i >= 6:
+        rect(s, x, y, 2.78, 0.05, fill=ACC)
 text(s, 0.9, 6.35, 11.5, 0.35,
-     "Each one runs on its own as an MCP tool or HTTP call, and together as one conductor workflow.",
+     "The first six run as one conductor workflow. All eight run on their own as an MCP tool or HTTP call.",
      size=12, color=MUTE)
 footer(s, 3)
 
@@ -356,9 +360,10 @@ footer(s, 6)
 s = slide()
 kicker(s, "Demo: the award memo")
 headline(s, "Ten risks, each with a source you can open. The lead-time check is the one that matters.")
-s.shapes.add_picture("/tmp/work/memo_gate.png", Inches(0.9), Inches(2.55), width=Inches(8.35))
-text(s, 0.9, 5.75, 8.35, 0.6,
-     "The live dashboard: pipeline, memo, sources, action log and the approval gate on one screen. Click any step to see that specialist's findings and sources; crash and resume shows nothing runs twice.",
+s.shapes.add_picture("/tmp/mv/shots/hero.png", Inches(0.9), Inches(2.45), width=Inches(8.35))
+s.shapes.add_picture("/tmp/mv/shots/gate.png", Inches(0.9), Inches(4.78), width=Inches(4.1))
+text(s, 5.2, 4.9, 4.05, 1.4,
+     "Live dashboard, same run: the memo above, the approval gate below. Every risk on the page opens to its source line; the gate is the only step that cannot be undone.",
      size=11, color=DIM, line_spacing=1.25)
 notes = [
     "Quote says 38 weeks. This vendor's own history says 38.7 typical and 44.7 at p90, so p90 arrival (2027-10-16) is after the 2027-09-15 need-by date.",
@@ -373,39 +378,40 @@ for n in notes:
     yy += 1.12
 footer(s, 7)
 
-# ================= S8: conductor =================
+# ================= S8: conductor decision logic =================
 s = slide()
 kicker(s, "The conductor")
-headline(s, "One goal in, one award memo out. It stops before the step that can't be undone.")
-flow = ["prequal", "compliance", "leveling", "lead time", "delivery risk", "discovery (if needed)", "award memo"]
-x = 0.9
-for i, f in enumerate(flow):
-    wch = 1.16 if len(f) < 12 else 1.5
-    rect(s, x, 2.4, wch, 0.55, fill=PANEL, line=LINE, rounded=True, radius=0.16)
-    text(s, x, 2.56, wch, 0.3, f, size=9.5, color=TEXT, font=MONO, align=PP_ALIGN.CENTER)
-    x += wch + 0.12
-    if i < len(flow) - 1:
-        arrow(s, x - 0.02, 2.58, w=0.12, h=0.12)
-        x += 0.12
-cards = [
-    ("Logs every action", "actions.jsonl: each step, each specialist call, each gate decision."),
-    ("Restart safe", "Steps store an input hash. After a crash, finished steps are skipped, nothing runs twice."),
-    ("Calls specialists as tools", "Same functions behind MCP, HTTP and the CLI."),
+headline(s, "Six rules the conductor applies, in code, on every run")
+rules = [
+    ("A specialist is not sure", "Its reasons go into the memo as open questions. The run continues; the award stays gated."),
+    ("A finding has no source", "It is withheld and forces a human handoff. Missing evidence is shown as missing."),
+    ("A bid breaks the spec or has lapsed", "It is still leveled and shown, but out of the recommendation, with the reason."),
+    ("Vendor history says p90 lands after need-by", "A high risk is added with the days late. The quoted lead time does not override it."),
+    ("A step already finished with the same inputs", "It is skipped on restart. After a crash nothing runs twice."),
+    ("The award step is next", "Always stop. Approving only drafts the notice. Foreman never sends it."),
 ]
-for i, (t, b) in enumerate(cards):
-    card_title_body(s, 0.9 + i * 3.95, 3.45, 3.7, 1.6, t, b, title_color=TEXT, title_font=SANS, tsize=14, bsize=11.5)
-rect(s, 0.9, 5.5, 11.53, 0.95, fill=GATEBG, line=GATELN, line_w=1.4, rounded=True, radius=0.10)
-text(s, 1.25, 5.66, 8.5, 0.3, "HUMAN GATE:  Approve awarding to Voltara?", size=14, bold=True, color=ACC2)
-text(s, 1.25, 6.02, 10.5, 0.3, "Approving only drafts the notice. Foreman never sends anything itself.", size=11.5, color=MUTE)
+for i, (cond, then) in enumerate(rules):
+    x = 0.9 + (i % 2) * 5.95
+    y = 2.3 + (i // 2) * 1.42
+    gate = i == 5
+    rect(s, x, y, 5.7, 1.25, fill=(GATEBG if gate else PANEL), line=(GATELN if gate else LINE), line_w=(1.4 if gate else 0.75), rounded=True, radius=0.09)
+    rect(s, x + 0.2, y + 0.18, 0.52, 0.28, fill=PANEL2, line=ACC, rounded=True, radius=0.3)
+    text(s, x + 0.2, y + 0.205, 0.52, 0.25, "IF", size=9.5, color=ACC, font=MONO, bold=True, align=PP_ALIGN.CENTER)
+    text(s, x + 0.85, y + 0.17, 4.7, 0.35, cond, size=12.5, bold=True)
+    rect(s, x + 0.2, y + 0.68, 0.52, 0.28, fill=PANEL2, line=OKT, rounded=True, radius=0.3)
+    text(s, x + 0.2, y + 0.705, 0.52, 0.25, "THEN", size=9, color=OKT, font=MONO, bold=True, align=PP_ALIGN.CENTER)
+    text(s, x + 0.85, y + 0.62, 4.7, 0.6, then, size=11, color=MUTE, line_spacing=1.15)
+text(s, 0.9, 6.62, 11.5, 0.3, "Every action is logged to actions.jsonl: each step, each specialist call, each gate decision.",
+     size=10.5, color=DIM, font=MONO)
 footer(s, 8)
 
 # ================= S9: proof =================
 s = slide()
 kicker(s, "Proof and build quality")
-headline(s, "Easy to run, fast, free, and tested on data it was not tuned for")
+headline(s, "Easy to run, fast, free, and measured against real documents, weak numbers included")
 stats = [
-    ("30", "tests: units, sources, restart, gate, MCP"),
-    ("~40 ms", "full six-specialist workflow, laptop CPU"),
+    ("60", "tests: units, sources, restart, gate, MCP, ingest"),
+    ("~40 ms", "full six-specialist Alpha workflow, laptop CPU"),
     ("$0", "per run. No model is required"),
     ("0", "packages to install. Python 3.10+"),
 ]
@@ -415,16 +421,17 @@ for i, (v, l) in enumerate(stats):
     text(s, x, 2.62, 2.7, 0.6, v, size=28, bold=True, color=ACC2, font=MONO, align=PP_ALIGN.CENTER)
     text(s, x + 0.2, 3.32, 2.3, 0.55, l, size=10, color=MUTE, align=PP_ALIGN.CENTER, line_spacing=1.15)
 bullets = [
-    "Second dataset (Bravo, a generator set with different labels and units such as dBA) runs on the same code",
+    "Bravo (generator set, different labels and units such as dBA) and Charlie (laptops) run on the same code, to show it is not tuned to one example",
     "Runs fully offline: private deployment by construction, one command: python -m foreman serve",
     "MCP server on stdio. Optional local-model narration hook, off by default, never changes numbers",
+    "Real-document eval: 27 public documents. True held-out run: 7 of 23 spec items status-correct. Published as is in the README",
     "Sample data is synthetic, generated with a fixed seed, and labelled as such",
 ]
-yy = 4.35
+yy = 4.2
 for b in bullets:
     text(s, 0.95, yy, 0.3, 0.3, "•", size=14, color=ACC, bold=True)
-    text(s, 1.3, yy, 10.8, 0.5, b, size=12.5, color=MUTE)
-    yy += 0.55
+    text(s, 1.3, yy, 10.8, 0.5, b, size=12, color=MUTE)
+    yy += 0.5
 footer(s, 9)
 
 # ================= S10: limits =================
@@ -433,22 +440,22 @@ kicker(s, "Honest limits and what Round 2 adds")
 headline(s, "What it does not do yet")
 text(s, 0.9, 2.25, 3, 0.3, "TODAY", size=11, color=BADT, font=MONO, bold=True, spacing=2.0)
 today = [
-    "Reads 'label: value' text and a simple bid layout. PDFs and scans need converting first. Messy input becomes unclear or missing, not a guess.",
-    "Label matching uses a small domain vocabulary plus token overlap.",
-    "Ranges are empirical quantiles of the supplied history, not a forecasting model.",
-    "Vendor discovery from the open web is not built. Product discovery searches a catalogue you supply.",
+    "Reads 'label: value' text and the bid layout. PDFs are converted first; scanned PDFs are not read. Messy input becomes unclear or missing, not a guess.",
+    "Matching uses a small domain vocabulary plus token overlap. It does not reach useful accuracy on deviations in new document families (0 of 12 on dev and seen).",
+    "Bid rules do not transfer to a different quote format: 5 of 18 scope items correct on held-out quotes, against 37 of 54 on dev.",
+    "Ranges are empirical quantiles of supplied history, not a forecast. No live ERP, email or schedule connectors; the award notice is a draft.",
 ]
 yy = 2.7
 for b in today:
     text(s, 0.95, yy, 0.3, 0.3, "•", size=13, color=BADT, bold=True)
-    text(s, 1.3, yy, 4.9, 1.0, b, size=11.5, color=MUTE, line_spacing=1.2)
+    text(s, 1.3, yy, 5.1, 1.0, b, size=11, color=MUTE, line_spacing=1.2)
     yy += 1.02
 text(s, 6.85, 2.25, 3, 0.3, "NEXT", size=11, color=OKT, font=MONO, bold=True, spacing=2.0)
 nxt = [
-    "Document ingest for PDF and drawings, with page-level citations",
-    "A language model for the hard extraction cases, wrapped in the same source and confidence checks",
-    "Live connectors: ERP, email, schedule tools",
-    "Vendor discovery from public sources, ranked with links",
+    "Better held-out accuracy on non-switchboard documents, and a larger multi-annotator eval set",
+    "Extraction with a model larger than 1.5B, wrapped in the same source and confidence checks",
+    "Running the MCP server inside a real host application, and live connectors",
+    "PDF support in vendor discovery; leads stay for a person to verify",
 ]
 yy = 2.7
 for b in nxt:
