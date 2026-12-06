@@ -1,0 +1,156 @@
+{
+ "summary": {
+  "model": "qwen2.5-0.5b-instruct",
+  "docs": 4,
+  "expected": 26,
+  "found": 0,
+  "accepted": 2,
+  "rejected": 14,
+  "wrong": 0,
+  "wall": 27.04,
+  "pt": 855,
+  "ct": 572,
+  "recall": 0.0,
+  "wall_seconds_per_doc": 6.8
+ },
+ "docs": [
+  {
+   "doc": "switchboard_email.txt",
+   "expected": 7,
+   "found": 0,
+   "missed": [
+    "voltage",
+    "bus|ampacity|current",
+    "short|withstand|sccr",
+    "enclosure",
+    "listing|listed|standard|ul",
+    "deliver|lead|ship",
+    "warranty"
+   ],
+   "accepted": 0,
+   "rejected": 1,
+   "wrong_trap_values_accepted": [],
+   "rejected_reasons": [
+    "value contains words/numbers not in the quote: ['480', 'v', '3', 'phase', '60', 'hz']"
+   ],
+   "model_run": {
+    "model": "qwen2.5-0.5b-instruct",
+    "wall_seconds": 9.09,
+    "prompt_tokens": 330,
+    "completion_tokens": 171,
+    "wall_seconds_incl_validation": 9.09,
+    "cost_usd": 0.0,
+    "cost_note": "local open-weight model: no per-call fee; the cost is the machine's compute time shown above"
+   },
+   "accepted_items": []
+  },
+  {
+   "doc": "chiller_datasheet.txt",
+   "expected": 7,
+   "found": 0,
+   "missed": [
+    "capacity",
+    "efficiency|eer",
+    "sound",
+    "voltage",
+    "refrigerant",
+    "lead|deliver",
+    "warranty"
+   ],
+   "accepted": 0,
+   "rejected": 6,
+   "wrong_trap_values_accepted": [],
+   "rejected_reasons": [
+    "value contains words/numbers not in the quote: ['450', 'tons']",
+    "quote does not appear verbatim in the source",
+    "value contains words/numbers not in the quote: ['78', 'dba']",
+    "quote does not appear verbatim in the source",
+    "value contains words/numbers not in the quote: ['30', 'weeks']",
+    "value contains words/numbers not in the quote: ['24', 'months']"
+   ],
+   "model_run": {
+    "model": "qwen2.5-0.5b-instruct",
+    "wall_seconds": 7.79,
+    "prompt_tokens": 283,
+    "completion_tokens": 168,
+    "wall_seconds_incl_validation": 7.79,
+    "cost_usd": 0.0,
+    "cost_note": "local open-weight model: no per-call fee; the cost is the machine's compute time shown above"
+   },
+   "accepted_items": []
+  },
+  {
+   "doc": "laptop_quote.txt",
+   "expected": 7,
+   "found": 0,
+   "missed": [
+    "display|screen",
+    "memory|ram",
+    "ssd|storage",
+    "battery",
+    "weigh",
+    "deliver|lead",
+    "warranty"
+   ],
+   "accepted": 0,
+   "rejected": 0,
+   "wrong_trap_values_accepted": [],
+   "rejected_reasons": [],
+   "model_run": {},
+   "accepted_items": []
+  },
+  {
+   "doc": "transformer_notes.txt",
+   "expected": 5,
+   "found": 0,
+   "missed": [
+    "kva|rating|capacity",
+    "impedance",
+    "deliver|lead",
+    "oil|fluid",
+    "loss|doe"
+   ],
+   "accepted": 2,
+   "rejected": 7,
+   "wrong_trap_values_accepted": [],
+   "rejected_reasons": [
+    "quote does not appear verbatim in the source",
+    "quote does not appear verbatim in the source",
+    "quote does not appear verbatim in the source",
+    "quote does not appear verbatim in the source",
+    "value contains words/numbers not in the quote: ['52']",
+    "quote does not appear verbatim in the source",
+    "quote does not appear verbatim in the source"
+   ],
+   "model_run": {
+    "model": "qwen2.5-0.5b-instruct",
+    "wall_seconds": 10.16,
+    "prompt_tokens": 242,
+    "completion_tokens": 233,
+    "wall_seconds_incl_validation": 10.15,
+    "cost_usd": 0.0,
+    "cost_note": "local open-weight model: no per-call fee; the cost is the machine's compute time shown above"
+   },
+   "accepted_items": [
+    {
+     "label": "copper windings",
+     "value": "copper",
+     "quote": "copper",
+     "lines": [
+      3,
+      3
+     ]
+    },
+    {
+     "label": "warranty",
+     "value": "warranty",
+     "quote": "warranty",
+     "lines": [
+      5,
+      5
+     ]
+    }
+   ]
+  }
+ ]
+}

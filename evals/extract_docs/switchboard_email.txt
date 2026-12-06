@@ -1,0 +1,10 @@
+Subject: RE: RFQ 26-13-00 switchboard, Project Alpha
+SYNTHETIC SAMPLE written for the Foreman demo.
+
+Hi team, thanks for your patience. Further to your RFQ we can offer our Series
+D board. It is rated for 480 V, three-phase, 60 Hz. The main bus is 3,200 A and
+the equipment is braced for a short-circuit withstand of 65 kA. We build the
+enclosure as NEMA 3R as requested, with aluminum bus bar (tin-plated copper is
+a possible upcharge). The board is listed to UL 891. We would ship in about 38
+weeks from approved submittals. Standard warranty is 12 months from shipment,
+and we can extend it to 24 months for a fee. Pricing to follow separately.

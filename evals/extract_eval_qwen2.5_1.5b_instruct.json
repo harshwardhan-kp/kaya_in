@@ -1,0 +1,312 @@
+{
+ "summary": {
+  "model": "qwen2.5-1.5b-instruct",
+  "docs": 4,
+  "expected": 26,
+  "found": 16,
+  "accepted": 21,
+  "rejected": 3,
+  "wrong": 1,
+  "wall": 70.41,
+  "pt": 1099,
+  "ct": 900,
+  "recall": 0.62,
+  "wall_seconds_per_doc": 17.6
+ },
+ "docs": [
+  {
+   "doc": "switchboard_email.txt",
+   "expected": 7,
+   "found": 5,
+   "missed": [
+    "voltage",
+    "listing|listed|standard|ul"
+   ],
+   "accepted": 6,
+   "rejected": 1,
+   "wrong_trap_values_accepted": [
+    "warranty"
+   ],
+   "rejected_reasons": [
+    "value contains words/numbers not in the quote: ['aluminum', 'bus', 'bar', 'tin', 'plated', 'copper', 'a', 'possible', 'upcharge']"
+   ],
+   "model_run": {
+    "model": "qwen2.5-1.5b-instruct",
+    "wall_seconds": 22.33,
+    "prompt_tokens": 330,
+    "completion_tokens": 266,
+    "wall_seconds_incl_validation": 22.33,
+    "cost_usd": 0.0,
+    "cost_note": "local open-weight model: no per-call fee; the cost is the machine's compute time shown above"
+   },
+   "accepted_items": [
+    {
+     "label": "Main bus ampacity",
+     "value": "3,200 A",
+     "quote": "The main bus is 3,200 A",
+     "lines": [
+      5,
+      5
+     ]
+    },
+    {
+     "label": "Short-circuit withstand",
+     "value": "65 kA",
+     "quote": "the equipment is braced for a short-circuit withstand of 65 kA",
+     "lines": [
+      6,
+      6
+     ]
+    },
+    {
+     "label": "Enclosure material",
+     "value": "NEMA 3R",
+     "quote": "We build the enclosure as NEMA 3R as requested",
+     "lines": [
+      6,
+      7
+     ]
+    },
+    {
+     "label": "Shipping time",
+     "value": "38 weeks",
+     "quote": "We would ship in about 38 weeks from approved submittals",
+     "lines": [
+      8,
+      9
+     ]
+    },
+    {
+     "label": "Warranty",
+     "value": "12 months",
+     "quote": "Standard warranty is 12 months from shipment",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "label": "Warranty extension",
+     "value": "24 months",
+     "quote": "we can extend it to 24 months for a fee",
+     "lines": [
+      10,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "chiller_datasheet.txt",
+   "expected": 7,
+   "found": 5,
+   "missed": [
+    "voltage",
+    "lead|deliver"
+   ],
+   "accepted": 6,
+   "rejected": 2,
+   "wrong_trap_values_accepted": [],
+   "rejected_reasons": [
+    "value contains words/numbers not in the quote: ['460', 'v']",
+    "value contains words/numbers not in the quote: ['60', 'hz']"
+   ],
+   "model_run": {
+    "model": "qwen2.5-1.5b-instruct",
+    "wall_seconds": 22.86,
+    "prompt_tokens": 283,
+    "completion_tokens": 299,
+    "wall_seconds_incl_validation": 22.86,
+    "cost_usd": 0.0,
+    "cost_note": "local open-weight model: no per-call fee; the cost is the machine's compute time shown above"
+   },
+   "accepted_items": [
+    {
+     "label": "Nominal cooling capacity",
+     "value": "450 tons",
+     "quote": "Nominal cooling capacity is 450 tons at 95 F ambient",
+     "lines": [
+      3,
+      3
+     ]
+    },
+    {
+     "label": "Full-load efficiency",
+     "value": "10.2 EER",
+     "quote": "with a full-load efficiency of 10.2 EER",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "label": "Operating sound pressure",
+     "value": "78 dBA",
+     "quote": "Operating sound pressure is 78 dBA at 10 m",
+     "lines": [
+      4,
+      4
+     ]
+    },
+    {
+     "label": "Refrigerant",
+     "value": "R-134a",
+     "quote": "Refrigerant: R-134a",
+     "lines": [
+      5,
+      5
+     ]
+    },
+    {
+     "label": "Warranty",
+     "value": "24 months parts only",
+     "quote": "Warranty: 24 months parts only",
+     "lines": [
+      6,
+      6
+     ]
+    },
+    {
+     "label": "Dimensions",
+     "value": "3.8 m long by 2.4 m wide",
+     "quote": "Dimensions: 3.8 m long by 2.4 m wide",
+     "lines": [
+      6,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "laptop_quote.txt",
+   "expected": 7,
+   "found": 4,
+   "missed": [
+    "display|screen",
+    "memory|ram",
+    "ssd|storage"
+   ],
+   "accepted": 5,
+   "rejected": 0,
+   "wrong_trap_values_accepted": [],
+   "rejected_reasons": [],
+   "model_run": {
+    "model": "qwen2.5-1.5b-instruct",
+    "wall_seconds": 12.69,
+    "prompt_tokens": 244,
+    "completion_tokens": 169,
+    "wall_seconds_incl_validation": 12.69,
+    "cost_usd": 0.0,
+    "cost_note": "local open-weight model: no per-call fee; the cost is the machine's compute time shown above"
+   },
+   "accepted_items": [
+    {
+     "label": "Main bus ampacity",
+     "value": "16 GB",
+     "quote": "16 GB of memory",
+     "lines": [
+      3,
+      3
+     ]
+    },
+    {
+     "label": "Battery life",
+     "value": "up to 11 hours",
+     "quote": "Battery life is rated at up to 11 hours in our test",
+     "lines": [
+      3,
+      4
+     ]
+    },
+    {
+     "label": "Weight",
+     "value": "1.4 kg",
+     "quote": "The machine weighs 1.4 kg",
+     "lines": [
+      4,
+      4
+     ]
+    },
+    {
+     "label": "Delivery time",
+     "value": "5 weeks",
+     "quote": "Delivery would take 5 weeks after order",
+     "lines": [
+      4,
+      5
+     ]
+    },
+    {
+     "label": "Warranty",
+     "value": "36 month",
+     "quote": "We include a 36 month warranty with next-business-day on-site service",
+     "lines": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "doc": "transformer_notes.txt",
+   "expected": 5,
+   "found": 2,
+   "missed": [
+    "kva|rating|capacity",
+    "impedance",
+    "deliver|lead"
+   ],
+   "accepted": 4,
+   "rejected": 0,
+   "wrong_trap_values_accepted": [],
+   "rejected_reasons": [],
+   "model_run": {
+    "model": "qwen2.5-1.5b-instruct",
+    "wall_seconds": 12.53,
+    "prompt_tokens": 242,
+    "completion_tokens": 166,
+    "wall_seconds_incl_validation": 12.53,
+    "cost_usd": 0.0,
+    "cost_note": "local open-weight model: no per-call fee; the cost is the machine's compute time shown above"
+   },
+   "accepted_items": [
+    {
+     "label": "Main bus ampacity",
+     "value": "2500 kVA",
+     "quote": "unit is 2500 kVA, 12.47 kV primary, 480Y/277 V secondary",
+     "lines": [
+      2,
+      2
+     ]
+    },
+    {
+     "label": "Warranty",
+     "value": "52 weeks",
+     "quote": "they quoted 52 weeks for delivery but said it could slip",
+     "lines": [
+      4,
+      4
+     ]
+    },
+    {
+     "label": "Losses",
+     "value": "DOE 2016",
+     "quote": "losses meet DOE 2016",
+     "lines": [
+      5,
+      5
+     ]
+    },
+    {
+     "label": "Oil type",
+     "value": "FR3 natural ester",
+     "quote": "oil type: FR3 natural ester",
+     "lines": [
+      6,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

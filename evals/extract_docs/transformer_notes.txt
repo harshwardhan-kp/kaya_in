@@ -1,0 +1,6 @@
+Call notes with the supplier, 3 Dec (synthetic sample)
+- unit is 2500 kVA, 12.47 kV primary, 480Y/277 V secondary
+- impedance 5.75 percent, copper windings
+- they quoted 52 weeks for delivery but said it could slip
+- losses meet DOE 2016, they did not say anything about the warranty
+- oil type: FR3 natural ester

@@ -1,0 +1,6 @@
+CHILLER DATA SHEET (SYNTHETIC SAMPLE)
+Model PX-450. Air-cooled screw chiller for data hall cooling.
+Nominal cooling capacity is 450 tons at 95 F ambient, with a full-load efficiency
+of 10.2 EER. Operating sound pressure is 78 dBA at 10 m. The unit runs on
+460 V / 3 ph / 60 Hz. Refrigerant: R-134a. Lead time is currently 30 weeks ARO.
+Warranty: 24 months parts only. Dimensions: 3.8 m long by 2.4 m wide.
