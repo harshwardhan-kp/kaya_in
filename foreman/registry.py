@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Callable, Dict
 
-from . import bid_leveling, delivery_risk, discovery, lead_time, prequal, spec_compliance
+from . import bid_leveling, delivery_risk, discovery, lead_time, prequal, schedule_risk, spec_compliance, vendor_discovery
 
 STR = {"type": "string"}
 
@@ -38,6 +38,15 @@ def _prequal(a):
 
 def _discovery(a):
     return discovery.run(a["spec_text"], a["catalog_csv"], a.get("exclude_manufacturers"))
+
+
+def _vendor_discovery(a):
+    return vendor_discovery.run(a.get("query", ""), a["terms"], int(a.get("max_results", 8)), a.get("urls"))
+
+
+def _schedule_risk(a):
+    return schedule_risk.run(a["tasks_csv"], a["pos_csv"], a["history_csv"], a["as_of"], a["deadline"],
+                             extra_pos=a.get("extra_pos"), n_sims=int(a.get("runs", 2000)), seed=int(a.get("seed", 7)))
 
 
 TOOLS: Dict[str, Dict[str, Any]] = {
@@ -80,6 +89,22 @@ TOOLS: Dict[str, Dict[str, Any]] = {
             "spec_text": STR, "catalog_csv": STR,
             "exclude_manufacturers": {"type": "array", "items": STR}}},
         "fn": _discovery},
+    "vendor_discovery": {
+        "network": True,
+        "description": "WEB-SOURCED. Find real companies on the public web that evidence the required terms. Every candidate carries a fetched URL, fetch time and verbatim quotes; nothing is invented; always hands off for human verification. Pass 'urls' to skip search.",
+        "schema": {"type": "object", "required": ["terms"], "properties": {
+            "query": {**STR, "description": "web search query (ignored when urls is given)"},
+            "terms": {"type": "array", "items": STR, "description": "words a supplier page must evidence, e.g. [\"switchboard\", \"UL 891\"]"},
+            "urls": {"type": "array", "items": STR, "description": "pages to evaluate instead of searching"},
+            "max_results": {"type": "integer"}}},
+        "fn": _vendor_discovery},
+    "schedule_risk": {
+        "description": "Schedule-driven delivery risk: from the task dependency network and vendor slip history, which POs drive the project finish, and the chance of missing the deadline (seeded Monte Carlo).",
+        "schema": {"type": "object", "required": ["tasks_csv", "pos_csv", "history_csv", "as_of", "deadline"], "properties": {
+            "tasks_csv": {**STR, "description": "task_id,name,duration_days,predecessors(;),po_id,start_no_earlier"},
+            "pos_csv": STR, "history_csv": STR, "as_of": STR, "deadline": STR,
+            "extra_pos": {"type": "array", "items": {"type": "object"}}, "runs": {"type": "integer"}, "seed": {"type": "integer"}}},
+        "fn": _schedule_risk},
 }
 
 

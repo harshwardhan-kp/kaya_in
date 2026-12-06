@@ -1,0 +1,11 @@
+task_id,name,duration_days,predecessors,po_id,start_no_earlier
+T-100,Site civil and equipment pads,75,,,2027-03-01
+T-210,Set transformer T1,5,T-100,PO-1001,
+T-215,Set transformer T2,5,T-100,PO-1002,
+T-230,Set generator G1,4,T-100,PO-1003,
+T-270,Set chiller CH-1,6,T-100,PO-1005,
+T-310,Set main switchboard,8,T-210;T-215,PO-NEW,
+T-250,Install UPS room equipment,10,T-310,PO-1004,
+T-320,Cable pulls and terminations,30,T-310;T-230,,
+T-400,Integrated commissioning,25,T-320;T-250;T-270,,
+T-500,Energization milestone,0,T-400,,

@@ -1,0 +1,1005 @@
+{
+ "schema": "foreman.v1",
+ "agent": "vendor_discovery",
+ "status": "needs_human",
+ "confidence": 0.6,
+ "result": {
+  "label": "web_sourced",
+  "query": "UL 891 low voltage switchboard manufacturer 480V",
+  "required_terms": [
+   "switchboard",
+   "UL 891",
+   "NEMA 3R"
+  ],
+  "searched_at": "2026-12-06T10:43:20+00:00",
+  "url_source": "caller-supplied URLs (the caller ran the search)",
+  "search_engine": "none (explicit URLs)",
+  "score_formula": "score = 0.7 * (required terms evidenced / required terms) + 0.2 * (page uses manufacturing/'we build' wording, with the quote shown) + 0.1 * (min(evidence quotes, 5) / 5). Ties: engine order (or the order of the URLs you passed), then domain.",
+  "pages_fetched": 17,
+  "candidates": [
+   {
+    "name_as_shown_on_page": "Evenson Power",
+    "domain": "evensonpower.com",
+    "url": "https://evensonpower.com/switchboard/",
+    "fetched_at": "2026-12-06T10:43:27+00:00",
+    "http_status": 200,
+    "text_sha256": "37ae5798813940aaa3c4f401ae0ce9294dd35e6df4f46a28d13fdbf7ad007316",
+    "engine_rank": 4,
+    "terms_evidenced": [
+     "switchboard",
+     "UL 891",
+     "NEMA 3R"
+    ],
+    "terms_not_evidenced": [],
+    "mentions_manufacturing": true,
+    "manufacturer_quote": "reviews the one-line and electrical-room constraints, returns a submittal drawing for approval, and manufactures the board to match",
+    "evidence": [
+     {
+      "term": "switchboard",
+      "quote": "Switchboard Buyer\u2019s Guide",
+      "char": 798
+     },
+     {
+      "term": "switchboard",
+      "quote": "Switchboard Buyer\u2019s Guide",
+      "char": 798
+     },
+     {
+      "term": "UL 891",
+      "quote": "Evenson Power UL 891 switchboards deliver dependable, dead-front low-voltage power distribution and overcurrent protection for ser",
+      "char": 3278
+     },
+     {
+      "term": "UL 891",
+      "quote": "A dead-front UL 891 low-voltage switchboard built for service-entrance and main distribution \u2014 800 to 6,000 A, up to 100 kAIC. Se",
+      "char": 3526
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "door units are supplied in a NEMA 1 enclosure; outdoor and harsh-environment installations use a weatherproof NEMA 3R enclosure with gasketed doors and drip hoods.",
+      "char": 5889
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "NEMA 1 indoor or NEMA 3R outdoor enclosures",
+      "char": 6560
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [
+      "sales@evensonpower.com"
+     ],
+     "phones": [
+      "+1 (917) 455-0440"
+     ]
+    },
+    "score": 1.0
+   },
+   {
+    "name_as_shown_on_page": "Giga Energy | UL 891 Switchboards",
+    "domain": "gigaenergy.com",
+    "url": "https://www.gigaenergy.com/ul-891-switchboards",
+    "fetched_at": "2026-12-06T10:43:31+00:00",
+    "http_status": 200,
+    "text_sha256": "6410fa0076ca9ca7347489803fa7a88f464389c0b59b807225e5f07e7388644f",
+    "engine_rank": 13,
+    "terms_evidenced": [
+     "switchboard",
+     "UL 891",
+     "NEMA 3R"
+    ],
+    "terms_not_evidenced": [],
+    "mentions_manufacturing": true,
+    "manufacturer_quote": "Manufactured in Los Angeles, California, our switchboards meet UL 891 and utility standards when they leave the sho",
+    "evidence": [
+     {
+      "term": "switchboard",
+      "quote": "UL891 Low Voltage Switchboard",
+      "char": 374
+     },
+     {
+      "term": "switchboard",
+      "quote": "Seamless switchboard sourcing experience.",
+      "char": 4903
+     },
+     {
+      "term": "UL 891",
+      "quote": "UL 891",
+      "char": 2432
+     },
+     {
+      "term": "UL 891",
+      "quote": "Our UL 891 switchboards offer fast lead times, modular scalability, and high-performance reliability, built to adapt wit",
+      "char": 2968
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "Giga Energy switchboards are engineered for flexibility, featuring NEMA 1 and NEMA 3R ratings, customizable components, and easy expansion capabilities without increasing lead times.",
+      "char": 2709
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "Designed for NEMA 1 (indoor) and NEMA 3R (outdoor) environments, our switchboards are compatible with ABB and alternative breakers.",
+      "char": 3544
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [],
+     "phones": []
+    },
+    "score": 1.0
+   },
+   {
+    "name_as_shown_on_page": "Custom UL 891 Switchboards up to 5000A | PowerStream",
+    "domain": "powerstreamsolutions.com",
+    "url": "https://www.powerstreamsolutions.com/solutions/ul-891-switchboards",
+    "fetched_at": "2026-12-06T10:43:31+00:00",
+    "http_status": 200,
+    "text_sha256": "4d552f5b9e0dc325b6e193235cad5550739eef9a401d0ab8b36524ed08b5864f",
+    "engine_rank": 15,
+    "terms_evidenced": [
+     "switchboard",
+     "UL 891",
+     "NEMA 3R"
+    ],
+    "terms_not_evidenced": [],
+    "mentions_manufacturing": true,
+    "manufacturer_quote": "The difference is in HOW WE BUILD",
+    "evidence": [
+     {
+      "term": "switchboard",
+      "quote": "Custom configurations are standard practice at PowerStream. Our engineering team designs each switchboard around your specific application, voltage, amperage, and environmental requirements. In-house copper fabricat",
+      "char": 3454
+     },
+     {
+      "term": "UL 891",
+      "quote": "ALL SOLUTIONS UL 891 Switchboards UPS Bypass & Distribution Systems Temporary Power & Generator Connection",
+      "char": 34
+     },
+     {
+      "term": "UL 891",
+      "quote": "Common questions about UL 891 switchboards, specifications, and lead times.",
+      "char": 2245
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "NEMA 3R",
+      "char": 919
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "EXTERNAL NEMA 3R FILTERS",
+      "char": 1738
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [],
+     "phones": []
+    },
+    "score": 1.0
+   },
+   {
+    "name_as_shown_on_page": "UL Certified Switchgear Manufacturer | 400-1200 AMP | Tech Energy America",
+    "domain": "techenergyamerica.com",
+    "url": "https://www.techenergyamerica.com/switchgears",
+    "fetched_at": "2026-12-06T10:43:32+00:00",
+    "http_status": 200,
+    "text_sha256": "d75d24d7fb6e9314206a470226e5fe19865841f52ec8ee8a92871ae138799733",
+    "engine_rank": 16,
+    "terms_evidenced": [
+     "switchboard",
+     "UL 891",
+     "NEMA 3R"
+    ],
+    "terms_not_evidenced": [],
+    "mentions_manufacturing": true,
+    "manufacturer_quote": "\u2014 What we build",
+    "evidence": [
+     {
+      "term": "switchboard",
+      "quote": "Industrial MCC + switchboard \u2014 600 to 2000 A",
+      "char": 6011
+     },
+     {
+      "term": "switchboard",
+      "quote": "When a service switchboard fails and a facility goes dark, we go fast. Stock of breakers, buckets, bus bar and common frames in Scottsda",
+      "char": 6287
+     },
+     {
+      "term": "UL 891",
+      "quote": "FPA 99. Coordinated with Life Safety ATS, UPS bypass, generator paralleling. UL 1008 listed transfer gear and UL 891 switchboards manufactured in our Scottsdale shop.",
+      "char": 5353
+     },
+     {
+      "term": "UL 891",
+      "quote": "enter, restaurant, light industrial. 208Y/120 V or 480Y/277 V service entrance with Square D I-Line or custom UL 891. Typical 5\u201310 week delivery for standard configurations.",
+      "char": 5591
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "sa Grande, Buckeye. AC collection switchgear with AC disconnect, revenue metering, inverter breaker sections. NEMA 3R walk-in enclosures rated for AZ summer ambient.",
+      "char": 5845
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [],
+     "phones": [
+      "(480) 910-0867",
+      "480-910-0867"
+     ]
+    },
+    "score": 1.0
+   },
+   {
+    "name_as_shown_on_page": "3000A Disconnect Switch | UL 891 Certified, Siemens OEM Built",
+    "domain": "feeds.deipower.com",
+    "url": "https://feeds.deipower.com/category/3000a-disconnect-switch",
+    "fetched_at": "2026-12-06T10:43:27+00:00",
+    "http_status": 200,
+    "text_sha256": "68b64186c148c6966fb7f1f0d77874332e43fbb8872f025f836e8870f1732cb8",
+    "engine_rank": 5,
+    "terms_evidenced": [
+     "switchboard",
+     "UL 891",
+     "NEMA 3R"
+    ],
+    "terms_not_evidenced": [],
+    "mentions_manufacturing": false,
+    "manufacturer_quote": null,
+    "evidence": [
+     {
+      "term": "switchboard",
+      "quote": "Electrical Switchboard Design and Manufacturing",
+      "char": 63
+     },
+     {
+      "term": "switchboard",
+      "quote": "Custom Electrical Switchboard Design Services",
+      "char": 510
+     },
+     {
+      "term": "UL 891",
+      "quote": "UL 891 Switchboards Standard: Complete Overview & Compliance Guide",
+      "char": 1437
+     },
+     {
+      "term": "UL 891",
+      "quote": "UL 891 Certified",
+      "char": 2152
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "NEMA 3R Enclosures",
+      "char": 771
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "NEMA 3R vs NEMA 4: Ratings Guide & Differences",
+      "char": 1339
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [
+      "sales@deipower.com"
+     ],
+     "phones": [
+      "(866) 773-8050"
+     ]
+    },
+    "score": 0.8
+   },
+   {
+    "name_as_shown_on_page": "CODI Power Controls",
+    "domain": "codipc.com",
+    "url": "https://www.codipc.com/products/switchboards",
+    "fetched_at": "2026-12-06T10:43:31+00:00",
+    "http_status": 200,
+    "text_sha256": "efb614632f45e2179befe32cc3449f37df0ab954de8d00846d994e135616a482",
+    "engine_rank": 12,
+    "terms_evidenced": [
+     "switchboard",
+     "UL 891",
+     "NEMA 3R"
+    ],
+    "terms_not_evidenced": [],
+    "mentions_manufacturing": false,
+    "manufacturer_quote": null,
+    "evidence": [
+     {
+      "term": "switchboard",
+      "quote": "Each dead-front switchboard is engineered around your voltage, ampacity, fault current, breaker standard and enclosure rating, then built",
+      "char": 545
+     },
+     {
+      "term": "switchboard",
+      "quote": "What is a UL 891 dead-front switchboard?",
+      "char": 4015
+     },
+     {
+      "term": "UL 891",
+      "quote": "SWITCHBOARDS \u00b7 UL 891",
+      "char": 424
+     },
+     {
+      "term": "UL 891",
+      "quote": "Applicable Standard: UL 891 - Dead-Front Switchboards",
+      "char": 891
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "Rating: NEMA 1 (indoor) and NEMA 3R (outdoor)",
+      "char": 1614
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [],
+     "phones": [
+      "303-277-1542"
+     ]
+    },
+    "score": 0.8
+   },
+   {
+    "name_as_shown_on_page": "IEM",
+    "domain": "iemfg.com",
+    "url": "https://www.iemfg.com/products/low-voltage-switchboards-ul-891/",
+    "fetched_at": "2026-12-06T10:43:31+00:00",
+    "http_status": 200,
+    "text_sha256": "75ea47b923c9103d0240deef59ccb84f612637a13cebd3ab819288c4e94dc49c",
+    "engine_rank": 14,
+    "terms_evidenced": [
+     "switchboard",
+     "UL 891",
+     "NEMA 3R"
+    ],
+    "terms_not_evidenced": [],
+    "mentions_manufacturing": false,
+    "manufacturer_quote": null,
+    "evidence": [
+     {
+      "term": "switchboard",
+      "quote": ". Circuit breakers and fusible switches can be grouped or individually mounted. Indoor and outdoor electrical switchboard enclosures are available in a wide range of durable color finishes.",
+      "char": 1847
+     },
+     {
+      "term": "switchboard",
+      "quote": "Switchboard ratings through 12000A, 200kAIC up to 480V, 100kAIC up to 600V",
+      "char": 2203
+     },
+     {
+      "term": "UL 891",
+      "quote": "Low Voltage Switchboards UL 891",
+      "char": 295
+     },
+     {
+      "term": "UL 891",
+      "quote": "Low Voltage Switchboards UL 891",
+      "char": 295
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "tchboards meet or exceed applicable industry standards, including UL891, CSA, NEMA standards PB-2, NEMA 1 and NEMA 3R enclosures. Uses UL489 or UL1066 listed breakers",
+      "char": 3808
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [],
+     "phones": []
+    },
+    "score": 0.8
+   },
+   {
+    "name_as_shown_on_page": "DEI Power Solutions",
+    "domain": "deipowersolutions.com",
+    "url": "https://deipowersolutions.com/ul-891-switchgear/",
+    "fetched_at": "2026-12-06T10:43:25+00:00",
+    "http_status": 200,
+    "text_sha256": "03dcc4f51c64138b5ae16d5f37fc15d5ac8b82f26594acc4cf434555874ed1b3",
+    "engine_rank": 3,
+    "terms_evidenced": [
+     "switchboard",
+     "UL 891"
+    ],
+    "terms_not_evidenced": [
+     "NEMA 3R"
+    ],
+    "mentions_manufacturing": true,
+    "manufacturer_quote": "We build UL 891 switchgear for a wide range of voltage systems and wiring configurations, each carefully des",
+    "evidence": [
+     {
+      "term": "switchboard",
+      "quote": "Every switchboard we build is fully custom, built to match footprint limitations, integration needs, and service conditions. We",
+      "char": 5683
+     },
+     {
+      "term": "UL 891",
+      "quote": "The Importance of UL 891 Switchgear in Modern Facilities",
+      "char": 374
+     },
+     {
+      "term": "UL 891",
+      "quote": "The Importance of UL 891 Switchgear in Modern Facilities",
+      "char": 374
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [
+      "sales@deipower.com"
+     ],
+     "phones": [
+      "+1 (866) 773-8050",
+      "866.773.8050"
+     ]
+    },
+    "score": 0.727
+   },
+   {
+    "name_as_shown_on_page": "UL 891 Low Voltage Switchboards | Advance Switchboard Distribution",
+    "domain": "advanceswitchboard.com",
+    "url": "https://www.advanceswitchboard.com/product/ul-891-low-voltage-switchboards",
+    "fetched_at": "2026-12-06T10:43:30+00:00",
+    "http_status": 200,
+    "text_sha256": "717985995a7f2aac7f8d8d1c3131f963d697fd4d4e4e54edfd90789807c3740f",
+    "engine_rank": 11,
+    "terms_evidenced": [
+     "UL 891",
+     "NEMA 3R"
+    ],
+    "terms_not_evidenced": [
+     "switchboard"
+    ],
+    "mentions_manufacturing": true,
+    "manufacturer_quote": "Whether for single-tenant or multi-tenant/meter layouts, we design our switchboards with meticulous attention to detail, including steel frame construction, copper bu",
+    "evidence": [
+     {
+      "term": "UL 891",
+      "quote": "UL 891 Low Voltage Switchboards",
+      "char": 124
+     },
+     {
+      "term": "UL 891",
+      "quote": "UL 891 Low Voltage Switchboards",
+      "char": 124
+     },
+     {
+      "term": "NEMA 3R",
+      "quote": "mless integration into existing systems - even when there are space constraints. With options like NEMA 1 and NEMA 3R enclosures, our solutions are built for diverse environments.",
+      "char": 1336
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [
+      "info@advanceswitchboard.com"
+     ],
+     "phones": [
+      "773-237-0223"
+     ]
+    },
+    "score": 0.727
+   },
+   {
+    "name_as_shown_on_page": "Distribution Switchboards",
+    "domain": "myerspower.com",
+    "url": "https://myerspower.com/480v-industrial-ul-891/684-distribution-switchboards",
+    "fetched_at": "2026-12-06T10:43:29+00:00",
+    "http_status": 200,
+    "text_sha256": "fa64b796b4f97f4a7ad51be87a01bde2510f201e04a869cfadecaf2e15d77cae",
+    "engine_rank": 8,
+    "terms_evidenced": [
+     "switchboard"
+    ],
+    "terms_not_evidenced": [
+     "UL 891",
+     "NEMA 3R"
+    ],
+    "mentions_manufacturing": false,
+    "manufacturer_quote": null,
+    "evidence": [
+     {
+      "term": "switchboard",
+      "quote": "Type CDS Convertible Switchboard",
+      "char": 2988
+     },
+     {
+      "term": "switchboard",
+      "quote": "Type CBA Individually Mounted Devices Switchboard",
+      "char": 3191
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [],
+     "phones": []
+    },
+    "score": 0.273
+   },
+   {
+    "name_as_shown_on_page": "Motor Controls Inc.",
+    "domain": "motorcontrols.com",
+    "url": "https://motorcontrols.com/mci-ppcs/products/",
+    "fetched_at": "2026-12-06T10:43:28+00:00",
+    "http_status": 200,
+    "text_sha256": "b84ee787a0b6936bc7718e59c263edf06bd8f8115a64e4a856e3324fb69c59e1",
+    "engine_rank": 7,
+    "terms_evidenced": [
+     "UL 891"
+    ],
+    "terms_not_evidenced": [
+     "switchboard",
+     "NEMA 3R"
+    ],
+    "mentions_manufacturing": false,
+    "manufacturer_quote": null,
+    "evidence": [
+     {
+      "term": "UL 891",
+      "quote": "UL 891-listed panelboards engineered for demanding industrial environments. Silver-plated copper bus, thermal magnet",
+      "char": 998
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [],
+     "phones": [
+      "(972) 354-4645"
+     ]
+    },
+    "score": 0.253
+   },
+   {
+    "name_as_shown_on_page": "Trystar",
+    "domain": "trystar.com",
+    "url": "https://www.trystar.com/product/integrated-distribution-systems-891/",
+    "fetched_at": "2026-12-06T10:43:32+00:00",
+    "http_status": 200,
+    "text_sha256": "287a2f9b2ac8b6fca274507074855015c5cd630b12aaf2bc6048301f26751f31",
+    "engine_rank": 17,
+    "terms_evidenced": [
+     "switchboard"
+    ],
+    "terms_not_evidenced": [
+     "UL 891",
+     "NEMA 3R"
+    ],
+    "mentions_manufacturing": false,
+    "manufacturer_quote": null,
+    "evidence": [
+     {
+      "term": "switchboard",
+      "quote": "Paralleling Switchboard\u200b",
+      "char": 5027
+     }
+    ],
+    "contacts_on_page": {
+     "emails": [
+      "services@trystar.com"
+     ],
+     "phones": [
+      "507-333-3990"
+     ]
+    },
+    "score": 0.253
+   }
+  ],
+  "skipped": [
+   {
+    "url": "http://kratosind.com/wp-content/uploads/2026/03/LV-Switchboard-Brochure-Rev-1-January-2025.pdf",
+    "reason": "not an HTML page (application/pdf)"
+   },
+   {
+    "url": "http://www.essmetron.com/wp-content/uploads/2020/12/UL-891-Switchboard-brochure.pdf",
+    "reason": "not an HTML page (application/pdf)"
+   },
+   {
+    "url": "https://le1949.com/wp-content/uploads/2026/02/Product-Overview.pdf",
+    "reason": "not an HTML page (application/pdf)"
+   },
+   {
+    "url": "https://na.noark-electric.com/wp-content/uploads/2024/11/noark-lv-switchboard-catalog.pdf",
+    "reason": "not an HTML page (application/pdf)"
+   },
+   {
+    "url": "https://navtechny.com/specs/enclosed-bps/Panelboards_Switchboards_Catalog.pdf",
+    "reason": "not an HTML page (application/pdf)"
+   }
+  ],
+  "excluded": []
+ },
+ "findings": [
+  {
+   "id": "VEND-1",
+   "claim": "Evenson Power (evensonpower.com): page evidences switchboard, UL 891, NEMA 3R. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.6,
+   "sources": [
+    {
+     "doc": "evensonpower.com",
+     "locator": "char 798",
+     "quote": "Switchboard Buyer\u2019s Guide",
+     "url": "https://evensonpower.com/switchboard/"
+    },
+    {
+     "doc": "evensonpower.com",
+     "locator": "char 798",
+     "quote": "Switchboard Buyer\u2019s Guide",
+     "url": "https://evensonpower.com/switchboard/"
+    },
+    {
+     "doc": "evensonpower.com",
+     "locator": "char 3278",
+     "quote": "Evenson Power UL 891 switchboards deliver dependable, dead-front low-voltage power distribution and overcurrent protection for ser",
+     "url": "https://evensonpower.com/switchboard/"
+    },
+    {
+     "doc": "evensonpower.com",
+     "locator": "char 3526",
+     "quote": "A dead-front UL 891 low-voltage switchboard built for service-entrance and main distribution \u2014 800 to 6,000 A, up to 100 kAIC. Se",
+     "url": "https://evensonpower.com/switchboard/"
+    }
+   ],
+   "data": {
+    "url": "https://evensonpower.com/switchboard/",
+    "score": 1.0,
+    "rank": 1
+   }
+  },
+  {
+   "id": "VEND-2",
+   "claim": "Giga Energy | UL 891 Switchboards (gigaenergy.com): page evidences switchboard, UL 891, NEMA 3R. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.6,
+   "sources": [
+    {
+     "doc": "gigaenergy.com",
+     "locator": "char 374",
+     "quote": "UL891 Low Voltage Switchboard",
+     "url": "https://www.gigaenergy.com/ul-891-switchboards"
+    },
+    {
+     "doc": "gigaenergy.com",
+     "locator": "char 4903",
+     "quote": "Seamless switchboard sourcing experience.",
+     "url": "https://www.gigaenergy.com/ul-891-switchboards"
+    },
+    {
+     "doc": "gigaenergy.com",
+     "locator": "char 2432",
+     "quote": "UL 891",
+     "url": "https://www.gigaenergy.com/ul-891-switchboards"
+    },
+    {
+     "doc": "gigaenergy.com",
+     "locator": "char 2968",
+     "quote": "Our UL 891 switchboards offer fast lead times, modular scalability, and high-performance reliability, built to adapt wit",
+     "url": "https://www.gigaenergy.com/ul-891-switchboards"
+    }
+   ],
+   "data": {
+    "url": "https://www.gigaenergy.com/ul-891-switchboards",
+    "score": 1.0,
+    "rank": 2
+   }
+  },
+  {
+   "id": "VEND-3",
+   "claim": "Custom UL 891 Switchboards up to 5000A | PowerStream (powerstreamsolutions.com): page evidences switchboard, UL 891, NEMA 3R. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.6,
+   "sources": [
+    {
+     "doc": "powerstreamsolutions.com",
+     "locator": "char 3454",
+     "quote": "Custom configurations are standard practice at PowerStream. Our engineering team designs each switchboard around your specific application, voltage, amperage, and environmental requirements. In-house copper fabricat",
+     "url": "https://www.powerstreamsolutions.com/solutions/ul-891-switchboards"
+    },
+    {
+     "doc": "powerstreamsolutions.com",
+     "locator": "char 34",
+     "quote": "ALL SOLUTIONS UL 891 Switchboards UPS Bypass & Distribution Systems Temporary Power & Generator Connection",
+     "url": "https://www.powerstreamsolutions.com/solutions/ul-891-switchboards"
+    },
+    {
+     "doc": "powerstreamsolutions.com",
+     "locator": "char 2245",
+     "quote": "Common questions about UL 891 switchboards, specifications, and lead times.",
+     "url": "https://www.powerstreamsolutions.com/solutions/ul-891-switchboards"
+    },
+    {
+     "doc": "powerstreamsolutions.com",
+     "locator": "char 919",
+     "quote": "NEMA 3R",
+     "url": "https://www.powerstreamsolutions.com/solutions/ul-891-switchboards"
+    }
+   ],
+   "data": {
+    "url": "https://www.powerstreamsolutions.com/solutions/ul-891-switchboards",
+    "score": 1.0,
+    "rank": 3
+   }
+  },
+  {
+   "id": "VEND-4",
+   "claim": "UL Certified Switchgear Manufacturer | 400-1200 AMP | Tech Energy America (techenergyamerica.com): page evidences switchboard, UL 891, NEMA 3R. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.6,
+   "sources": [
+    {
+     "doc": "techenergyamerica.com",
+     "locator": "char 6011",
+     "quote": "Industrial MCC + switchboard \u2014 600 to 2000 A",
+     "url": "https://www.techenergyamerica.com/switchgears"
+    },
+    {
+     "doc": "techenergyamerica.com",
+     "locator": "char 6287",
+     "quote": "When a service switchboard fails and a facility goes dark, we go fast. Stock of breakers, buckets, bus bar and common frames in Scottsda",
+     "url": "https://www.techenergyamerica.com/switchgears"
+    },
+    {
+     "doc": "techenergyamerica.com",
+     "locator": "char 5353",
+     "quote": "FPA 99. Coordinated with Life Safety ATS, UPS bypass, generator paralleling. UL 1008 listed transfer gear and UL 891 switchboards manufactured in our Scottsdale shop.",
+     "url": "https://www.techenergyamerica.com/switchgears"
+    },
+    {
+     "doc": "techenergyamerica.com",
+     "locator": "char 5591",
+     "quote": "enter, restaurant, light industrial. 208Y/120 V or 480Y/277 V service entrance with Square D I-Line or custom UL 891. Typical 5\u201310 week delivery for standard configurations.",
+     "url": "https://www.techenergyamerica.com/switchgears"
+    }
+   ],
+   "data": {
+    "url": "https://www.techenergyamerica.com/switchgears",
+    "score": 1.0,
+    "rank": 4
+   }
+  },
+  {
+   "id": "VEND-5",
+   "claim": "3000A Disconnect Switch | UL 891 Certified, Siemens OEM Built (feeds.deipower.com): page evidences switchboard, UL 891, NEMA 3R. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.55,
+   "sources": [
+    {
+     "doc": "feeds.deipower.com",
+     "locator": "char 63",
+     "quote": "Electrical Switchboard Design and Manufacturing",
+     "url": "https://feeds.deipower.com/category/3000a-disconnect-switch"
+    },
+    {
+     "doc": "feeds.deipower.com",
+     "locator": "char 510",
+     "quote": "Custom Electrical Switchboard Design Services",
+     "url": "https://feeds.deipower.com/category/3000a-disconnect-switch"
+    },
+    {
+     "doc": "feeds.deipower.com",
+     "locator": "char 1437",
+     "quote": "UL 891 Switchboards Standard: Complete Overview & Compliance Guide",
+     "url": "https://feeds.deipower.com/category/3000a-disconnect-switch"
+    },
+    {
+     "doc": "feeds.deipower.com",
+     "locator": "char 2152",
+     "quote": "UL 891 Certified",
+     "url": "https://feeds.deipower.com/category/3000a-disconnect-switch"
+    }
+   ],
+   "data": {
+    "url": "https://feeds.deipower.com/category/3000a-disconnect-switch",
+    "score": 0.8,
+    "rank": 5
+   }
+  },
+  {
+   "id": "VEND-6",
+   "claim": "CODI Power Controls (codipc.com): page evidences switchboard, UL 891, NEMA 3R. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.55,
+   "sources": [
+    {
+     "doc": "codipc.com",
+     "locator": "char 545",
+     "quote": "Each dead-front switchboard is engineered around your voltage, ampacity, fault current, breaker standard and enclosure rating, then built",
+     "url": "https://www.codipc.com/products/switchboards"
+    },
+    {
+     "doc": "codipc.com",
+     "locator": "char 4015",
+     "quote": "What is a UL 891 dead-front switchboard?",
+     "url": "https://www.codipc.com/products/switchboards"
+    },
+    {
+     "doc": "codipc.com",
+     "locator": "char 424",
+     "quote": "SWITCHBOARDS \u00b7 UL 891",
+     "url": "https://www.codipc.com/products/switchboards"
+    },
+    {
+     "doc": "codipc.com",
+     "locator": "char 891",
+     "quote": "Applicable Standard: UL 891 - Dead-Front Switchboards",
+     "url": "https://www.codipc.com/products/switchboards"
+    }
+   ],
+   "data": {
+    "url": "https://www.codipc.com/products/switchboards",
+    "score": 0.8,
+    "rank": 6
+   }
+  },
+  {
+   "id": "VEND-7",
+   "claim": "IEM (iemfg.com): page evidences switchboard, UL 891, NEMA 3R. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.55,
+   "sources": [
+    {
+     "doc": "iemfg.com",
+     "locator": "char 1847",
+     "quote": ". Circuit breakers and fusible switches can be grouped or individually mounted. Indoor and outdoor electrical switchboard enclosures are available in a wide range of durable color finishes.",
+     "url": "https://www.iemfg.com/products/low-voltage-switchboards-ul-891/"
+    },
+    {
+     "doc": "iemfg.com",
+     "locator": "char 2203",
+     "quote": "Switchboard ratings through 12000A, 200kAIC up to 480V, 100kAIC up to 600V",
+     "url": "https://www.iemfg.com/products/low-voltage-switchboards-ul-891/"
+    },
+    {
+     "doc": "iemfg.com",
+     "locator": "char 295",
+     "quote": "Low Voltage Switchboards UL 891",
+     "url": "https://www.iemfg.com/products/low-voltage-switchboards-ul-891/"
+    },
+    {
+     "doc": "iemfg.com",
+     "locator": "char 295",
+     "quote": "Low Voltage Switchboards UL 891",
+     "url": "https://www.iemfg.com/products/low-voltage-switchboards-ul-891/"
+    }
+   ],
+   "data": {
+    "url": "https://www.iemfg.com/products/low-voltage-switchboards-ul-891/",
+    "score": 0.8,
+    "rank": 7
+   }
+  },
+  {
+   "id": "VEND-8",
+   "claim": "DEI Power Solutions (deipowersolutions.com): page evidences switchboard, UL 891; not found: NEMA 3R. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.55,
+   "sources": [
+    {
+     "doc": "deipowersolutions.com",
+     "locator": "char 5683",
+     "quote": "Every switchboard we build is fully custom, built to match footprint limitations, integration needs, and service conditions. We",
+     "url": "https://deipowersolutions.com/ul-891-switchgear/"
+    },
+    {
+     "doc": "deipowersolutions.com",
+     "locator": "char 374",
+     "quote": "The Importance of UL 891 Switchgear in Modern Facilities",
+     "url": "https://deipowersolutions.com/ul-891-switchgear/"
+    },
+    {
+     "doc": "deipowersolutions.com",
+     "locator": "char 374",
+     "quote": "The Importance of UL 891 Switchgear in Modern Facilities",
+     "url": "https://deipowersolutions.com/ul-891-switchgear/"
+    }
+   ],
+   "data": {
+    "url": "https://deipowersolutions.com/ul-891-switchgear/",
+    "score": 0.727,
+    "rank": 8
+   }
+  },
+  {
+   "id": "VEND-9",
+   "claim": "UL 891 Low Voltage Switchboards | Advance Switchboard Distribution (advanceswitchboard.com): page evidences UL 891, NEMA 3R; not found: switchboard. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.55,
+   "sources": [
+    {
+     "doc": "advanceswitchboard.com",
+     "locator": "char 124",
+     "quote": "UL 891 Low Voltage Switchboards",
+     "url": "https://www.advanceswitchboard.com/product/ul-891-low-voltage-switchboards"
+    },
+    {
+     "doc": "advanceswitchboard.com",
+     "locator": "char 124",
+     "quote": "UL 891 Low Voltage Switchboards",
+     "url": "https://www.advanceswitchboard.com/product/ul-891-low-voltage-switchboards"
+    },
+    {
+     "doc": "advanceswitchboard.com",
+     "locator": "char 1336",
+     "quote": "mless integration into existing systems - even when there are space constraints. With options like NEMA 1 and NEMA 3R enclosures, our solutions are built for diverse environments.",
+     "url": "https://www.advanceswitchboard.com/product/ul-891-low-voltage-switchboards"
+    }
+   ],
+   "data": {
+    "url": "https://www.advanceswitchboard.com/product/ul-891-low-voltage-switchboards",
+    "score": 0.727,
+    "rank": 9
+   }
+  },
+  {
+   "id": "VEND-10",
+   "claim": "Distribution Switchboards (myerspower.com): page evidences switchboard; not found: UL 891, NEMA 3R. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.35,
+   "sources": [
+    {
+     "doc": "myerspower.com",
+     "locator": "char 2988",
+     "quote": "Type CDS Convertible Switchboard",
+     "url": "https://myerspower.com/480v-industrial-ul-891/684-distribution-switchboards"
+    },
+    {
+     "doc": "myerspower.com",
+     "locator": "char 3191",
+     "quote": "Type CBA Individually Mounted Devices Switchboard",
+     "url": "https://myerspower.com/480v-industrial-ul-891/684-distribution-switchboards"
+    }
+   ],
+   "data": {
+    "url": "https://myerspower.com/480v-industrial-ul-891/684-distribution-switchboards",
+    "score": 0.273,
+    "rank": 10
+   }
+  },
+  {
+   "id": "VEND-11",
+   "claim": "Motor Controls Inc. (motorcontrols.com): page evidences UL 891; not found: switchboard, NEMA 3R. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.35,
+   "sources": [
+    {
+     "doc": "motorcontrols.com",
+     "locator": "char 998",
+     "quote": "UL 891-listed panelboards engineered for demanding industrial environments. Silver-plated copper bus, thermal magnet",
+     "url": "https://motorcontrols.com/mci-ppcs/products/"
+    }
+   ],
+   "data": {
+    "url": "https://motorcontrols.com/mci-ppcs/products/",
+    "score": 0.253,
+    "rank": 11
+   }
+  },
+  {
+   "id": "VEND-12",
+   "claim": "Trystar (trystar.com): page evidences switchboard; not found: UL 891, NEMA 3R. Web-sourced, unverified.",
+   "status": "web_sourced",
+   "confidence": 0.35,
+   "sources": [
+    {
+     "doc": "trystar.com",
+     "locator": "char 5027",
+     "quote": "Paralleling Switchboard\u200b",
+     "url": "https://www.trystar.com/product/integrated-distribution-systems-891/"
+    }
+   ],
+   "data": {
+    "url": "https://www.trystar.com/product/integrated-distribution-systems-891/",
+    "score": 0.253,
+    "rank": 12
+   }
+  }
+ ],
+ "handoff": {
+  "required": true,
+  "reasons": [
+   "WEB-SOURCED leads. A page shows what a company says about itself, not that it is licensed, solvent or able to deliver. A person must verify each candidate (run vendor_prequal on a real dossier) before inviting it to bid",
+   "5 candidate page(s) do not mention every required term: the missing term may be on another page of the site"
+  ]
+ },
+ "run": {
+  "latency_ms": 12371,
+  "models": [],
+  "cost_usd": 0.0
+ },
+ "run_note": "Live run made on 2026-12-06 from the build sandbox. The 18 URLs came from two public web searches made by the operator (not from model memory); this specialist then fetched every page itself. Fetch times are in each record. Re-running later will give different pages and text. Five of the 18 URLs were PDFs and were skipped (HTML only)."
+}
