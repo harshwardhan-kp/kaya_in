@@ -129,3 +129,5 @@ The specialists use domain vocabulary (scope items, spec clauses, lead-time cate
 
 ## Not done yet
 Real-document (PDF) ingestion and an evaluation table on real documents; discovery from live public sources; an open-weight extraction model; testing the MCP server against an official client SDK.
+
+CI: the workflow is in `docs/ci.yml.example` (copy to `.github/workflows/ci.yml`); it was not pushed as a workflow because the push token has no `workflow` scope. Locally: `python -W error::ResourceWarning -m unittest discover -s tests` passes.
