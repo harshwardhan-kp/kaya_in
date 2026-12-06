@@ -1,0 +1,16 @@
+[
+ {
+  "file": "data/alpha/lead_history.csv",
+  "n": 35,
+  "inside_p10_p90": 0.543,
+  "below_p10": 0,
+  "above_p90": 16
+ },
+ {
+  "file": "data/bravo/lead_history.csv",
+  "n": 22,
+  "inside_p10_p90": 0.818,
+  "below_p10": 2,
+  "above_p90": 2
+ }
+]

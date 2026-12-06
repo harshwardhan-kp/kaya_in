@@ -54,10 +54,12 @@ def run(history_csv: str, category: str, as_of: str, order_date: Optional[str] =
     overall = _range(recs, ao)
     pred = overall
     basis = "all vendors"
+    basis_recs = recs
     vrecs = [r for r in recs if vendor and r["vendor"].lower() == vendor.lower()]
     if vendor and len(vrecs) >= 4:
         pred = _range(vrecs, ao)
         basis = f"vendor {vendor} ({len(vrecs)} orders)"
+        basis_recs = vrecs
     elif vendor:
         reasons.append(f"vendor '{vendor}' has {len(vrecs)} order(s) in history (<4): used category-wide history instead")
     spread = (pred["p90"] - pred["p10"]) / max(pred["p50"], 1)
@@ -70,10 +72,10 @@ def run(history_csv: str, category: str, as_of: str, order_date: Optional[str] =
         "delivery_dates": {k: iso(add_days(od, v)) for k, v in pred.items()} if od else None,
         "order_date": iso(od),
     }
-    src_all = [source(history_name, f"row {r['row']}", r["raw"]) for r in sorted(recs, key=lambda r: r["delivery"])[-3:]]
+    src_all = [source(history_name, f"row {r['row']}", r["raw"]) for r in sorted(basis_recs, key=lambda r: r["delivery"])[-3:]]  # only rows behind the stated basis
     findings.append(finding("LT-RANGE",
                             f"{category}: typically {result['prediction']['weeks']['p50']:g} weeks (p10 {result['prediction']['weeks']['p10']:g}, p90 {result['prediction']['weeks']['p90']:g}) based on {basis}",
-                            src_all, conf, "estimate", {"n": len(recs)}))
+                            src_all, conf, "estimate", {"n": len(basis_recs)}))
 
     # drivers
     drivers = []
