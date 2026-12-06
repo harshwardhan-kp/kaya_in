@@ -21,7 +21,7 @@ from .workflow import Run, SimulatedCrash
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, RUNS, UI = ROOT / "data", ROOT / "runs", ROOT / "dashboard"
-DATASETS = ["alpha", "bravo"]
+DATASETS = ["alpha", "bravo", "charlie"]
 
 
 def snapshot(ds: str) -> dict:

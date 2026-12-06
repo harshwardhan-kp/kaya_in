@@ -1,8 +1,8 @@
 # Foreman: vertical procurement agents for Amber
 
-Kaya AI Grand Challenge, **Track 03: Vertical Agents**. A suite of six procurement specialists that
-hand work to each other, plus a conductor that runs them as one workflow and stops for a person
-before the one step that cannot be undone (the award).
+Kaya AI Grand Challenge, **Track 03: Vertical Agents**. A suite of eight procurement specialists,
+six of which hand work to each other, plus a conductor that runs them as one workflow and stops for
+a person before the one step that cannot be undone (the award).
 
 Every specialist is callable by another agent (MCP server or HTTP API), takes structured input,
 returns the same structured envelope, cites a document and line for every claim, gives a confidence
@@ -29,7 +29,10 @@ MCP client config:
 {"mcpServers": {"foreman": {"command": "python", "args": ["-m", "foreman", "mcp"], "cwd": "/path/to/foreman"}}}
 ```
 
-## The six specialists
+## The eight specialists
+
+Six run as one workflow (below). Two more, `schedule_risk` and `vendor_discovery`, are callable on
+their own through the same envelope, MCP and HTTP surfaces.
 
 | Specialist | Job | Cites |
 |---|---|---|
@@ -39,6 +42,8 @@ MCP client config:
 | `delivery_risk` | Probability each open PO lands after its need-on-site date, from the vendor's own past slip. Falls back to all-vendor history and says so. Includes the pending award as a hypothetical PO. | PO row + schedule row + history rows |
 | `vendor_prequal` | Pass / flag / fail scorecard (licence, EMR, insurance, tenure, financials, litigation) with an editable policy. No evidence means `unknown`, never `pass`. | each criterion's evidence source |
 | `product_discovery` | Finds equivalents for a spec in a supplied catalogue, explains each shortfall. Only catalogue rows can be returned. | catalogue row + spec line |
+| `schedule_risk` | Which late POs actually move the project end date: critical path over the task network, p50/p90 scenarios plus a seeded Monte Carlo over each vendor's own slip history. | task, PO and history rows |
+| `vendor_discovery` | Finds real companies on the public web, with evidence: only pages actually fetched, verbatim quotes checked against the page text, URL + status + fetch time + SHA-256 carried. A lead list, not a verified supplier list; always asks a person to verify. | fetched page, quoted |
 
 ### Shared envelope (`foreman.v1`)
 

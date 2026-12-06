@@ -53,6 +53,16 @@ main{max-width:1380px;margin:0 auto;padding:26px 32px 70px}
 @media(max-width:1060px){.grid{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:24px;animation:cardIn .45s cubic-bezier(.2,.8,.3,1) both}
 @keyframes cardIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+/* hero: full-width centerpiece */
+.hero{padding:32px 36px;margin-bottom:24px;border:1px solid #343a44;background:linear-gradient(180deg,#191d23,#15181d)}
+.hero .head{display:flex;gap:30px;align-items:center}
+.hero .head h1{font-size:35px}
+.hero .ring{width:112px;height:112px}
+.hero .ring span{width:90px;height:90px;font-size:27px}
+.hero .kv{gap:44px;margin:22px 0 4px}
+.hero .kv .v{font-size:24px}
+.hero ul.why{column-count:2;column-gap:40px;margin-top:16px}
+@media(max-width:1060px){.hero ul.why{column-count:1}}
 .card h3{margin:0 0 14px;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .hero{padding:30px 32px}
 .head{display:flex;gap:26px;align-items:center;margin-bottom:10px}
@@ -72,6 +82,7 @@ ul.why{margin:14px 0 0;padding-left:19px;color:#cfccc6;font-size:15px}ul.why li{
 .chip.missing,.chip.unclear,.chip.flag,.chip.unknown,.chip.not_addressed,.chip.near_match{background:#3a3016;color:#f3cf6a}
 .chip.needs_human{background:#3a2716;color:var(--acc2)}
 .from{font:11px var(--mono);color:var(--dim);margin-left:6px}
+details.more summary{font-size:12.5px;padding:8px 0 2px;color:var(--acc2)}
 details summary{cursor:pointer;color:var(--mute);font-size:12px;margin-top:6px;list-style:none}
 details summary::-webkit-details-marker{display:none}
 details summary:before{content:"▸ ";color:var(--acc)}details[open] summary:before{content:"▾ "}
@@ -109,9 +120,15 @@ pre.draft{white-space:pre-wrap;font:12.5px var(--mono);background:#12151a;border
 .log{max-height:440px;overflow:auto;font:12px var(--mono)}
 .log div{display:flex;gap:12px;padding:5px 2px;border-bottom:1px solid #1e2229;align-items:baseline}
 .log div:last-child{border-bottom:0}
-.log .tm{color:#525862;flex:none;font-size:11px}
-.log .ev{color:var(--mute);flex:none;width:158px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;letter-spacing:.02em}
-.log .tx{color:#c6c3bc;word-break:break-word;font-size:12px}
+.log .tm{color:#525862;flex:none;width:64px;font-size:11px}
+.log .ev{color:var(--mute);flex:none;width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;letter-spacing:.02em}
+.log .tx{color:#c6c3bc;word-break:break-word;font-size:12px;flex:1}
+/* live progress on the step strip while a run is in flight */
+.pipe{position:relative}
+.pipe.live:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:22%;background:linear-gradient(90deg,transparent,var(--acc),transparent);animation:scan 1.1s linear infinite}
+@keyframes scan{from{left:-22%}to{left:100%}}
+.node .dot.run{background:var(--acc);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
 .empty{padding:80px 20px;text-align:center;color:var(--mute)}
 .empty h2{color:var(--text);margin:0 0 8px}
 .mono{font-family:var(--mono)}
@@ -150,9 +167,10 @@ let ds=qs.get('ds')||localStorage.ds||'alpha', snap=null, sel=qs.get('sel')||'me
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
 async function api(path,opts){const r=await fetch(path,opts);const j=await r.json();if(!r.ok)throw new Error(j.error||r.statusText);return j}
 async function load(){snap=await api('/api/run/'+ds);render()}
-function tabs(){$('#ds').innerHTML=['alpha','bravo'].map(d=>`<button class="${d===ds?'on':''}" data-d="${d}">${d==='alpha'?'Alpha · switchboard':'Bravo · generator'}</button>`).join('');
+const DS_LABELS={alpha:'Alpha · switchboard',bravo:'Bravo · generator',charlie:'Charlie · laptops'};
+function tabs(){$('#ds').innerHTML=Object.keys(DS_LABELS).map(d=>`<button class="${d===ds?'on':''}" data-d="${d}">${DS_LABELS[d]}</button>`).join('');
   document.querySelectorAll('#ds button').forEach(b=>b.onclick=()=>{ds=b.dataset.d;localStorage.ds=ds;sel='memo';load()})}
-$('#bRun').onclick=async()=>{$('#bRun').disabled=true;try{snap=await api('/api/run/'+ds,{method:'POST',body:JSON.stringify({fresh:true})});toast('Workflow finished. Award gate is open for you.');render()}catch(e){toast(e.message)}$('#bRun').disabled=false};
+$('#bRun').onclick=async()=>{const b=$('#bRun');b.disabled=true;b.textContent='Running…';const p=$('.pipe');if(p)p.classList.add('live');try{snap=await api('/api/run/'+ds,{method:'POST',body:JSON.stringify({fresh:true})});toast('Workflow finished. Award gate is open for you.');render()}catch(e){toast(e.message)}b.disabled=false;b.textContent='Run workflow'};
 $('#bCrash').onclick=async()=>{try{let s=await api('/api/run/'+ds,{method:'POST',body:JSON.stringify({fresh:true,crash_after:'leveling'})});snap=s;render();toast('Crashed after "leveling". Resuming...');await new Promise(r=>setTimeout(r,1400));snap=await api('/api/run/'+ds,{method:'POST',body:'{}'});render();toast('Resumed. Finished steps were skipped, not repeated.')}catch(e){toast(e.message)}};
 
 function src(s){return `<div class="src"><b>${esc(s.doc)}</b> · ${esc(s.locator)}${s.quote?`<i>"${esc(s.quote)}"</i>`:''}</div>`}
@@ -172,13 +190,25 @@ function pipe(){
     return `<div class="node ${sel===s?'sel':''}${animCls}"${delay} data-s="${s}"><div class="n">STEP ${i+1}</div><div class="t">${NAMES[s]}</div><div class="s"><span class="dot ${done?(hum[s]?'hum':'ok'):'skip'}"${sdelay}></span>${done?(hum[s]?'human review':'done'):skipped?'not needed':'waiting'}</div></div>`}).join('')+`</div>`;
 }
 
-function memoView(){
-  const m=snap.memo,g=snap.gate;const d=m.decision;
-  let h=`<div class="card hero"><div class="head"><div style="flex:1"><span class="kick">Award memo</span><h1>${esc(m.headline)}</h1></div>${ring(m.confidence,'confidence')}</div>`;
+function memoHero(){
+  const m=snap.memo;const d=m.decision;
+  let h=`<div class="card hero"><div class="head"><div style="flex:1"><span class="kick">Award memo</span><h1>${esc(m.headline)}</h1>`;
   h+=`<div class="kv"><div><div class="k">Leveled price</div><div class="v">${money(d.leveled_total)}</div></div><div><div class="k">Budget</div><div class="v">${money(d.budget)}</div></div><div><div class="k">Within budget</div><div class="v" style="color:${d.within_budget?'var(--ok)':'var(--bad)'}">${d.within_budget==null?'n/a':d.within_budget?'yes':'no'}</div></div>`;
   if(m.lead_time_check){const l=m.lead_time_check;h+=`<div><div class="k">Quoted lead</div><div class="v">${l.quoted_weeks} wk</div></div><div><div class="k">History p50 / p90</div><div class="v" style="color:${l.p90_after_need_by?'var(--warn)':'var(--text)'}">${l.history_weeks.p50} / ${l.history_weeks.p90} wk</div></div>`}
-  h+=`</div><ul class="why">${m.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`;
-  h+=`<div class="card"><h3>Risks the award carries (${m.risks.length}), each with its source</h3>`+m.risks.map(r=>`<div class="risk"><span class="chip ${r.severity}">${r.severity}</span>${esc(r.text)}<span class="from">${esc(r.from)}</span>${srcs(r.sources)}</div>`).join('')+`</div>`;
+  h+=`</div></div>${ring(m.confidence,'confidence')}</div><ul class="why">${m.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`;
+  return h}
+
+const SEV={high:0,medium:1,low:2,info:3};
+function memoRest(){
+  const m=snap.memo;
+  const risks=m.risks.slice().sort((a,b)=>(SEV[a.severity]??9)-(SEV[b.severity]??9));
+  const top=risks.slice(0,3),rest=risks.slice(3);
+  const rrow=r=>`<div class="risk"><span class="chip ${r.severity}">${r.severity}</span>${esc(r.text)}<span class="from">${esc(r.from)}</span>${srcs(r.sources)}</div>`;
+  const counts={};risks.forEach(r=>counts[r.severity]=(counts[r.severity]||0)+1);
+  const summ=Object.keys(SEV).filter(k=>counts[k]).map(k=>`${counts[k]} ${k}`).join(' · ');
+  let h=`<div class="card"><h3>Risks the award carries (${m.risks.length}: ${summ}), each with its source</h3>`+top.map(rrow).join('');
+  if(rest.length)h+=`<details class="more"><summary>Show ${rest.length} more risk${rest.length>1?'s':''}</summary>${rest.map(rrow).join('')}</details>`;
+  h+=`</div>`;
   if(m.other_projects_at_risk.length)h+=`<div class="card"><h3>Other open POs likely to be late</h3><table><tr><th>PO</th><th>Item</th><th>P(late)</th><th></th><th class="num">Float at p90</th></tr>${m.other_projects_at_risk.map(o=>`<tr><td class="mono">${esc(o.po_id)}</td><td>${esc(o.item)}</td><td class="num">${Math.round(o.probability_late*100)}%</td><td><div class="bar"><i style="width:${o.probability_late*100}%"></i></div></td><td class="num">${o.float_days_at_p90} d</td></tr>`).join('')}</table></div>`;
   if(m.alternates.length)h+=`<div class="card"><h3>Backup products found in the catalogue</h3><table><tr><th>Product</th><th>Verdict</th><th>Where it falls short</th></tr>${m.alternates.map(a=>`<tr><td>${esc(a.product)}<div class="from" style="margin:0">catalogue row ${a.catalog_row}</div></td><td><span class="chip ${a.verdict}">${a.verdict.replace('_',' ')}</span></td><td>${a.falls_short.length?a.falls_short.map(f=>`${esc(f.requirement)} (${f.status})`).join(', '):'meets every requirement'}</td></tr>`).join('')}</table><div class="note">Only products present in the supplied catalogue are ever returned. Nothing is invented.</div></div>`;
   if(m.narrative)h+=`<div class="card"><h3>Narrative (${esc(m.narrative.model)})</h3><p>${esc(m.narrative.text)}</p><div class="note">${esc(m.narrative.note)}</div></div>`;
@@ -228,9 +258,10 @@ async function gate(d){try{snap=await api('/api/gate/'+ds,{method:'POST',body:JS
 function logView(){
   const L=snap.log||[];
   const t=e=>new Date(e.ts).toLocaleTimeString([], {hour12:false});
+  const EV={specialist_call:'specialist call',step_start:'step start',step_done:'step done',step_skipped_already_done:'step skipped',gate_opened:'gate opened',gate_decision:'gate decision',draft_created:'draft created',step_not_needed:'not needed',crash_simulated:'crash simulated',workflow_start:'workflow start',workflow_done:'workflow done'};
   const txt=e=>{switch(e.event){
     case 'specialist_call':return `${e.agent} → ${e.status}, conf ${e.confidence}, ${e.findings} findings${e.schema_errors&&e.schema_errors.length?' SCHEMA ERRORS':''}`;
-    case 'step_start':return `${e.step} (inputs ${e.input_hash})`;
+    case 'step_start':return `${e.step} (inputs ${String(e.input_hash||'').slice(0,8)}…)`;
     case 'step_skipped_already_done':return `${e.step}: same inputs, not repeated`;
     case 'gate_opened':return `award gate opened for ${e.vendor}`;
     case 'gate_decision':return `${e.decision} by ${e.by}`;
@@ -239,7 +270,7 @@ function logView(){
     case 'crash_simulated':return `simulated crash after ${e.after}`;
     case 'workflow_start':return `goal: ${e.goal}`;
     default:return e.step||''}};
-  return `<div class="card"><h3>Action log (${L.length} entries, every step and specialist call)</h3><div class="log">${L.slice().reverse().map(e=>`<div><span class="tm">${t(e)}</span><span class="ev">${esc(e.event)}</span><span class="tx">${esc(txt(e))}</span></div>`).join('')}</div></div>`}
+  return `<div class="card"><h3>Action log (${L.length} entries, every step and specialist call)</h3><div class="log">${L.slice().reverse().map(e=>`<div><span class="tm">${t(e)}</span><span class="ev">${esc(EV[e.event]||e.event)}</span><span class="tx">${esc(txt(e))}</span></div>`).join('')}</div></div>`}
 
 function render(){
   tabs();const app=$('#app');
@@ -249,9 +280,10 @@ function render(){
   if(!snap.ran && !(snap.steps&&Object.values(snap.steps).some(x=>x.status==='done'))){app.innerHTML=h+`<div class="card"><div class="empty"><h2>No run yet for ${esc(P.name)}</h2>Press <b>Run workflow</b>. Six specialists will check vendors, compare bids, test the submittals, predict lead times and rank delivery risk, then ask you for the award decision.</div></div>`;return}
   h+=pipe();
   const stopped=()=>`<div class="card"><div class="empty"><h2>Run stopped before the award memo</h2>The conductor halted partway (see the action log). Press <b>Run workflow</b> to start fresh, or use the crash-and-resume demo: finished steps are skipped, never repeated.</div></div>`;
-  const main=sel==='memo'?(snap.memo?memoView():stopped()):agentView(sel);
+  const hero=snap.memo?memoHero():stopped();
+  const main=sel==='memo'?(snap.memo?memoRest():''):agentView(sel);
   const side=(sel==='memo'?compactMatrix():'')+gateView()+logView();
-  h+=`<div class="grid"><div>${main}</div><div>${side}</div></div>`;
+  h+=hero+`<div class="grid"><div>${main}</div><div>${side}</div></div>`;
   app.innerHTML=h;
   const st=snap.steps||{};prevDone={};STEPS.forEach(s=>{if(st[s]&&st[s].status==='done')prevDone[s]=1});
   if(qs.get('src')==='open')document.querySelectorAll('details').forEach(d=>d.open=true);
