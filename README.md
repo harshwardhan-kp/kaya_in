@@ -101,7 +101,7 @@ Examples are in `data/alpha/` and `data/bravo/`.
 
 ## Calling the suite from another agent (MCP)
 
-`python -m foreman mcp` is an MCP server over stdio. It was checked against the **official MCP Python SDK** client (mcp 1.30.0 and 2.3.0): initialize with version negotiation, `tools/list` (every tool has a JSON schema and read-only/open-world annotations), `tools/call` with structured results, missing arguments returned as `isError: true` results, and an unknown tool returned as a JSON-RPC `-32602` error. It was not run inside a particular host application (Claude Desktop, an IDE); only the SDK client and a raw stdio client were used. Tests: `tests/test_extensions.py` (`McpWireTests`) drives the real process.
+`python -m foreman mcp` is an MCP server over stdio. It was checked against the **official MCP Python SDK** client (mcp 1.30.0 and 2.3.0) and the **official MCP Inspector** (`@modelcontextprotocol/inspector`, CLI mode): initialize with version negotiation, `tools/list` (every tool has a JSON schema and read-only/open-world annotations), `tools/call` with structured results (the Inspector call to `spec_compliance` returns the full `foreman.v1` envelope in `structuredContent`), missing arguments returned as `isError: true` results, and an unknown tool returned as a JSON-RPC `-32602` error. It was not run inside a particular host application (Claude Desktop, an IDE); the SDK client, a raw stdio client and the Inspector were used. Tests: `tests/test_extensions.py` (`McpWireTests`) drives the real process.
 
 Two runnable examples, both calling the suite as an outside agent would:
 
@@ -112,9 +112,16 @@ Sample output of the first (real run, Alpha data):
 
 ```
 server: foreman-procurement-specialists | protocol: 2025-06-18
+tools: ['spec_compliance', 'bid_leveling', 'delivery_risk', 'lead_time', 'vendor_prequal', 'product_discovery', 'vendor_discovery', 'document_ingest', 'document_check', 'schedule_risk', 'run_procurement_workflow']
+
 spec_compliance -> verdict reject_or_resubmit, status ok, confidence 0.95
   DEVIATES: Short-circuit withstand rating: deviate, submittal 50 kA is below minimum 65 kA | source: spec line 9
+  DEVIATES: Bus material: deviate, submittal states 'Aluminum', spec requires 'tin-plated copper' | source: spec line 13
+  DEVIATES: Revenue metering: deviate, submittal states 'ANSI C12.20 Class 0.5', which conflicts with required 'ANSI C12.20 Class 0.2' | source: spec line 15
+  DEVIATES: Warranty: deviate, submittal 12 months is below minimum 24 months | source: spec line 19
+
 schedule_risk -> chance of missing 2027-12-15: 25%; top PO: PO-NEW
+
 bad call -> missing required argument(s): spec_text, submittal_text | isError: True
 ```
 
@@ -157,7 +164,7 @@ Reading it: the 0.5B model is too weak, and the quote check rejected nearly ever
 
 Synthetic spec, three bids, submittals, dossiers, history, schedule and catalogue for a laptop fleet (`python -m foreman run charlie --fresh`; run log in `docs/runs/charlie`). Units here are GB, TB, hours, inches and kg. Result on the unchanged workflow: Brisa recommended at 367,750 leveled; Aster fails on 8 GB memory (spec minimum 16) and a 12 month warranty; Corvid fails on weight (1.6 kg vs 1.5 maximum); Brisa excludes freight and never mentions imaging, which leveling prices from the other bids.
 
-**Measured on real public documents** (details and caveats in the last section; table in `evals/results.md`): the vocabulary-free spec check got 7 of 23 status-correct on a true held-out set and found no deviations; bid exclusion got 5 of 18 on held-out quotes (37 of 54 on dev). These are weak. Everything the numbers do not cover is handed to a person.
+**Measured on real public documents** (details and caveats in the last section; table in `evals/results.md`): the vocabulary-free spec check got 7 of 23 status-correct on the first true held-out set and 11 of 23 on a second, and found no deviations; bid scope extraction got 15 of 27 on second-set held-out quotes (41 of 54 on dev, before/after disclosed below). These are weak. Everything the numbers do not cover is handed to a person.
 
 What it took, honestly: the first run, with no changes, handed 5 of 10 spec lines to a person as `unclear` or `missing` because the vocabulary did not know "RAM" means memory or "SSD" means storage, and GB and hours were not units. We added those words to `foreman/common.py` and then the run matched all lines. The example also exposed a real bug: a threshold with no unit (`Processor cores: minimum 8` against `10`) was reported as a deviation. It now compares bare numbers numerically (test added). So the engine is not electrical-only, but a new family does need its vocabulary added, and this one is synthetic, not a real tender.
 

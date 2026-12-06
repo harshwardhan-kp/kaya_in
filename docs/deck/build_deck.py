@@ -423,7 +423,7 @@ bullets = [
     "Bravo (generator set, different labels and units such as dBA) and Charlie (laptops) run on the same code, to show it is not tuned to one example",
     "Runs fully offline: private deployment by construction, one command: python -m foreman serve",
     "MCP server on stdio. Optional local-model narration hook, off by default, never changes numbers",
-    "Real-document eval: 27 public documents. True held-out run: 7 of 23 spec items status-correct. Published as is in the README",
+    "Real-document eval: 39 public documents. Held-out spec checks: 7 of 23, then 11 of 23 on a second set. Published as is in the README",
     "Sample data is synthetic, generated with a fixed seed, and labelled as such",
 ]
 yy = 4.2
@@ -441,7 +441,7 @@ text(s, 0.9, 2.25, 3, 0.3, "TODAY", size=11, color=BADT, font=MONO, bold=True, s
 today = [
     "Reads 'label: value' text and the bid layout. PDFs are converted first; scanned PDFs are not read. Messy input becomes unclear or missing, not a guess.",
     "Matching uses a small domain vocabulary plus token overlap. It does not reach useful accuracy on deviations in new document families (0 of 12 on dev and seen).",
-    "Bid rules do not transfer to a different quote format: 5 of 18 scope items correct on held-out quotes, against 37 of 54 on dev.",
+    "Bid rules transfer poorly to new quote formats: 15 of 27 scope items on second-set held-out bids, 41 of 54 on dev (before/after disclosed).",
     "Ranges are empirical quantiles of supplied history, not a forecast. No live ERP, email or schedule connectors; the award notice is a draft.",
 ]
 yy = 2.7
