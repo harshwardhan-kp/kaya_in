@@ -12,93 +12,124 @@
   --sans: "Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
-header{display:flex;align-items:center;gap:20px;padding:14px 28px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#14171b,#0f1114);position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;font-size:15px}
-.brand i{width:22px;height:22px;background:var(--acc);display:inline-block;clip-path:polygon(0 100%,0 30%,50% 0,100% 30%,100% 100%,70% 100%,70% 55%,30% 55%,30% 100%)}
-.brand small{font-weight:500;letter-spacing:.02em;color:var(--mute);font-size:12px;margin-left:6px}
+header{display:flex;align-items:center;gap:22px;padding:16px 32px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#14171b,#0f1114);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .wm{font-weight:800;letter-spacing:.22em;font-size:16px}
+.brand .wm b{color:var(--acc);font-weight:800}
+.brand small{font-weight:500;letter-spacing:.02em;color:var(--mute);font-size:12.5px;margin-left:8px;border-left:1px solid var(--line);padding-left:14px}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{background:transparent;border:0;padding:6px 14px;color:var(--mute)}
+.seg button{background:transparent;border:0;padding:7px 15px;color:var(--mute)}
 .seg button.on{background:var(--panel2);color:var(--text);box-shadow:inset 0 -2px var(--acc)}
 .sp{flex:1}
-.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 14px;color:var(--text)}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 15px;color:var(--text)}
 .btn:hover{border-color:#464d58}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#1a0f05;font-weight:650}
 .btn.pri:hover{background:var(--acc2)}
 .btn.ok{background:#1f3a2d;border-color:#2e6a4d;color:#aef0cd}
 .btn.no{background:#3a1f1c;border-color:#7a3a33;color:#ffb8b0}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
-main{max-width:1320px;margin:0 auto;padding:22px 28px 60px}
-.goal{display:flex;gap:16px;align-items:baseline;margin-bottom:18px;color:var(--mute)}
+main{max-width:1380px;margin:0 auto;padding:26px 32px 70px}
+.goal{display:flex;gap:16px;align-items:baseline;margin-bottom:22px;color:var(--mute);font-size:15px}
 .goal b{color:var(--text);font-weight:600}
-.goal .tag{font:600 11px var(--mono);letter-spacing:.1em;color:var(--acc);text-transform:uppercase}
-.pipe{display:flex;align-items:stretch;gap:0;margin-bottom:22px;overflow-x:auto}
-.node{flex:1;min-width:120px;background:var(--panel);border:1px solid var(--line);padding:11px 14px;cursor:pointer;position:relative;transition:.15s}
+.kick{font:600 11px var(--mono);letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.pipe{display:flex;align-items:stretch;gap:0;margin-bottom:26px;overflow-x:auto}
+.node{flex:1;min-width:120px;background:var(--panel);border:1px solid var(--line);padding:12px 15px;cursor:pointer;position:relative;transition:background .2s,box-shadow .2s}
 .node:first-child{border-radius:10px 0 0 10px}.node:last-child{border-radius:0 10px 10px 0}
 .node+.node{border-left:0}
 .node:hover{background:var(--panel2)}
 .node.sel{background:var(--panel2);box-shadow:inset 0 2px var(--acc)}
-.node .n{font:600 11px var(--mono);color:var(--dim)}
-.node .t{font-weight:600;margin:2px 0}
+.node .n{font:600 10.5px var(--mono);color:var(--dim);letter-spacing:.06em}
+.node .t{font-weight:600;margin:3px 0}
 .node .s{font:12px var(--mono);color:var(--mute);display:flex;align-items:center;gap:6px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--dim);display:inline-block}
-.dot.ok{background:var(--ok)}.dot.hum{background:var(--warn)}.dot.skip{background:var(--dim);opacity:.5}
-.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px}
-@media(max-width:1000px){.grid{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:20px}
-.card h3{margin:0 0 12px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.head{display:flex;gap:22px;align-items:center;margin-bottom:6px}
-.head h1{font-size:23px;line-height:1.25;margin:0;font-weight:650;letter-spacing:-.01em}
-.ring{--p:60;width:74px;height:74px;border-radius:50%;flex:none;background:conic-gradient(var(--c,var(--acc)) calc(var(--p)*1%),#2a2f37 0);display:grid;place-items:center}
-.ring span{width:58px;height:58px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font:700 17px var(--mono)}
-.ring-l{font:11px var(--mono);color:var(--mute);text-align:center;margin-top:4px}
-.kv{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 6px}
-.kv div{min-width:110px}.kv .k{font:11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}.kv .v{font:650 18px var(--mono)}
-ul.why{margin:10px 0 0;padding-left:18px;color:#cfccc6}ul.why li{margin:4px 0}
-.risk{border-top:1px solid var(--line);padding:11px 0}
+.node.done{animation:nodeIn .5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes nodeIn{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:none}}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim);display:inline-block;flex:none}
+.dot.ok{background:var(--ok)}.dot.hum{background:var(--acc)}.dot.skip{background:var(--dim);opacity:.5}
+.node.done .dot{animation:dotPop .45s cubic-bezier(.2,.8,.3,1.4) both}
+@keyframes dotPop{0%{transform:scale(.2)}70%{transform:scale(1.35)}100%{transform:scale(1)}}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1060px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-bottom:24px;animation:cardIn .45s cubic-bezier(.2,.8,.3,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.card h3{margin:0 0 14px;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.hero{padding:30px 32px}
+.head{display:flex;gap:26px;align-items:center;margin-bottom:10px}
+.head h1{font-size:31px;line-height:1.22;margin:6px 0 0;font-weight:700;letter-spacing:-.015em}
+.ring{--p:60;width:96px;height:96px;border-radius:50%;flex:none;background:conic-gradient(var(--c,var(--acc)) calc(var(--p)*1%),#2a2f37 0);display:grid;place-items:center}
+.ring span{width:76px;height:76px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font:700 23px var(--mono)}
+.ring-l{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:center;margin-top:6px}
+.kv{display:flex;gap:34px;flex-wrap:wrap;margin:20px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.kv div{min-width:110px}.kv .k{font:11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.1em}.kv .v{font:650 21px var(--mono);margin-top:3px}
+ul.why{margin:14px 0 0;padding-left:19px;color:#cfccc6;font-size:15px}ul.why li{margin:6px 0}
+.risk{border-top:1px solid var(--line);padding:13px 0}
 .risk:first-of-type{border-top:0}
 .chip{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-right:8px;white-space:nowrap}
 .chip.high{background:#3b1f1c;color:#ff9d90}.chip.medium{background:#3a3016;color:#f3cf6a}.chip.low,.chip.info{background:#16283a;color:#8cbcff}
 .chip.ok,.chip.comply,.chip.pass,.chip.included,.chip.equivalent{background:#16322a;color:#7fe0ae}
 .chip.deviate,.chip.fail,.chip.excluded,.chip.reject{background:#3b1f1c;color:#ff9d90}
-.chip.missing,.chip.unclear,.chip.flag,.chip.unknown,.chip.not_addressed,.chip.near_match,.chip.needs_human{background:#3a3016;color:#f3cf6a}
+.chip.missing,.chip.unclear,.chip.flag,.chip.unknown,.chip.not_addressed,.chip.near_match{background:#3a3016;color:#f3cf6a}
+.chip.needs_human{background:#3a2716;color:var(--acc2)}
 .from{font:11px var(--mono);color:var(--dim);margin-left:6px}
-details summary{cursor:pointer;color:var(--mute);font-size:12px;margin-top:5px;list-style:none}
+details summary{cursor:pointer;color:var(--mute);font-size:12px;margin-top:6px;list-style:none}
 details summary::-webkit-details-marker{display:none}
 details summary:before{content:"▸ ";color:var(--acc)}details[open] summary:before{content:"▾ "}
-.src{font:12px var(--mono);background:#12151a;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:7px 10px;margin:6px 0;color:#cfccc6;word-break:break-word}
+.src{font:12px var(--mono);background:#12151a;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:8px 11px;margin:6px 0;color:#cfccc6;word-break:break-word}
 .src b{color:var(--acc2);font-weight:600}.src i{color:var(--mute);font-style:normal;display:block;margin-top:2px}
-table{width:100%;border-collapse:collapse;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
 th{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 td{padding:8px;border-bottom:1px solid #20242a;vertical-align:top}
 td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
 .mat td.c{text-align:center;font:600 11px var(--mono);}
 .cell{display:inline-block;min-width:78px;padding:4px 6px;border-radius:5px;font:600 10px var(--mono);letter-spacing:.05em;text-transform:uppercase}
 .cell.included{background:#16322a;color:#7fe0ae}.cell.excluded{background:#3b1f1c;color:#ff9d90}.cell.not_addressed{background:#3a3016;color:#f3cf6a}
+/* compact scope matrix (above the fold, memo view) */
+.cmat{font-size:12px}
+.cmat th,.cmat td{padding:5px 6px;border-bottom:1px solid #20242a}
+.cmat th.v{text-align:center}
+.cmat td.c{text-align:center}
+.cmat .sc{color:#cfccc6}
+.cdot{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;font:700 10.5px var(--mono)}
+.cdot.included{background:#16322a;color:#7fe0ae}
+.cdot.excluded{background:#3b1f1c;color:#ff9d90}
+.cdot.not_addressed{background:#3a3016;color:#f3cf6a}
+.cmat tr.tot td{border-top:1px solid var(--line);border-bottom:0;padding-top:9px;font-family:var(--mono);font-weight:650;font-size:13px}
+.cmat .win{color:var(--acc2)}
+.cmat .out{font:11px var(--sans);color:var(--bad);font-weight:400}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font:11px var(--mono);color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:6px}
 .bar{height:8px;border-radius:4px;background:#252a31;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--bad)}
 .bar.m i{background:var(--warn)}.bar.l i{background:var(--ok)}
 .gate{border-color:#6b4520;background:linear-gradient(180deg,#201912,#171a1f)}
 .gate.approved{border-color:#2e6a4d;background:linear-gradient(180deg,#14221b,#171a1f)}.gate.rejected{border-color:#7a3a33}
-.gate q{display:block;font-size:17px;font-weight:600;margin:4px 0 12px;quotes:none}
+.gate q{display:block;font-size:19px;font-weight:650;margin:6px 0 14px;quotes:none}
 .row{display:flex;gap:10px;flex-wrap:wrap}
-pre.draft{white-space:pre-wrap;font:12px var(--mono);background:#12151a;border:1px solid var(--line);border-radius:8px;padding:12px;color:#cfccc6;margin:10px 0 0}
-.log{max-height:430px;overflow:auto;font:12px var(--mono)}
-.log div{display:flex;gap:10px;padding:4px 0;border-bottom:1px dashed #23282f}
-.log .tm{color:var(--dim);flex:none}.log .ev{color:var(--acc2);flex:none;min-width:150px}.log .tx{color:#bdb9b1;word-break:break-word}
-.empty{padding:70px 20px;text-align:center;color:var(--mute)}
+pre.draft{white-space:pre-wrap;font:12.5px var(--mono);background:#12151a;border:1px solid var(--line);border-radius:8px;padding:13px;color:#cfccc6;margin:12px 0 0}
+.log{max-height:440px;overflow:auto;font:12px var(--mono)}
+.log div{display:flex;gap:12px;padding:5px 2px;border-bottom:1px solid #1e2229;align-items:baseline}
+.log div:last-child{border-bottom:0}
+.log .tm{color:#525862;flex:none;font-size:11px}
+.log .ev{color:var(--mute);flex:none;width:158px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;letter-spacing:.02em}
+.log .tx{color:#c6c3bc;word-break:break-word;font-size:12px}
+.empty{padding:80px 20px;text-align:center;color:var(--mute)}
 .empty h2{color:var(--text);margin:0 0 8px}
 .mono{font-family:var(--mono)}
-.note{color:var(--mute);font-size:12px;margin-top:8px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#252a31;border:1px solid var(--acc);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.note{color:var(--mute);font-size:12.5px;margin-top:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#252a31;border:1px solid var(--acc);padding:11px 19px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
 .toast.on{opacity:1}
-.findings td:first-child{width:90px;font-family:var(--mono);font-size:12px;color:var(--mute)}
-.mh{display:flex;justify-content:space-between;align-items:center}
+.noanim *,.noanim *:before,.noanim *:after{animation:none!important}
+.findings td:first-child{width:96px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><i></i>FOREMAN<small>vertical procurement agents for Amber</small></div>
+  <div class="brand">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff8a2a" d="M12 2 22 9v13h-6v-8h-8v8H2V9z"/></svg>
+    <span class="wm">FORE<b>MAN</b></span>
+    <small>vertical procurement agents for Amber</small>
+  </div>
   <div class="seg" id="ds"></div>
   <div class="sp"></div>
   <button class="btn" id="bCrash" title="Runs until the leveling step, simulates a crash, then resumes. Finished steps are skipped, never repeated.">Crash and resume demo</button>
@@ -113,7 +144,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const money=n=>n==null?'n/a':Number(n).toLocaleString('en-US',{maximumFractionDigits:0});
 const NAMES={prequal:'Vendor pre-qual',compliance:'Spec compliance',leveling:'Bid leveling',lead_time:'Lead time',risk:'Delivery risk',discovery:'Product discovery',memo:'Award memo'};
 const STEPS=['prequal','compliance','leveling','lead_time','risk','discovery','memo'];
-let ds=localStorage.ds||'alpha', snap=null, sel='memo';
+const qs=new URLSearchParams(location.search);
+let ds=qs.get('ds')||localStorage.ds||'alpha', snap=null, sel=qs.get('sel')||'memo', prevDone={};
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
 async function api(path,opts){const r=await fetch(path,opts);const j=await r.json();if(!r.ok)throw new Error(j.error||r.statusText);return j}
@@ -131,21 +163,36 @@ function pipe(){
   const st=snap.steps||{};const ev=(snap.log||[]);
   const notNeeded=ev.some(e=>e.event==='step_not_needed'&&e.step==='discovery');
   const hum={};(snap.log||[]).filter(e=>e.event==='specialist_call'&&e.handoff&&e.handoff.length).forEach(e=>hum[e.step]=1);
+  const noAnim=qs.get('anim')==='off';
   return `<div class="pipe">`+STEPS.map((s,i)=>{
     const done=st[s]&&st[s].status==='done';const skipped=s==='discovery'&&notNeeded&&!done;
-    return `<div class="node ${sel===s?'sel':''}" data-s="${s}"><div class="n">STEP ${i+1}</div><div class="t">${NAMES[s]}</div><div class="s"><span class="dot ${done?(hum[s]?'hum':'ok'):'skip'}"></span>${done?(hum[s]?'needs a person':'done'):skipped?'not needed':'waiting'}</div></div>`}).join('')+`</div>`}
+    const anim=noAnim?false:(done&&!prevDone[s]);const animCls=anim?' done':'';
+    const delay=anim?` style="animation-delay:${i*90}ms"`:'';
+    const sdelay=anim?` style="animation-delay:${i*90+140}ms"`:'';
+    return `<div class="node ${sel===s?'sel':''}${animCls}"${delay} data-s="${s}"><div class="n">STEP ${i+1}</div><div class="t">${NAMES[s]}</div><div class="s"><span class="dot ${done?(hum[s]?'hum':'ok'):'skip'}"${sdelay}></span>${done?(hum[s]?'human review':'done'):skipped?'not needed':'waiting'}</div></div>`}).join('')+`</div>`;
+}
 
 function memoView(){
   const m=snap.memo,g=snap.gate;const d=m.decision;
-  let h=`<div class="card"><div class="head"><div style="flex:1"><h3>Award memo</h3><h1>${esc(m.headline)}</h1></div>${ring(m.confidence,'confidence')}</div>`;
+  let h=`<div class="card hero"><div class="head"><div style="flex:1"><span class="kick">Award memo</span><h1>${esc(m.headline)}</h1></div>${ring(m.confidence,'confidence')}</div>`;
   h+=`<div class="kv"><div><div class="k">Leveled price</div><div class="v">${money(d.leveled_total)}</div></div><div><div class="k">Budget</div><div class="v">${money(d.budget)}</div></div><div><div class="k">Within budget</div><div class="v" style="color:${d.within_budget?'var(--ok)':'var(--bad)'}">${d.within_budget==null?'n/a':d.within_budget?'yes':'no'}</div></div>`;
   if(m.lead_time_check){const l=m.lead_time_check;h+=`<div><div class="k">Quoted lead</div><div class="v">${l.quoted_weeks} wk</div></div><div><div class="k">History p50 / p90</div><div class="v" style="color:${l.p90_after_need_by?'var(--warn)':'var(--text)'}">${l.history_weeks.p50} / ${l.history_weeks.p90} wk</div></div>`}
   h+=`</div><ul class="why">${m.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`;
   h+=`<div class="card"><h3>Risks the award carries (${m.risks.length}), each with its source</h3>`+m.risks.map(r=>`<div class="risk"><span class="chip ${r.severity}">${r.severity}</span>${esc(r.text)}<span class="from">${esc(r.from)}</span>${srcs(r.sources)}</div>`).join('')+`</div>`;
-  h+=matrix();
   if(m.other_projects_at_risk.length)h+=`<div class="card"><h3>Other open POs likely to be late</h3><table><tr><th>PO</th><th>Item</th><th>P(late)</th><th></th><th class="num">Float at p90</th></tr>${m.other_projects_at_risk.map(o=>`<tr><td class="mono">${esc(o.po_id)}</td><td>${esc(o.item)}</td><td class="num">${Math.round(o.probability_late*100)}%</td><td><div class="bar"><i style="width:${o.probability_late*100}%"></i></div></td><td class="num">${o.float_days_at_p90} d</td></tr>`).join('')}</table></div>`;
   if(m.alternates.length)h+=`<div class="card"><h3>Backup products found in the catalogue</h3><table><tr><th>Product</th><th>Verdict</th><th>Where it falls short</th></tr>${m.alternates.map(a=>`<tr><td>${esc(a.product)}<div class="from" style="margin:0">catalogue row ${a.catalog_row}</div></td><td><span class="chip ${a.verdict}">${a.verdict.replace('_',' ')}</span></td><td>${a.falls_short.length?a.falls_short.map(f=>`${esc(f.requirement)} (${f.status})`).join(', '):'meets every requirement'}</td></tr>`).join('')}</table><div class="note">Only products present in the supplied catalogue are ever returned. Nothing is invented.</div></div>`;
   if(m.narrative)h+=`<div class="card"><h3>Narrative (${esc(m.narrative.model)})</h3><p>${esc(m.narrative.text)}</p><div class="note">${esc(m.narrative.note)}</div></div>`;
+  return h}
+
+function compactMatrix(){
+  const lev=snap.agents&&snap.agents.leveling;if(!lev)return'';
+  const R=lev.result,sc=R.scope,bids=R.bids;
+  const glyph=st=>st==='included'?'✓':st==='excluded'?'✗':'–';
+  let h=`<div class="card"><h3>Scope matrix · who covers what</h3><table class="cmat"><tr><th>Scope</th>${bids.map(b=>`<th class="v">${esc(b.vendor)}</th>`).join('')}</tr>`;
+  sc.forEach(s=>{h+=`<tr><td class="sc">${esc(s.description)}</td>`+bids.map(b=>{const st=R.scope_matrix[b.vendor][s.id];return `<td class="c"><span class="cdot ${st}" title="${st.replace('_',' ')}">${glyph(st)}</span></td>`}).join('')+`</tr>`});
+  h+=`<tr class="tot"><td>Leveled total</td>${bids.map(b=>{const win=R.recommendation&&R.recommendation.vendor===b.vendor;return `<td class="c ${win?'win':''}">${money(b.leveled_total)}</td>`}).join('')}</tr>`;
+  h+=`<tr><td></td>${bids.map(b=>`<td class="c out">${b.disqualifiers.length?'out':''}</td>`).join('')}</tr></table>`;
+  h+=`<div class="legend"><span><span class="cdot included">✓</span> included</span><span><span class="cdot excluded">✗</span> excluded</span><span><span class="cdot not_addressed">–</span> not addressed</span><span style="margin-left:auto">gaps priced only from other bids</span></div></div>`;
   return h}
 
 function matrix(){
@@ -164,7 +211,7 @@ function agentView(step){
   return (step==='leveling'?matrix():'')+envs.map(e=>{
     const who=e.result.vendor||'';
     let h=`<div class="card"><div class="mh"><h3>${esc(e.agent)}${who?' · '+esc(who):''}</h3><div><span class="chip ${e.status}">${e.status.replace('_',' ')}</span><span class="from">conf ${e.confidence} · ${e.run.latency_ms} ms · models: ${e.run.models.length?e.run.models.join(', '):'none'} · $${e.run.cost_usd}</span></div></div>`;
-    if(e.handoff.required)h+=`<div class="note" style="margin:0 0 8px;color:var(--warn)">Needs a person: ${e.handoff.reasons.map(esc).join(' · ')}</div>`;
+    if(e.handoff.required)h+=`<div class="note" style="margin:0 0 10px;color:var(--acc2)">Human review: ${e.handoff.reasons.map(esc).join(' · ')}</div>`;
     h+=`<table class="findings">`+e.findings.map(f=>`<tr><td><span class="chip ${f.status}">${esc(f.status)}</span></td><td>${esc(f.claim)} <span class="from">conf ${f.confidence}</span>${srcs(f.sources)}</td></tr>`).join('')+`</table></div>`;
     return h}).join('')}
 
@@ -172,7 +219,7 @@ function gateView(){
   const g=snap.gate;if(!g)return'';
   let h=`<div class="card gate ${g.status}"><h3>Human gate: the award</h3>`;
   if(g.status==='pending'||g.status==='no_recommendation'){
-    h+=`<q>${esc(g.question)}</q><div class="note" style="margin:-4px 0 12px">The award cannot be undone, so Foreman stops here and waits for you.</div><div class="row"><button class="btn ok" onclick="gate('approve')">Approve</button><button class="btn no" onclick="gate('reject')">Reject</button></div>`}
+    h+=`<q>${esc(g.question)}</q><div class="note" style="margin:-4px 0 14px">The award cannot be undone, so Foreman stops here and waits for you.</div><div class="row"><button class="btn ok" onclick="gate('approve')">Approve</button><button class="btn no" onclick="gate('reject')">Reject</button></div>`}
   else{h+=`<q>${g.status==='approved'?'Approved':'Rejected'}: ${esc(g.vendor||'')}</q><div class="note">by ${esc(g.decided_by)} at ${esc(g.decided)}</div>`;
     if(snap.draft)h+=`<pre class="draft">${esc(snap.draft.body)}</pre><div class="note">${esc(snap.draft.note)}</div>`}
   return h+`</div>`}
@@ -196,13 +243,16 @@ function logView(){
 
 function render(){
   tabs();const app=$('#app');
+  document.body.classList.toggle('noanim',qs.get('anim')==='off');
   const P=snap.project;
-  let h=`<div class="goal"><span class="tag">Goal</span><span><b>${esc(P.goal)}</b></span></div>`;
+  let h=`<div class="goal"><span class="kick">Goal</span><span><b>${esc(P.goal)}</b></span></div>`;
   if(!snap.ran){app.innerHTML=h+`<div class="card"><div class="empty"><h2>No run yet for ${esc(P.name)}</h2>Press <b>Run workflow</b>. Six specialists will check vendors, compare bids, test the submittals, predict lead times and rank delivery risk, then ask you for the award decision.</div></div>`;return}
   h+=pipe();
   const main=sel==='memo'?memoView():agentView(sel);
-  h+=`<div class="grid"><div>${main}</div><div>${gateView()}${logView()}</div></div>`;
+  const side=(sel==='memo'?compactMatrix():'')+gateView()+logView();
+  h+=`<div class="grid"><div>${main}</div><div>${side}</div></div>`;
   app.innerHTML=h;
+  const st=snap.steps||{};prevDone={};STEPS.forEach(s=>{if(st[s]&&st[s].status==='done')prevDone[s]=1});
   document.querySelectorAll('.node').forEach(n=>n.onclick=()=>{sel=n.dataset.s;render()});
 }
 load().catch(e=>{$('#app').innerHTML='<div class="empty"><h2>Cannot reach the server</h2>'+esc(e.message)+'</div>'});
