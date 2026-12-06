@@ -212,9 +212,9 @@ From MCP or HTTP, `foreman/doc_tools.py` takes inline text or base64 PDF bytes (
 
 * **dev** (70 spec items, 6 bid cases, 54 bid items): switchboard specs (Northwestern, Texas State) against Siemens, Noark and Modular sheets; generator specs against Generac sheets; bids Myers/Banning, Quinn/Banning, Polarity/Holland, WPI/Webb, Cummins/Holland, Cummins/Ecorse. The code and rules were written and tuned against these. **The old "held-out" set (generator specs, last three bids) was contaminated** (seen in round 1, then used while tuning), so it was relabelled dev. Any older claim of a held-out score on it is withdrawn.
 * **seen** (22 spec items): UH chiller spec with the Trane CenTraVac catalog; Texas State pump spec with Grundfos CR; Texas State transformer spec with the ERMCO brochure. I read these documents while labelling and fixed two matcher bugs after the first run (4 of 22 became 6 of 22; first run kept in `evals/results_round2_first_run.json`). Not a clean held-out set.
-* **heldout** (23 spec items, 2 bids with 18 items): chosen and labelled after the rules were frozen, run once, no change afterwards. UH boiler spec with the Lochinvar KHB110N sheet; UMB rooftop unit spec with the Carrier 48/50FE product data; UMB variable frequency drive spec with the ABB ACH580 catalog; two Energy Systems Southeast generator quotes (Stonecrest and Stone Mountain, Georgia, public agenda attachments). The two bids come from the same vendor and format, so they are not independent. Full output: `evals/results_round2_true_heldout.json`. I looked at the system output only after the run. The gold labels were written from grep checks of the documents, one annotator (AI-assisted), and are small in number: treat the numbers as a rough guide.
+* **heldout** (23 spec items, 2 bids with 18 items): chosen and labelled after the rules were frozen, run once, no change afterwards. UH boiler spec with the Lochinvar KHB110N sheet; UMB rooftop unit spec with the Carrier 48/50FE product data; UMB variable frequency drive spec with the ABB ACH580 catalog; two Energy Systems Southeast generator quotes (Stonecrest and Stone Mountain, Georgia, public agenda attachments). The two bids come from the same vendor and format, so they are not independent. Full output of the single run: `evals/results_round2_true_heldout.json`. After it I changed one thing in `align.py` (a finished sentence followed by a new capitalised line now starts a new statement; found by a tool user on tiny inline text, not by looking at held-out errors). The table below is from the re-run after that change; headline held-out numbers are the same (7 of 23, 5 of 18), unlabelled generic findings went from 78 to 77. I looked at the system output only after the run. The gold labels were written from grep checks of the documents, one annotator (AI-assisted), and are small in number: treat the numbers as a rough guide.
 
-**What the true held-out run scored (generic mode, no vocabulary):** 7 of 23 spec items status-correct, 0 deviations found (0 of 0 gold deviations in this set, 3 wrong deviate calls), missing recall 6 of 14, 78 unlabelled findings. Bids (switchgear-vocabulary pipeline): 5 of 18 scope items correct; excluded precision 0.20 and recall 0.33 (1 of 3). On dev the same bid pipeline gets 37 of 54, so **the bid rules do not transfer to a different quote format**. The vocabulary pipeline gets 0 of 23 on the new spec categories (it only knows switchboards). These are the real numbers; they are weak.
+**What the true held-out run scored (generic mode, no vocabulary):** 7 of 23 spec items status-correct, 0 deviations found (0 of 0 gold deviations in this set, 3 wrong deviate calls), missing recall 6 of 14, 78 unlabelled findings in that first run. Bids (switchgear-vocabulary pipeline): 5 of 18 scope items correct; excluded precision 0.20 and recall 0.33 (1 of 3). On dev the same bid pipeline gets 37 of 54, so **the bid rules do not transfer to a different quote format**. The vocabulary pipeline gets 0 of 23 on the new spec categories (it only knows switchboards). These are the real numbers; they are weak.
 
 * "Precision (all findings)" counts every system finding with no gold label as a false positive. "Gold items only" counts only labelled items. Generic mode reads every requirement sentence, so most of its findings are unlabelled.
 * `raw` feeds `pdftotext` output to the line-based specialist with no ingestion.
@@ -230,13 +230,13 @@ From MCP or HTTP, `foreman/doc_tools.py` takes inline text or base64 PDF bytes (
 | spec_compliance | pipeline | all | 115 | deviate | 0.50 | 0.60 | 0.25 | 3 / 3 / 9 | 32 / 106 |
 |  |  |  |  | missing | 0.59 | 0.80 | 0.32 | 16 / 11 / 34 |  |
 | spec_compliance | generic | dev | 70 | deviate | 0.00 | 0.00 | 0.00 | 0 / 3 / 9 | 12 / 61 |
-|  |  |  |  | missing | 0.03 | 0.54 | 0.26 | 7 / 267 / 20 |  |
+|  |  |  |  | missing | 0.03 | 0.54 | 0.26 | 7 / 269 / 20 |  |
 | spec_compliance | generic | seen | 22 | deviate | 0.00 | n/a | 0.00 | 0 / 2 / 3 | 6 / 22 |
 |  |  |  |  | missing | 0.05 | 0.60 | 0.33 | 3 / 60 / 6 |  |
 | spec_compliance | generic | heldout | 23 | deviate | 0.00 | n/a | n/a | 0 / 3 / 0 | 7 / 23 |
-|  |  |  |  | missing | 0.07 | 0.60 | 0.43 | 6 / 78 / 8 |  |
+|  |  |  |  | missing | 0.07 | 0.60 | 0.43 | 6 / 77 / 8 |  |
 | spec_compliance | generic | all | 115 | deviate | 0.00 | 0.00 | 0.00 | 0 / 8 / 12 | 25 / 106 |
-|  |  |  |  | missing | 0.04 | 0.57 | 0.32 | 16 / 405 / 34 |  |
+|  |  |  |  | missing | 0.04 | 0.57 | 0.32 | 16 / 406 / 34 |  |
 | spec_compliance | raw | dev | 70 | deviate | 0.00 | n/a | 0.00 | 0 / 2 / 9 | 3 / 61 |
 |  |  |  |  | missing | 0.00 | 0.19 | 0.11 | 3 / 810 / 24 |  |
 | spec_compliance | raw | seen | 22 | deviate | 0.00 | n/a | 0.00 | 0 / 3 / 3 | 0 / 22 |
