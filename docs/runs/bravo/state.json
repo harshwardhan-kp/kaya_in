@@ -1,0 +1,1729 @@
+{
+  "project": "Project Bravo, 500 kW generator set (synthetic)",
+  "goal": "Award the 500 kW standby generator set before 2026-12-12, delivered by 2027-10-01",
+  "steps": {
+    "prequal": {
+      "status": "done",
+      "input_hash": "7c779b1c62667f2b",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "Meridian": {
+          "schema": "foreman.v1",
+          "agent": "vendor_prequal",
+          "status": "ok",
+          "confidence": 0.9,
+          "result": {
+            "vendor": "Meridian",
+            "as_of": "2026-12-07",
+            "overall": "flag",
+            "criteria": [
+              {
+                "id": "LICENSE",
+                "criterion": "Contractor licence",
+                "status": "flag",
+                "detail": "licence expires 2026-12-31, inside the 90-day buffer",
+                "source": {
+                  "doc": "license_lookup.pdf",
+                  "locator": "page 1",
+                  "quote": "GC-5521 expires 12/31/2026"
+                }
+              },
+              {
+                "id": "SAFETY_EMR",
+                "criterion": "Safety record (EMR)",
+                "status": "pass",
+                "detail": "EMR 0.95 (2025); flag above 1, fail at 1.25",
+                "source": {
+                  "doc": "insurer_letter.pdf",
+                  "locator": "page 1",
+                  "quote": "EMR 0.95"
+                }
+              },
+              {
+                "id": "INSURANCE",
+                "criterion": "General liability insurance",
+                "status": "pass",
+                "detail": "$4,000,000 cover vs required $2,000,000",
+                "source": {
+                  "doc": "coi.pdf",
+                  "locator": "page 1",
+                  "quote": "GL 4,000,000"
+                }
+              },
+              {
+                "id": "TENURE",
+                "criterion": "Years in business",
+                "status": "pass",
+                "detail": "12 years (minimum 5)",
+                "source": {
+                  "doc": "profile.pdf",
+                  "locator": "page 1",
+                  "quote": "Since 2014"
+                }
+              },
+              {
+                "id": "FINANCIAL",
+                "criterion": "Financial strength (current ratio)",
+                "status": "pass",
+                "detail": "current ratio 1.8",
+                "source": {
+                  "doc": "fin.pdf",
+                  "locator": "page 1",
+                  "quote": "1.8"
+                }
+              },
+              {
+                "id": "LITIGATION",
+                "criterion": "Open litigation",
+                "status": "pass",
+                "detail": "no open cases",
+                "source": {
+                  "doc": "court.txt",
+                  "locator": "line 1",
+                  "quote": "none"
+                }
+              }
+            ],
+            "policy": {
+              "emr_flag": 1.0,
+              "emr_fail": 1.25,
+              "min_general_liability_usd": 2000000,
+              "license_buffer_days": 90,
+              "min_years_in_business": 5,
+              "current_ratio_flag": 1.2,
+              "current_ratio_fail": 1.0,
+              "open_litigation_flag": 1
+            }
+          },
+          "findings": [
+            {
+              "id": "LICENSE",
+              "claim": "Contractor licence: licence expires 2026-12-31, inside the 90-day buffer",
+              "status": "flag",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "license_lookup.pdf",
+                  "locator": "page 1",
+                  "quote": "GC-5521 expires 12/31/2026"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "SAFETY_EMR",
+              "claim": "Safety record (EMR): EMR 0.95 (2025); flag above 1, fail at 1.25",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "insurer_letter.pdf",
+                  "locator": "page 1",
+                  "quote": "EMR 0.95"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "INSURANCE",
+              "claim": "General liability insurance: $4,000,000 cover vs required $2,000,000",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "coi.pdf",
+                  "locator": "page 1",
+                  "quote": "GL 4,000,000"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "TENURE",
+              "claim": "Years in business: 12 years (minimum 5)",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "profile.pdf",
+                  "locator": "page 1",
+                  "quote": "Since 2014"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "FINANCIAL",
+              "claim": "Financial strength (current ratio): current ratio 1.8",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "fin.pdf",
+                  "locator": "page 1",
+                  "quote": "1.8"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "LITIGATION",
+              "claim": "Open litigation: no open cases",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "court.txt",
+                  "locator": "line 1",
+                  "quote": "none"
+                }
+              ],
+              "data": {}
+            }
+          ],
+          "handoff": {
+            "required": false,
+            "reasons": []
+          },
+          "run": {
+            "latency_ms": 1,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        },
+        "Sable": {
+          "schema": "foreman.v1",
+          "agent": "vendor_prequal",
+          "status": "needs_human",
+          "confidence": 0.9,
+          "result": {
+            "vendor": "Sable",
+            "as_of": "2026-12-07",
+            "overall": "fail",
+            "criteria": [
+              {
+                "id": "LICENSE",
+                "criterion": "Contractor licence",
+                "status": "pass",
+                "detail": "valid until 2027-10-31",
+                "source": {
+                  "doc": "license_lookup.pdf",
+                  "locator": "page 2",
+                  "quote": "GC-9012 expires 10/31/2027"
+                }
+              },
+              {
+                "id": "SAFETY_EMR",
+                "criterion": "Safety record (EMR)",
+                "status": "fail",
+                "detail": "EMR 1.4 (2025); flag above 1, fail at 1.25",
+                "source": {
+                  "doc": "insurer_letter.pdf",
+                  "locator": "page 2",
+                  "quote": "EMR 1.40"
+                }
+              },
+              {
+                "id": "INSURANCE",
+                "criterion": "General liability insurance",
+                "status": "pass",
+                "detail": "$2,000,000 cover vs required $2,000,000",
+                "source": {
+                  "doc": "coi.pdf",
+                  "locator": "page 2",
+                  "quote": "GL 2,000,000"
+                }
+              },
+              {
+                "id": "TENURE",
+                "criterion": "Years in business",
+                "status": "pass",
+                "detail": "7 years (minimum 5)",
+                "source": {
+                  "doc": "profile.pdf",
+                  "locator": "page 2",
+                  "quote": "Since 2019"
+                }
+              },
+              {
+                "id": "FINANCIAL",
+                "criterion": "Financial strength (current ratio)",
+                "status": "pass",
+                "detail": "current ratio 1.3",
+                "source": {
+                  "doc": "fin.pdf",
+                  "locator": "page 2",
+                  "quote": "1.3"
+                }
+              },
+              {
+                "id": "LITIGATION",
+                "criterion": "Open litigation",
+                "status": "pass",
+                "detail": "no open cases",
+                "source": {
+                  "doc": "court.txt",
+                  "locator": "line 2",
+                  "quote": "none"
+                }
+              }
+            ],
+            "policy": {
+              "emr_flag": 1.0,
+              "emr_fail": 1.25,
+              "min_general_liability_usd": 2000000,
+              "license_buffer_days": 90,
+              "min_years_in_business": 5,
+              "current_ratio_flag": 1.2,
+              "current_ratio_fail": 1.0,
+              "open_litigation_flag": 1
+            }
+          },
+          "findings": [
+            {
+              "id": "LICENSE",
+              "claim": "Contractor licence: valid until 2027-10-31",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "license_lookup.pdf",
+                  "locator": "page 2",
+                  "quote": "GC-9012 expires 10/31/2027"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "SAFETY_EMR",
+              "claim": "Safety record (EMR): EMR 1.4 (2025); flag above 1, fail at 1.25",
+              "status": "fail",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "insurer_letter.pdf",
+                  "locator": "page 2",
+                  "quote": "EMR 1.40"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "INSURANCE",
+              "claim": "General liability insurance: $2,000,000 cover vs required $2,000,000",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "coi.pdf",
+                  "locator": "page 2",
+                  "quote": "GL 2,000,000"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "TENURE",
+              "claim": "Years in business: 7 years (minimum 5)",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "profile.pdf",
+                  "locator": "page 2",
+                  "quote": "Since 2019"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "FINANCIAL",
+              "claim": "Financial strength (current ratio): current ratio 1.3",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "fin.pdf",
+                  "locator": "page 2",
+                  "quote": "1.3"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "LITIGATION",
+              "claim": "Open litigation: no open cases",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "court.txt",
+                  "locator": "line 2",
+                  "quote": "none"
+                }
+              ],
+              "data": {}
+            }
+          ],
+          "handoff": {
+            "required": true,
+            "reasons": [
+              "Sable fails pre-qualification: a person must confirm before excluding them"
+            ]
+          },
+          "run": {
+            "latency_ms": 0,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        }
+      }
+    },
+    "compliance": {
+      "status": "done",
+      "input_hash": "dc2b13de80a8b6b8",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "Meridian": {
+          "schema": "foreman.v1",
+          "agent": "spec_compliance",
+          "status": "ok",
+          "confidence": 0.93,
+          "result": {
+            "vendor": "Meridian",
+            "verdict": "approve",
+            "counts": {
+              "comply": 7,
+              "deviate": 0,
+              "missing": 0,
+              "unclear": 0
+            },
+            "requirements": [
+              {
+                "req_id": "REQ-01",
+                "requirement": "Prime power rating",
+                "spec_value": "minimum 500 kW",
+                "status": "comply",
+                "confidence": 0.91,
+                "explanation": "submittal 500 kW meets minimum 500 kW",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 3",
+                    "quote": "A. Prime power rating: minimum 500 kW"
+                  },
+                  {
+                    "doc": "submittals/Meridian.txt",
+                    "locator": "line 2",
+                    "quote": "Prime rating: 500 kW"
+                  }
+                ],
+                "submittal_value": "500 kW",
+                "matched_label": "Prime rating"
+              },
+              {
+                "req_id": "REQ-02",
+                "requirement": "Voltage",
+                "spec_value": "480 V",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 480 V equals required 480 V",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 4",
+                    "quote": "B. Voltage: 480 V"
+                  },
+                  {
+                    "doc": "submittals/Meridian.txt",
+                    "locator": "line 3",
+                    "quote": "Voltage: 480 V"
+                  }
+                ],
+                "submittal_value": "480 V",
+                "matched_label": "Voltage"
+              },
+              {
+                "req_id": "REQ-03",
+                "requirement": "Fuel tank runtime",
+                "spec_value": "minimum 24 hours",
+                "status": "comply",
+                "confidence": 0.84,
+                "explanation": "submittal 24 hours meets minimum 24 hours",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 5",
+                    "quote": "C. Fuel tank runtime: minimum 24 hours"
+                  },
+                  {
+                    "doc": "submittals/Meridian.txt",
+                    "locator": "line 4",
+                    "quote": "Runtime on base tank: 24 hours"
+                  }
+                ],
+                "submittal_value": "24 hours",
+                "matched_label": "Runtime on base tank"
+              },
+              {
+                "req_id": "REQ-04",
+                "requirement": "Emissions",
+                "spec_value": "EPA Tier 4 Final",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'EPA Tier 4 Final', which satisfies 'EPA Tier 4 Final'",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 6",
+                    "quote": "D. Emissions: EPA Tier 4 Final"
+                  },
+                  {
+                    "doc": "submittals/Meridian.txt",
+                    "locator": "line 5",
+                    "quote": "Emissions: EPA Tier 4 Final"
+                  }
+                ],
+                "submittal_value": "EPA Tier 4 Final",
+                "matched_label": "Emissions"
+              },
+              {
+                "req_id": "REQ-05",
+                "requirement": "Sound level",
+                "spec_value": "maximum 75 dBA at 7 m",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 70 dba is within maximum 75 dba",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 7",
+                    "quote": "E. Sound level: maximum 75 dBA at 7 m"
+                  },
+                  {
+                    "doc": "submittals/Meridian.txt",
+                    "locator": "line 6",
+                    "quote": "Sound level: 70 dBA at 7 m"
+                  }
+                ],
+                "submittal_value": "70 dBA at 7 m",
+                "matched_label": "Sound level"
+              },
+              {
+                "req_id": "REQ-06",
+                "requirement": "Delivery time",
+                "spec_value": "not more than 42 weeks",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 38 weeks is within maximum 42 weeks",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 8",
+                    "quote": "F. Delivery time: not more than 42 weeks"
+                  },
+                  {
+                    "doc": "submittals/Meridian.txt",
+                    "locator": "line 7",
+                    "quote": "Lead time: 38 weeks"
+                  }
+                ],
+                "submittal_value": "38 weeks",
+                "matched_label": "Lead time"
+              },
+              {
+                "req_id": "REQ-07",
+                "requirement": "Warranty",
+                "spec_value": "minimum 24 months",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 36 months meets minimum 24 months",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 9",
+                    "quote": "G. Warranty: minimum 24 months"
+                  },
+                  {
+                    "doc": "submittals/Meridian.txt",
+                    "locator": "line 8",
+                    "quote": "Warranty: 36 months"
+                  }
+                ],
+                "submittal_value": "36 months",
+                "matched_label": "Warranty"
+              }
+            ],
+            "declared_exceptions": [],
+            "documents": {
+              "spec": "spec_generator.txt",
+              "submittal": "submittals/Meridian.txt"
+            }
+          },
+          "findings": [
+            {
+              "id": "REQ-01",
+              "claim": "Prime power rating: comply, submittal 500 kW meets minimum 500 kW",
+              "status": "comply",
+              "confidence": 0.91,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 3",
+                  "quote": "A. Prime power rating: minimum 500 kW"
+                },
+                {
+                  "doc": "submittals/Meridian.txt",
+                  "locator": "line 2",
+                  "quote": "Prime rating: 500 kW"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 500 kW",
+                "submittal_value": "500 kW"
+              }
+            },
+            {
+              "id": "REQ-02",
+              "claim": "Voltage: comply, submittal 480 V equals required 480 V",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 4",
+                  "quote": "B. Voltage: 480 V"
+                },
+                {
+                  "doc": "submittals/Meridian.txt",
+                  "locator": "line 3",
+                  "quote": "Voltage: 480 V"
+                }
+              ],
+              "data": {
+                "spec_value": "480 V",
+                "submittal_value": "480 V"
+              }
+            },
+            {
+              "id": "REQ-03",
+              "claim": "Fuel tank runtime: comply, submittal 24 hours meets minimum 24 hours",
+              "status": "comply",
+              "confidence": 0.84,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 5",
+                  "quote": "C. Fuel tank runtime: minimum 24 hours"
+                },
+                {
+                  "doc": "submittals/Meridian.txt",
+                  "locator": "line 4",
+                  "quote": "Runtime on base tank: 24 hours"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 24 hours",
+                "submittal_value": "24 hours"
+              }
+            },
+            {
+              "id": "REQ-04",
+              "claim": "Emissions: comply, submittal states 'EPA Tier 4 Final', which satisfies 'EPA Tier 4 Final'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 6",
+                  "quote": "D. Emissions: EPA Tier 4 Final"
+                },
+                {
+                  "doc": "submittals/Meridian.txt",
+                  "locator": "line 5",
+                  "quote": "Emissions: EPA Tier 4 Final"
+                }
+              ],
+              "data": {
+                "spec_value": "EPA Tier 4 Final",
+                "submittal_value": "EPA Tier 4 Final"
+              }
+            },
+            {
+              "id": "REQ-05",
+              "claim": "Sound level: comply, submittal 70 dba is within maximum 75 dba",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 7",
+                  "quote": "E. Sound level: maximum 75 dBA at 7 m"
+                },
+                {
+                  "doc": "submittals/Meridian.txt",
+                  "locator": "line 6",
+                  "quote": "Sound level: 70 dBA at 7 m"
+                }
+              ],
+              "data": {
+                "spec_value": "maximum 75 dBA at 7 m",
+                "submittal_value": "70 dBA at 7 m"
+              }
+            },
+            {
+              "id": "REQ-06",
+              "claim": "Delivery time: comply, submittal 38 weeks is within maximum 42 weeks",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 8",
+                  "quote": "F. Delivery time: not more than 42 weeks"
+                },
+                {
+                  "doc": "submittals/Meridian.txt",
+                  "locator": "line 7",
+                  "quote": "Lead time: 38 weeks"
+                }
+              ],
+              "data": {
+                "spec_value": "not more than 42 weeks",
+                "submittal_value": "38 weeks"
+              }
+            },
+            {
+              "id": "REQ-07",
+              "claim": "Warranty: comply, submittal 36 months meets minimum 24 months",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 9",
+                  "quote": "G. Warranty: minimum 24 months"
+                },
+                {
+                  "doc": "submittals/Meridian.txt",
+                  "locator": "line 8",
+                  "quote": "Warranty: 36 months"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 24 months",
+                "submittal_value": "36 months"
+              }
+            }
+          ],
+          "handoff": {
+            "required": false,
+            "reasons": []
+          },
+          "run": {
+            "latency_ms": 2,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        },
+        "Sable": {
+          "schema": "foreman.v1",
+          "agent": "spec_compliance",
+          "status": "ok",
+          "confidence": 0.93,
+          "result": {
+            "vendor": "Sable",
+            "verdict": "reject_or_resubmit",
+            "counts": {
+              "comply": 6,
+              "deviate": 1,
+              "missing": 0,
+              "unclear": 0
+            },
+            "requirements": [
+              {
+                "req_id": "REQ-01",
+                "requirement": "Prime power rating",
+                "spec_value": "minimum 500 kW",
+                "status": "deviate",
+                "confidence": 0.91,
+                "explanation": "submittal 480 kW is below minimum 500 kW",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 3",
+                    "quote": "A. Prime power rating: minimum 500 kW"
+                  },
+                  {
+                    "doc": "submittals/Sable.txt",
+                    "locator": "line 2",
+                    "quote": "Prime rating: 480 kW"
+                  }
+                ],
+                "submittal_value": "480 kW",
+                "matched_label": "Prime rating"
+              },
+              {
+                "req_id": "REQ-02",
+                "requirement": "Voltage",
+                "spec_value": "480 V",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 480 V equals required 480 V",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 4",
+                    "quote": "B. Voltage: 480 V"
+                  },
+                  {
+                    "doc": "submittals/Sable.txt",
+                    "locator": "line 3",
+                    "quote": "Voltage: 480 V"
+                  }
+                ],
+                "submittal_value": "480 V",
+                "matched_label": "Voltage"
+              },
+              {
+                "req_id": "REQ-03",
+                "requirement": "Fuel tank runtime",
+                "spec_value": "minimum 24 hours",
+                "status": "comply",
+                "confidence": 0.84,
+                "explanation": "submittal 24 hours meets minimum 24 hours",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 5",
+                    "quote": "C. Fuel tank runtime: minimum 24 hours"
+                  },
+                  {
+                    "doc": "submittals/Sable.txt",
+                    "locator": "line 4",
+                    "quote": "Runtime on base tank: 24 hours"
+                  }
+                ],
+                "submittal_value": "24 hours",
+                "matched_label": "Runtime on base tank"
+              },
+              {
+                "req_id": "REQ-04",
+                "requirement": "Emissions",
+                "spec_value": "EPA Tier 4 Final",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'EPA Tier 4 Final', which satisfies 'EPA Tier 4 Final'",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 6",
+                    "quote": "D. Emissions: EPA Tier 4 Final"
+                  },
+                  {
+                    "doc": "submittals/Sable.txt",
+                    "locator": "line 5",
+                    "quote": "Emissions: EPA Tier 4 Final"
+                  }
+                ],
+                "submittal_value": "EPA Tier 4 Final",
+                "matched_label": "Emissions"
+              },
+              {
+                "req_id": "REQ-05",
+                "requirement": "Sound level",
+                "spec_value": "maximum 75 dBA at 7 m",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 74 dba is within maximum 75 dba",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 7",
+                    "quote": "E. Sound level: maximum 75 dBA at 7 m"
+                  },
+                  {
+                    "doc": "submittals/Sable.txt",
+                    "locator": "line 6",
+                    "quote": "Sound level: 74 dBA at 7 m"
+                  }
+                ],
+                "submittal_value": "74 dBA at 7 m",
+                "matched_label": "Sound level"
+              },
+              {
+                "req_id": "REQ-06",
+                "requirement": "Delivery time",
+                "spec_value": "not more than 42 weeks",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 30 weeks is within maximum 42 weeks",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 8",
+                    "quote": "F. Delivery time: not more than 42 weeks"
+                  },
+                  {
+                    "doc": "submittals/Sable.txt",
+                    "locator": "line 7",
+                    "quote": "Lead time: 30 weeks"
+                  }
+                ],
+                "submittal_value": "30 weeks",
+                "matched_label": "Lead time"
+              },
+              {
+                "req_id": "REQ-07",
+                "requirement": "Warranty",
+                "spec_value": "minimum 24 months",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 24 months meets minimum 24 months",
+                "sources": [
+                  {
+                    "doc": "spec_generator.txt",
+                    "locator": "line 9",
+                    "quote": "G. Warranty: minimum 24 months"
+                  },
+                  {
+                    "doc": "submittals/Sable.txt",
+                    "locator": "line 8",
+                    "quote": "Warranty: 24 months"
+                  }
+                ],
+                "submittal_value": "24 months",
+                "matched_label": "Warranty"
+              }
+            ],
+            "declared_exceptions": [],
+            "documents": {
+              "spec": "spec_generator.txt",
+              "submittal": "submittals/Sable.txt"
+            }
+          },
+          "findings": [
+            {
+              "id": "REQ-01",
+              "claim": "Prime power rating: deviate, submittal 480 kW is below minimum 500 kW",
+              "status": "deviate",
+              "confidence": 0.91,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 3",
+                  "quote": "A. Prime power rating: minimum 500 kW"
+                },
+                {
+                  "doc": "submittals/Sable.txt",
+                  "locator": "line 2",
+                  "quote": "Prime rating: 480 kW"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 500 kW",
+                "submittal_value": "480 kW"
+              }
+            },
+            {
+              "id": "REQ-02",
+              "claim": "Voltage: comply, submittal 480 V equals required 480 V",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 4",
+                  "quote": "B. Voltage: 480 V"
+                },
+                {
+                  "doc": "submittals/Sable.txt",
+                  "locator": "line 3",
+                  "quote": "Voltage: 480 V"
+                }
+              ],
+              "data": {
+                "spec_value": "480 V",
+                "submittal_value": "480 V"
+              }
+            },
+            {
+              "id": "REQ-03",
+              "claim": "Fuel tank runtime: comply, submittal 24 hours meets minimum 24 hours",
+              "status": "comply",
+              "confidence": 0.84,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 5",
+                  "quote": "C. Fuel tank runtime: minimum 24 hours"
+                },
+                {
+                  "doc": "submittals/Sable.txt",
+                  "locator": "line 4",
+                  "quote": "Runtime on base tank: 24 hours"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 24 hours",
+                "submittal_value": "24 hours"
+              }
+            },
+            {
+              "id": "REQ-04",
+              "claim": "Emissions: comply, submittal states 'EPA Tier 4 Final', which satisfies 'EPA Tier 4 Final'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 6",
+                  "quote": "D. Emissions: EPA Tier 4 Final"
+                },
+                {
+                  "doc": "submittals/Sable.txt",
+                  "locator": "line 5",
+                  "quote": "Emissions: EPA Tier 4 Final"
+                }
+              ],
+              "data": {
+                "spec_value": "EPA Tier 4 Final",
+                "submittal_value": "EPA Tier 4 Final"
+              }
+            },
+            {
+              "id": "REQ-05",
+              "claim": "Sound level: comply, submittal 74 dba is within maximum 75 dba",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 7",
+                  "quote": "E. Sound level: maximum 75 dBA at 7 m"
+                },
+                {
+                  "doc": "submittals/Sable.txt",
+                  "locator": "line 6",
+                  "quote": "Sound level: 74 dBA at 7 m"
+                }
+              ],
+              "data": {
+                "spec_value": "maximum 75 dBA at 7 m",
+                "submittal_value": "74 dBA at 7 m"
+              }
+            },
+            {
+              "id": "REQ-06",
+              "claim": "Delivery time: comply, submittal 30 weeks is within maximum 42 weeks",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 8",
+                  "quote": "F. Delivery time: not more than 42 weeks"
+                },
+                {
+                  "doc": "submittals/Sable.txt",
+                  "locator": "line 7",
+                  "quote": "Lead time: 30 weeks"
+                }
+              ],
+              "data": {
+                "spec_value": "not more than 42 weeks",
+                "submittal_value": "30 weeks"
+              }
+            },
+            {
+              "id": "REQ-07",
+              "claim": "Warranty: comply, submittal 24 months meets minimum 24 months",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_generator.txt",
+                  "locator": "line 9",
+                  "quote": "G. Warranty: minimum 24 months"
+                },
+                {
+                  "doc": "submittals/Sable.txt",
+                  "locator": "line 8",
+                  "quote": "Warranty: 24 months"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 24 months",
+                "submittal_value": "24 months"
+              }
+            }
+          ],
+          "handoff": {
+            "required": false,
+            "reasons": []
+          },
+          "run": {
+            "latency_ms": 0,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        }
+      }
+    },
+    "leveling": {
+      "status": "done",
+      "input_hash": "2298e60a6355ba46",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "schema": "foreman.v1",
+        "agent": "bid_leveling",
+        "status": "needs_human",
+        "confidence": 0.5,
+        "result": {
+          "decision_date": "2026-12-07",
+          "need_by": "2027-10-01",
+          "budget": 400000,
+          "recommendation": {
+            "vendor": "Meridian",
+            "leveled_total": 280000.0
+          },
+          "bids": [
+            {
+              "vendor": "Meridian",
+              "doc": "bids/Meridian.txt",
+              "base_total": 280000.0,
+              "gap_adders": [],
+              "leveled_total": 280000.0,
+              "leveled_low": 280000.0,
+              "leveled_high": 280000.0,
+              "unpriceable": [],
+              "lead_weeks": 38.0,
+              "conditions": [],
+              "compliance_verdict": "approve",
+              "prequal_overall": "flag",
+              "disqualifiers": []
+            },
+            {
+              "vendor": "Sable",
+              "doc": "bids/Sable.txt",
+              "base_total": 238000.0,
+              "gap_adders": [
+                {
+                  "scope_id": "G1",
+                  "status": "not_addressed",
+                  "estimate": 228000.0,
+                  "low": 228000.0,
+                  "high": 228000.0,
+                  "basis": "median of 1 other bid price(s) for this item"
+                },
+                {
+                  "scope_id": "G4",
+                  "status": "excluded",
+                  "estimate": 9000.0,
+                  "low": 9000.0,
+                  "high": 9000.0,
+                  "basis": "median of 1 other bid price(s) for this item"
+                },
+                {
+                  "scope_id": "G5",
+                  "status": "excluded",
+                  "estimate": 11000.0,
+                  "low": 11000.0,
+                  "high": 11000.0,
+                  "basis": "median of 1 other bid price(s) for this item"
+                }
+              ],
+              "leveled_total": 486000.0,
+              "leveled_low": 486000.0,
+              "leveled_high": 486000.0,
+              "unpriceable": [],
+              "lead_weeks": 30.0,
+              "conditions": [
+                {
+                  "code": "escalation",
+                  "message": "Price can move after award (escalation or surcharge clause)",
+                  "doc": "bids/Sable.txt",
+                  "line": 14,
+                  "quote": "- Prices subject to surcharge if steel index rises more than 5%."
+                },
+                {
+                  "code": "heavy_down_payment",
+                  "message": "40% payable at order",
+                  "doc": "bids/Sable.txt",
+                  "line": 5,
+                  "quote": "Payment: 40% on order, 50% on shipment, 10% net 30"
+                },
+                {
+                  "code": "freight_excluded",
+                  "message": "Freight is not in the price (FOB / ex-works)",
+                  "doc": "bids/Sable.txt",
+                  "line": 4,
+                  "quote": "Delivery: 30 weeks FOB factory"
+                }
+              ],
+              "compliance_verdict": "reject_or_resubmit",
+              "prequal_overall": "fail",
+              "disqualifiers": [
+                "submittal deviates from spec",
+                "failed vendor pre-qualification"
+              ]
+            }
+          ],
+          "scope_matrix": {
+            "Meridian": {
+              "G1": "included",
+              "G2": "included",
+              "G3": "included",
+              "G4": "included",
+              "G5": "included"
+            },
+            "Sable": {
+              "G1": "not_addressed",
+              "G2": "included",
+              "G3": "included",
+              "G4": "excluded",
+              "G5": "excluded"
+            }
+          },
+          "scope": [
+            {
+              "id": "G1",
+              "description": "Generator set 500 kW",
+              "keywords": [
+                "generator",
+                "500"
+              ]
+            },
+            {
+              "id": "G2",
+              "description": "Sound attenuated enclosure"
+            },
+            {
+              "id": "G3",
+              "description": "Fuel tank 24 hour"
+            },
+            {
+              "id": "G4",
+              "description": "Freight to site"
+            },
+            {
+              "id": "G5",
+              "description": "Startup and commissioning"
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "GAP-SAB-G1",
+            "claim": "Sable does not address generator set 500 kw (G1): hidden gap",
+            "status": "gap",
+            "confidence": 0.75,
+            "sources": [
+              {
+                "doc": "bids/Sable.txt",
+                "locator": "whole document",
+                "quote": "no line addresses this scope item"
+              }
+            ],
+            "data": {
+              "vendor": "Sable",
+              "scope_id": "G1",
+              "kind": "not_addressed"
+            }
+          },
+          {
+            "id": "GAP-SAB-G4",
+            "claim": "Sable excludes freight to site (G4)",
+            "status": "gap",
+            "confidence": 0.9,
+            "sources": [
+              {
+                "doc": "bids/Sable.txt",
+                "locator": "line 4",
+                "quote": "Delivery: 30 weeks FOB factory"
+              }
+            ],
+            "data": {
+              "vendor": "Sable",
+              "scope_id": "G4",
+              "kind": "excluded"
+            }
+          },
+          {
+            "id": "GAP-SAB-G5",
+            "claim": "Sable excludes startup and commissioning (G5)",
+            "status": "gap",
+            "confidence": 0.9,
+            "sources": [
+              {
+                "doc": "bids/Sable.txt",
+                "locator": "line 12",
+                "quote": "- Startup and commissioning by others"
+              }
+            ],
+            "data": {
+              "vendor": "Sable",
+              "scope_id": "G5",
+              "kind": "excluded"
+            }
+          },
+          {
+            "id": "COND-SAB-escalation",
+            "claim": "Sable: Price can move after award (escalation or surcharge clause)",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Sable.txt",
+                "locator": "line 14",
+                "quote": "- Prices subject to surcharge if steel index rises more than 5%."
+              }
+            ],
+            "data": {
+              "vendor": "Sable",
+              "code": "escalation"
+            }
+          },
+          {
+            "id": "COND-SAB-heavy_down_payment",
+            "claim": "Sable: 40% payable at order",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Sable.txt",
+                "locator": "line 5",
+                "quote": "Payment: 40% on order, 50% on shipment, 10% net 30"
+              }
+            ],
+            "data": {
+              "vendor": "Sable",
+              "code": "heavy_down_payment"
+            }
+          },
+          {
+            "id": "COND-SAB-freight_excluded",
+            "claim": "Sable: Freight is not in the price (FOB / ex-works)",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Sable.txt",
+                "locator": "line 4",
+                "quote": "Delivery: 30 weeks FOB factory"
+              }
+            ],
+            "data": {
+              "vendor": "Sable",
+              "code": "freight_excluded"
+            }
+          },
+          {
+            "id": "AWARD",
+            "claim": "Recommend Meridian: lowest leveled price 280,000; submittal verdict: approve; pre-qualification: flag",
+            "status": "recommendation",
+            "confidence": 0.5,
+            "sources": [
+              {
+                "doc": "bids/Meridian.txt",
+                "locator": "line 8",
+                "quote": "- Generator set 500 kW, 480 V | 1 | $228,000"
+              },
+              {
+                "doc": "bids/Meridian.txt",
+                "locator": "line 9",
+                "quote": "- Sound attenuated enclosure | 1 | $18,000"
+              },
+              {
+                "doc": "bids/Meridian.txt",
+                "locator": "line 10",
+                "quote": "- Fuel tank, 24 hour | 1 | $14,000"
+              }
+            ],
+            "data": {
+              "vendor": "Meridian"
+            }
+          }
+        ],
+        "handoff": {
+          "required": true,
+          "reasons": [
+            "only one bid remains eligible after disqualifiers"
+          ]
+        },
+        "run": {
+          "latency_ms": 2,
+          "models": [],
+          "cost_usd": 0.0
+        }
+      }
+    },
+    "lead_time": {
+      "status": "done",
+      "input_hash": "705c614904b829ad",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "schema": "foreman.v1",
+        "agent": "lead_time",
+        "status": "ok",
+        "confidence": 0.67,
+        "result": {
+          "category": "generator",
+          "as_of": "2026-12-07",
+          "n_records": 36,
+          "vendor": "Meridian",
+          "prediction": {
+            "basis": "vendor Meridian (12 orders)",
+            "days": {
+              "p10": 230,
+              "p50": 260,
+              "p90": 312
+            },
+            "weeks": {
+              "p10": 32.9,
+              "p50": 37.1,
+              "p90": 44.6
+            },
+            "delivery_dates": {
+              "p10": "2027-07-25",
+              "p50": "2027-08-24",
+              "p90": "2027-10-15"
+            },
+            "order_date": "2026-12-07"
+          },
+          "drivers": [
+            {
+              "driver": "vendor",
+              "effect_weeks": -2.0,
+              "text": "Meridian runs 2 weeks faster than the category median"
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "LT-RANGE",
+            "claim": "generator: typically 37.1 weeks (p10 32.9, p90 44.6) based on vendor Meridian (12 orders)",
+            "status": "estimate",
+            "confidence": 0.67,
+            "sources": [
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 28",
+                "quote": "generator,Meridian,2026-02-16,2026-11-17"
+              },
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 29",
+                "quote": "generator,Meridian,2026-02-18,2026-12-27"
+              },
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 31",
+                "quote": "generator,Meridian,2026-04-26,2026-12-29"
+              }
+            ],
+            "data": {
+              "n": 12
+            }
+          }
+        ],
+        "handoff": {
+          "required": false,
+          "reasons": []
+        },
+        "run": {
+          "latency_ms": 0,
+          "models": [],
+          "cost_usd": 0.0
+        }
+      }
+    },
+    "risk": {
+      "status": "done",
+      "input_hash": "fcc0c6ccc8e91449",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "schema": "foreman.v1",
+        "agent": "delivery_risk",
+        "status": "ok",
+        "confidence": 0.65,
+        "result": {
+          "as_of": "2026-12-07",
+          "ranked": [
+            {
+              "po_id": "PO-2002",
+              "item": "Paralleling switchgear",
+              "vendor": "Ironwood",
+              "task": "Set paralleling gear",
+              "need_on_site": "2027-06-10",
+              "promised": "2027-06-05",
+              "expected_arrival_p50": "2027-06-30",
+              "expected_arrival_p90": "2027-07-22",
+              "float_days_at_p90": -42,
+              "probability_late": 0.91,
+              "tier": "high",
+              "basis": "Ironwood own history (11 deliveries)",
+              "stale_days": 66,
+              "actions": [
+                "Ask vendor for a written ship date this week and price an expedite",
+                "Check if the install task can be resequenced or an alternate source exists",
+                "No vendor update for 66 days: request status"
+              ],
+              "score": 1.109
+            },
+            {
+              "po_id": "PO-2001",
+              "item": "Fuel polishing skid",
+              "vendor": "Sable",
+              "task": "Set fuel polishing skid",
+              "need_on_site": "2027-05-20",
+              "promised": "2027-05-01",
+              "expected_arrival_p50": "2027-05-08",
+              "expected_arrival_p90": "2027-05-16",
+              "float_days_at_p90": 4,
+              "probability_late": 0.0,
+              "tier": "low",
+              "basis": "Sable own history (6 deliveries)",
+              "stale_days": null,
+              "actions": [],
+              "score": 0.0
+            },
+            {
+              "po_id": "PO-NEW",
+              "item": "generator package (pending award)",
+              "vendor": "Meridian",
+              "task": "generator package (pending award)",
+              "need_on_site": "2027-10-01",
+              "promised": "2027-08-30",
+              "expected_arrival_p50": "2027-09-07",
+              "expected_arrival_p90": "2027-09-17",
+              "float_days_at_p90": 14,
+              "probability_late": 0.0,
+              "tier": "low",
+              "basis": "Meridian own history (10 deliveries)",
+              "stale_days": null,
+              "actions": [],
+              "score": 0.0
+            }
+          ],
+          "summary": {
+            "high": 1,
+            "medium": 0,
+            "low": 2
+          }
+        },
+        "findings": [
+          {
+            "id": "RISK-PO-2002",
+            "claim": "Paralleling switchgear (PO-2002): 90% chance of arriving after 2027-06-10; p90 arrival 2027-07-22 leaves -42 days of float. Tier: high.",
+            "status": "high",
+            "confidence": 0.72,
+            "sources": [
+              {
+                "doc": "pos.csv",
+                "locator": "row 3",
+                "quote": "PO-2002,Paralleling switchgear,Ironwood,2027-06-05,open,7,2026-10-02"
+              },
+              {
+                "doc": "schedule.csv",
+                "locator": "row 3",
+                "quote": "G-20,Set paralleling gear,2027-06-10,PO-2002"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 2",
+                "quote": "Ironwood,H-001,2025-09-08,2025-09-16"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 3",
+                "quote": "Ironwood,H-002,2025-08-28,2025-09-15"
+              }
+            ],
+            "data": {
+              "po_id": "PO-2002",
+              "probability_late": 0.91
+            }
+          },
+          {
+            "id": "RISK-PO-2001",
+            "claim": "Fuel polishing skid (PO-2001): 0% chance of arriving after 2027-05-20; p90 arrival 2027-05-16 leaves 4 days of float. Tier: low.",
+            "status": "low",
+            "confidence": 0.55,
+            "sources": [
+              {
+                "doc": "pos.csv",
+                "locator": "row 2",
+                "quote": "PO-2001,Fuel polishing skid,Sable,2027-05-01,open,5,2026-11-20"
+              },
+              {
+                "doc": "schedule.csv",
+                "locator": "row 2",
+                "quote": "G-10,Set fuel polishing skid,2027-05-20,PO-2001"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 23",
+                "quote": "Sable,H-022,2026-02-22,2026-02-24"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 24",
+                "quote": "Sable,H-023,2026-02-04,2026-02-13"
+              }
+            ],
+            "data": {
+              "po_id": "PO-2001",
+              "probability_late": 0.0
+            }
+          },
+          {
+            "id": "RISK-PO-NEW",
+            "claim": "generator package (pending award) (PO-NEW): 0% chance of arriving after 2027-10-01; p90 arrival 2027-09-17 leaves 14 days of float. Tier: low.",
+            "status": "low",
+            "confidence": 0.68,
+            "sources": [
+              {
+                "doc": "pending_award",
+                "locator": "pending award",
+                "quote": "PO-NEW,generator package (pending award),Meridian,2027-08-30,pending,7,2026-12-07,2027-10-01,G-30"
+              },
+              {
+                "doc": "pending_award",
+                "locator": "pending award",
+                "quote": "G-30,generator package (pending award),2027-10-01,PO-NEW"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 13",
+                "quote": "Meridian,H-012,2026-03-26,2026-03-28"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 14",
+                "quote": "Meridian,H-013,2026-01-13,2026-01-06"
+              }
+            ],
+            "data": {
+              "po_id": "PO-NEW",
+              "probability_late": 0.0
+            }
+          }
+        ],
+        "handoff": {
+          "required": false,
+          "reasons": []
+        },
+        "run": {
+          "latency_ms": 0,
+          "models": [],
+          "cost_usd": 0.0
+        }
+      }
+    },
+    "memo": {
+      "status": "done",
+      "input_hash": "beb1d76594a2425b",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "headline": "Recommend Meridian at 280,000 leveled",
+        "decision": {
+          "vendor": "Meridian",
+          "leveled_total": 280000.0,
+          "budget": 400000,
+          "within_budget": true
+        },
+        "confidence": 0.5,
+        "why": [
+          "Lowest leveled price among eligible bids: 280,000 (quoted base 280,000 plus 0 to cover scope the bid leaves out)",
+          "Sable: leveled 486,000, out because submittal deviates from spec; failed vendor pre-qualification"
+        ],
+        "risks": [
+          {
+            "severity": "high",
+            "text": "History says Meridian deliveries run 37.1 weeks typically and up to 44.6 (p90): p90 arrival 2027-10-15 is after the need-by date 2027-10-01, though the quote says 38 weeks",
+            "sources": [
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 28",
+                "quote": "generator,Meridian,2026-02-16,2026-11-17"
+              },
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 29",
+                "quote": "generator,Meridian,2026-02-18,2026-12-27"
+              },
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 31",
+                "quote": "generator,Meridian,2026-04-26,2026-12-29"
+              }
+            ],
+            "from": "lead_time"
+          },
+          {
+            "severity": "medium",
+            "text": "Contractor licence: licence expires 2026-12-31, inside the 90-day buffer",
+            "sources": [
+              {
+                "doc": "license_lookup.pdf",
+                "locator": "page 1",
+                "quote": "GC-5521 expires 12/31/2026"
+              }
+            ],
+            "from": "vendor_prequal"
+          }
+        ],
+        "other_projects_at_risk": [
+          {
+            "po_id": "PO-2002",
+            "item": "Paralleling switchgear",
+            "probability_late": 0.91,
+            "float_days_at_p90": -42
+          }
+        ],
+        "lead_time_check": {
+          "quoted_weeks": 38.0,
+          "history_weeks": {
+            "p10": 32.9,
+            "p50": 37.1,
+            "p90": 44.6
+          },
+          "p50_date": "2027-08-24",
+          "p90_date": "2027-10-15",
+          "need_by": "2027-10-01",
+          "p90_after_need_by": true
+        },
+        "alternates": [],
+        "open_questions": [
+          "[bid_leveling] only one bid remains eligible after disqualifiers",
+          "[vendor_prequal Sable] Sable fails pre-qualification: a person must confirm before excluding them"
+        ],
+        "next_actions": [
+          {
+            "action": "Send award notice to Meridian",
+            "status": "waiting_for_human_approval",
+            "irreversible": true
+          },
+          {
+            "action": "Request missing/unclear items from the supplier before order release",
+            "status": "ready_to_draft",
+            "irreversible": false
+          }
+        ],
+        "generated": "2026-12-06T10:38:04+00:00"
+      }
+    }
+  },
+  "gates": {
+    "award": {
+      "status": "pending",
+      "memo_hash": "b9fa61aec64cc084",
+      "opened": "2026-12-06T10:38:04+00:00",
+      "vendor": "Meridian",
+      "question": "Approve awarding to Meridian?"
+    }
+  },
+  "started": "2026-12-06T10:38:04+00:00",
+  "finished": "2026-12-06T10:38:04+00:00"
+}

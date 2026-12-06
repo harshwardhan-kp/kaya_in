@@ -1,0 +1,3560 @@
+{
+  "project": "Project Alpha, 480 V switchboard package (synthetic)",
+  "goal": "Get the 480 V switchgear package for Project Alpha ordered by 2026-12-14 within budget, delivered by 2027-09-15",
+  "steps": {
+    "prequal": {
+      "status": "done",
+      "input_hash": "893c48ced6e6c16c",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "Calder": {
+          "schema": "foreman.v1",
+          "agent": "vendor_prequal",
+          "status": "ok",
+          "confidence": 0.9,
+          "result": {
+            "vendor": "Calder",
+            "as_of": "2026-12-07",
+            "overall": "pass",
+            "criteria": [
+              {
+                "id": "LICENSE",
+                "criterion": "Contractor licence",
+                "status": "pass",
+                "detail": "valid until 2028-01-31",
+                "source": {
+                  "doc": "state_license_lookup.pdf",
+                  "locator": "page 1",
+                  "quote": "EC-77120 Active, expires 01/31/2028"
+                }
+              },
+              {
+                "id": "SAFETY_EMR",
+                "criterion": "Safety record (EMR)",
+                "status": "pass",
+                "detail": "EMR 0.79 (2025); flag above 1, fail at 1.25",
+                "source": {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "EMR 0.79"
+                }
+              },
+              {
+                "id": "INSURANCE",
+                "criterion": "General liability insurance",
+                "status": "pass",
+                "detail": "$10,000,000 cover vs required $2,000,000",
+                "source": {
+                  "doc": "coi_calder.pdf",
+                  "locator": "page 1",
+                  "quote": "GL 10,000,000"
+                }
+              },
+              {
+                "id": "TENURE",
+                "criterion": "Years in business",
+                "status": "pass",
+                "detail": "34 years (minimum 5)",
+                "source": {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 1",
+                  "quote": "Established 1992"
+                }
+              },
+              {
+                "id": "FINANCIAL",
+                "criterion": "Financial strength (current ratio)",
+                "status": "pass",
+                "detail": "current ratio 2.1",
+                "source": {
+                  "doc": "financials_2025.pdf",
+                  "locator": "page 2",
+                  "quote": "Current ratio 2.1"
+                }
+              },
+              {
+                "id": "LITIGATION",
+                "criterion": "Open litigation",
+                "status": "pass",
+                "detail": "no open cases",
+                "source": {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 1",
+                  "quote": "No cases found"
+                }
+              }
+            ],
+            "policy": {
+              "emr_flag": 1.0,
+              "emr_fail": 1.25,
+              "min_general_liability_usd": 2000000,
+              "license_buffer_days": 90,
+              "min_years_in_business": 5,
+              "current_ratio_flag": 1.2,
+              "current_ratio_fail": 1.0,
+              "open_litigation_flag": 1
+            }
+          },
+          "findings": [
+            {
+              "id": "LICENSE",
+              "claim": "Contractor licence: valid until 2028-01-31",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "state_license_lookup.pdf",
+                  "locator": "page 1",
+                  "quote": "EC-77120 Active, expires 01/31/2028"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "SAFETY_EMR",
+              "claim": "Safety record (EMR): EMR 0.79 (2025); flag above 1, fail at 1.25",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "EMR 0.79"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "INSURANCE",
+              "claim": "General liability insurance: $10,000,000 cover vs required $2,000,000",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "coi_calder.pdf",
+                  "locator": "page 1",
+                  "quote": "GL 10,000,000"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "TENURE",
+              "claim": "Years in business: 34 years (minimum 5)",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 1",
+                  "quote": "Established 1992"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "FINANCIAL",
+              "claim": "Financial strength (current ratio): current ratio 2.1",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "financials_2025.pdf",
+                  "locator": "page 2",
+                  "quote": "Current ratio 2.1"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "LITIGATION",
+              "claim": "Open litigation: no open cases",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 1",
+                  "quote": "No cases found"
+                }
+              ],
+              "data": {}
+            }
+          ],
+          "handoff": {
+            "required": false,
+            "reasons": []
+          },
+          "run": {
+            "latency_ms": 1,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        },
+        "Northgrid": {
+          "schema": "foreman.v1",
+          "agent": "vendor_prequal",
+          "status": "ok",
+          "confidence": 0.9,
+          "result": {
+            "vendor": "Northgrid",
+            "as_of": "2026-12-07",
+            "overall": "flag",
+            "criteria": [
+              {
+                "id": "LICENSE",
+                "criterion": "Contractor licence",
+                "status": "pass",
+                "detail": "valid until 2027-03-15",
+                "source": {
+                  "doc": "state_license_lookup.pdf",
+                  "locator": "page 1",
+                  "quote": "EC-30291 Active, expires 03/15/2027"
+                }
+              },
+              {
+                "id": "SAFETY_EMR",
+                "criterion": "Safety record (EMR)",
+                "status": "pass",
+                "detail": "EMR 0.88 (2025); flag above 1, fail at 1.25",
+                "source": {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "EMR 0.88"
+                }
+              },
+              {
+                "id": "INSURANCE",
+                "criterion": "General liability insurance",
+                "status": "pass",
+                "detail": "$3,000,000 cover vs required $2,000,000",
+                "source": {
+                  "doc": "coi_northgrid.pdf",
+                  "locator": "page 1",
+                  "quote": "GL 3,000,000"
+                }
+              },
+              {
+                "id": "TENURE",
+                "criterion": "Years in business",
+                "status": "pass",
+                "detail": "9 years (minimum 5)",
+                "source": {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 1",
+                  "quote": "Since 2017"
+                }
+              },
+              {
+                "id": "FINANCIAL",
+                "criterion": "Financial strength (current ratio)",
+                "status": "pass",
+                "detail": "current ratio 1.4",
+                "source": {
+                  "doc": "financials_2025.pdf",
+                  "locator": "page 3",
+                  "quote": "Current ratio 1.4"
+                }
+              },
+              {
+                "id": "LITIGATION",
+                "criterion": "Open litigation",
+                "status": "flag",
+                "detail": "1 open case(s): Supplier payment dispute 2026",
+                "source": {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 4",
+                  "quote": "Open: supplier payment dispute"
+                }
+              }
+            ],
+            "policy": {
+              "emr_flag": 1.0,
+              "emr_fail": 1.25,
+              "min_general_liability_usd": 2000000,
+              "license_buffer_days": 90,
+              "min_years_in_business": 5,
+              "current_ratio_flag": 1.2,
+              "current_ratio_fail": 1.0,
+              "open_litigation_flag": 1
+            }
+          },
+          "findings": [
+            {
+              "id": "LICENSE",
+              "claim": "Contractor licence: valid until 2027-03-15",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "state_license_lookup.pdf",
+                  "locator": "page 1",
+                  "quote": "EC-30291 Active, expires 03/15/2027"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "SAFETY_EMR",
+              "claim": "Safety record (EMR): EMR 0.88 (2025); flag above 1, fail at 1.25",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "EMR 0.88"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "INSURANCE",
+              "claim": "General liability insurance: $3,000,000 cover vs required $2,000,000",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "coi_northgrid.pdf",
+                  "locator": "page 1",
+                  "quote": "GL 3,000,000"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "TENURE",
+              "claim": "Years in business: 9 years (minimum 5)",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 1",
+                  "quote": "Since 2017"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "FINANCIAL",
+              "claim": "Financial strength (current ratio): current ratio 1.4",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "financials_2025.pdf",
+                  "locator": "page 3",
+                  "quote": "Current ratio 1.4"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "LITIGATION",
+              "claim": "Open litigation: 1 open case(s): Supplier payment dispute 2026",
+              "status": "flag",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 4",
+                  "quote": "Open: supplier payment dispute"
+                }
+              ],
+              "data": {}
+            }
+          ],
+          "handoff": {
+            "required": false,
+            "reasons": []
+          },
+          "run": {
+            "latency_ms": 0,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        },
+        "Voltara": {
+          "schema": "foreman.v1",
+          "agent": "vendor_prequal",
+          "status": "needs_human",
+          "confidence": 0.75,
+          "result": {
+            "vendor": "Voltara",
+            "as_of": "2026-12-07",
+            "overall": "flag",
+            "criteria": [
+              {
+                "id": "LICENSE",
+                "criterion": "Contractor licence",
+                "status": "pass",
+                "detail": "valid until 2027-08-31",
+                "source": {
+                  "doc": "state_license_lookup.pdf",
+                  "locator": "page 1",
+                  "quote": "EC-48812 Active, expires 08/31/2027"
+                }
+              },
+              {
+                "id": "SAFETY_EMR",
+                "criterion": "Safety record (EMR)",
+                "status": "flag",
+                "detail": "EMR 1.05 (2025); flag above 1, fail at 1.25",
+                "source": {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "Experience modification rate 1.05"
+                }
+              },
+              {
+                "id": "INSURANCE",
+                "criterion": "General liability insurance",
+                "status": "pass",
+                "detail": "$5,000,000 cover vs required $2,000,000",
+                "source": {
+                  "doc": "coi_voltara.pdf",
+                  "locator": "page 1",
+                  "quote": "General liability each occurrence 5,000,000"
+                }
+              },
+              {
+                "id": "TENURE",
+                "criterion": "Years in business",
+                "status": "pass",
+                "detail": "21 years (minimum 5)",
+                "source": {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 2",
+                  "quote": "Founded 2005"
+                }
+              },
+              {
+                "id": "FINANCIAL",
+                "criterion": "Financial strength (current ratio)",
+                "status": "unknown",
+                "detail": "",
+                "source": null
+              },
+              {
+                "id": "LITIGATION",
+                "criterion": "Open litigation",
+                "status": "pass",
+                "detail": "no open cases",
+                "source": {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 1",
+                  "quote": "No cases found"
+                }
+              }
+            ],
+            "policy": {
+              "emr_flag": 1.0,
+              "emr_fail": 1.25,
+              "min_general_liability_usd": 2000000,
+              "license_buffer_days": 90,
+              "min_years_in_business": 5,
+              "current_ratio_flag": 1.2,
+              "current_ratio_fail": 1.0,
+              "open_litigation_flag": 1
+            }
+          },
+          "findings": [
+            {
+              "id": "LICENSE",
+              "claim": "Contractor licence: valid until 2027-08-31",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "state_license_lookup.pdf",
+                  "locator": "page 1",
+                  "quote": "EC-48812 Active, expires 08/31/2027"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "SAFETY_EMR",
+              "claim": "Safety record (EMR): EMR 1.05 (2025); flag above 1, fail at 1.25",
+              "status": "flag",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "Experience modification rate 1.05"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "INSURANCE",
+              "claim": "General liability insurance: $5,000,000 cover vs required $2,000,000",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "coi_voltara.pdf",
+                  "locator": "page 1",
+                  "quote": "General liability each occurrence 5,000,000"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "TENURE",
+              "claim": "Years in business: 21 years (minimum 5)",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 2",
+                  "quote": "Founded 2005"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "FINANCIAL",
+              "claim": "Financial strength (current ratio): no evidence supplied for Voltara",
+              "status": "unknown",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "dossier:Voltara",
+                  "locator": "dossier",
+                  "quote": "field absent"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "LITIGATION",
+              "claim": "Open litigation: no open cases",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 1",
+                  "quote": "No cases found"
+                }
+              ],
+              "data": {}
+            }
+          ],
+          "handoff": {
+            "required": true,
+            "reasons": [
+              "Voltara: no evidence for Financial strength (current ratio)"
+            ]
+          },
+          "run": {
+            "latency_ms": 0,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        }
+      }
+    },
+    "compliance": {
+      "status": "done",
+      "input_hash": "d61fc3c2d64421c1",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "Calder": {
+          "schema": "foreman.v1",
+          "agent": "spec_compliance",
+          "status": "ok",
+          "confidence": 0.95,
+          "result": {
+            "vendor": "Calder",
+            "verdict": "review_exceptions",
+            "counts": {
+              "comply": 11,
+              "deviate": 0,
+              "missing": 0,
+              "unclear": 0
+            },
+            "requirements": [
+              {
+                "req_id": "REQ-01",
+                "requirement": "System voltage",
+                "spec_value": "480 V",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 480 V equals required 480 V",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 7",
+                    "quote": "A. System voltage: 480 V"
+                  },
+                  {
+                    "doc": "submittals/Calder.txt",
+                    "locator": "line 3",
+                    "quote": "System voltage: 480 V"
+                  }
+                ],
+                "submittal_value": "480 V",
+                "matched_label": "System voltage"
+              },
+              {
+                "req_id": "REQ-02",
+                "requirement": "Main bus ampacity",
+                "spec_value": "minimum 3000 A",
+                "status": "comply",
+                "confidence": 0.91,
+                "explanation": "submittal 3200 A meets minimum 3000 A",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 8",
+                    "quote": "B. Main bus ampacity: minimum 3000 A"
+                  },
+                  {
+                    "doc": "submittals/Calder.txt",
+                    "locator": "line 4",
+                    "quote": "Bus ampacity: 3200 A"
+                  }
+                ],
+                "submittal_value": "3200 A",
+                "matched_label": "Bus ampacity"
+              },
+              {
+                "req_id": "REQ-03",
+                "requirement": "Short-circuit withstand rating",
+                "spec_value": "minimum 65 kA",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 65 kA meets minimum 65 kA",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 9",
+                    "quote": "C. Short-circuit withstand rating: minimum 65 kA"
+                  },
+                  {
+                    "doc": "submittals/Calder.txt",
+                    "locator": "line 5",
+                    "quote": "SCCR: 65 kA"
+                  }
+                ],
+                "submittal_value": "65 kA",
+                "matched_label": "SCCR"
+              },
+              {
+                "req_id": "REQ-04",
+                "requirement": "Frequency",
+                "spec_value": "60 Hz",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 60 Hz equals required 60 Hz",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 10",
+                    "quote": "D. Frequency: 60 Hz"
+                  },
+                  {
+                    "doc": "submittals/Calder.txt",
+                    "locator": "line 6",
+                    "quote": "Frequency: 60 Hz"
+                  }
+                ],
+                "submittal_value": "60 Hz",
+                "matched_label": "Frequency"
+              },
+              {
+                "req_id": "REQ-05",
+                "requirement": "Enclosure type",
+                "spec_value": "NEMA 3R",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'NEMA 3R', which satisfies 'NEMA 3R'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 12",
+                    "quote": "A. Enclosure type: NEMA 3R"
+                  },
+                  {
+                    "doc": "submittals/Calder.txt",
+                    "locator": "line 7",
+                    "quote": "Enclosure type: NEMA 3R"
+                  }
+                ],
+                "submittal_value": "NEMA 3R",
+                "matched_label": "Enclosure type"
+              },
+              {
+                "req_id": "REQ-06",
+                "requirement": "Bus material",
+                "spec_value": "tin-plated copper",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'tin-plated copper', which satisfies 'tin-plated copper'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 13",
+                    "quote": "B. Bus material: tin-plated copper"
+                  },
+                  {
+                    "doc": "submittals/Calder.txt",
+                    "locator": "line 8",
+                    "quote": "Bus material: tin-plated copper"
+                  }
+                ],
+                "submittal_value": "tin-plated copper",
+                "matched_label": "Bus material"
+              },
+              {
+                "req_id": "REQ-07",
+                "requirement": "Listing",
+                "spec_value": "UL 891",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'UL 891', which satisfies 'UL 891'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 14",
+                    "quote": "C. Listing: UL 891"
+                  },
+                  {
+                    "doc": "submittals/Calder.txt",
+                    "locator": "line 9",
+                    "quote": "Certification: UL 891"
+                  }
+                ],
+                "submittal_value": "UL 891",
+                "matched_label": "Certification"
+              },
+              {
+                "req_id": "REQ-08",
+                "requirement": "Revenue metering",
+                "spec_value": "ANSI C12.20 Class 0.2",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'ANSI C12.20 Class 0.2', which satisfies 'ANSI C12.20 Class 0.2'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 15",
+                    "quote": "D. Revenue metering: ANSI C12.20 Class 0.2"
+                  },
+                  {
+                    "doc": "submittals/Calder.txt",
+                    "locator": "line 10",
+                    "quote": "Revenue metering: ANSI C12.20 Class 0.2"
+                  }
+                ],
+                "submittal_value": "ANSI C12.20 Class 0.2",
+                "matched_label": "Revenue metering"
+              },
+              {
+                "req_id": "REQ-09",
+                "requirement": "Communications",
+                "spec_value": "Modbus TCP",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'Modbus TCP', which satisfies 'Modbus TCP'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 16",
+                    "quote": "E. Communications: Modbus TCP"
+                  },
+                  {
+                    "doc": "submittals/Calder.txt",
+                    "locator": "line 11",
+                    "quote": "Communications: Modbus TCP"
+                  }
+                ],
+                "submittal_value": "Modbus TCP",
+                "matched_label": "Communications"
+              },
+              {
+                "req_id": "REQ-10",
+                "requirement": "Delivery time",
+                "spec_value": "not more than 40 weeks",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 34 weeks is within maximum 40 weeks",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 18",
+                    "quote": "A. Delivery time: not more than 40 weeks"
+                  },
+                  {
+                    "doc": "submittals/Calder.txt",
+                    "locator": "line 12",
+                    "quote": "Lead time: 34 weeks"
+                  }
+                ],
+                "submittal_value": "34 weeks",
+                "matched_label": "Lead time"
+              },
+              {
+                "req_id": "REQ-11",
+                "requirement": "Warranty",
+                "spec_value": "minimum 24 months",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 24 months meets minimum 24 months",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 19",
+                    "quote": "B. Warranty: minimum 24 months"
+                  },
+                  {
+                    "doc": "submittals/Calder.txt",
+                    "locator": "line 13",
+                    "quote": "Warranty: 24 months"
+                  }
+                ],
+                "submittal_value": "24 months",
+                "matched_label": "Warranty"
+              }
+            ],
+            "declared_exceptions": [
+              {
+                "label": "Exception",
+                "value": "Factory witness test is at the vendor's schedule, buyer notice 10 days",
+                "line": 14
+              }
+            ],
+            "documents": {
+              "spec": "spec_26_13_00.txt",
+              "submittal": "submittals/Calder.txt"
+            }
+          },
+          "findings": [
+            {
+              "id": "REQ-01",
+              "claim": "System voltage: comply, submittal 480 V equals required 480 V",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 7",
+                  "quote": "A. System voltage: 480 V"
+                },
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 3",
+                  "quote": "System voltage: 480 V"
+                }
+              ],
+              "data": {
+                "spec_value": "480 V",
+                "submittal_value": "480 V"
+              }
+            },
+            {
+              "id": "REQ-02",
+              "claim": "Main bus ampacity: comply, submittal 3200 A meets minimum 3000 A",
+              "status": "comply",
+              "confidence": 0.91,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 8",
+                  "quote": "B. Main bus ampacity: minimum 3000 A"
+                },
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 4",
+                  "quote": "Bus ampacity: 3200 A"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 3000 A",
+                "submittal_value": "3200 A"
+              }
+            },
+            {
+              "id": "REQ-03",
+              "claim": "Short-circuit withstand rating: comply, submittal 65 kA meets minimum 65 kA",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 9",
+                  "quote": "C. Short-circuit withstand rating: minimum 65 kA"
+                },
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 5",
+                  "quote": "SCCR: 65 kA"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 65 kA",
+                "submittal_value": "65 kA"
+              }
+            },
+            {
+              "id": "REQ-04",
+              "claim": "Frequency: comply, submittal 60 Hz equals required 60 Hz",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 10",
+                  "quote": "D. Frequency: 60 Hz"
+                },
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 6",
+                  "quote": "Frequency: 60 Hz"
+                }
+              ],
+              "data": {
+                "spec_value": "60 Hz",
+                "submittal_value": "60 Hz"
+              }
+            },
+            {
+              "id": "REQ-05",
+              "claim": "Enclosure type: comply, submittal states 'NEMA 3R', which satisfies 'NEMA 3R'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 12",
+                  "quote": "A. Enclosure type: NEMA 3R"
+                },
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 7",
+                  "quote": "Enclosure type: NEMA 3R"
+                }
+              ],
+              "data": {
+                "spec_value": "NEMA 3R",
+                "submittal_value": "NEMA 3R"
+              }
+            },
+            {
+              "id": "REQ-06",
+              "claim": "Bus material: comply, submittal states 'tin-plated copper', which satisfies 'tin-plated copper'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 13",
+                  "quote": "B. Bus material: tin-plated copper"
+                },
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 8",
+                  "quote": "Bus material: tin-plated copper"
+                }
+              ],
+              "data": {
+                "spec_value": "tin-plated copper",
+                "submittal_value": "tin-plated copper"
+              }
+            },
+            {
+              "id": "REQ-07",
+              "claim": "Listing: comply, submittal states 'UL 891', which satisfies 'UL 891'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 14",
+                  "quote": "C. Listing: UL 891"
+                },
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 9",
+                  "quote": "Certification: UL 891"
+                }
+              ],
+              "data": {
+                "spec_value": "UL 891",
+                "submittal_value": "UL 891"
+              }
+            },
+            {
+              "id": "REQ-08",
+              "claim": "Revenue metering: comply, submittal states 'ANSI C12.20 Class 0.2', which satisfies 'ANSI C12.20 Class 0.2'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 15",
+                  "quote": "D. Revenue metering: ANSI C12.20 Class 0.2"
+                },
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 10",
+                  "quote": "Revenue metering: ANSI C12.20 Class 0.2"
+                }
+              ],
+              "data": {
+                "spec_value": "ANSI C12.20 Class 0.2",
+                "submittal_value": "ANSI C12.20 Class 0.2"
+              }
+            },
+            {
+              "id": "REQ-09",
+              "claim": "Communications: comply, submittal states 'Modbus TCP', which satisfies 'Modbus TCP'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 16",
+                  "quote": "E. Communications: Modbus TCP"
+                },
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 11",
+                  "quote": "Communications: Modbus TCP"
+                }
+              ],
+              "data": {
+                "spec_value": "Modbus TCP",
+                "submittal_value": "Modbus TCP"
+              }
+            },
+            {
+              "id": "REQ-10",
+              "claim": "Delivery time: comply, submittal 34 weeks is within maximum 40 weeks",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 18",
+                  "quote": "A. Delivery time: not more than 40 weeks"
+                },
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 12",
+                  "quote": "Lead time: 34 weeks"
+                }
+              ],
+              "data": {
+                "spec_value": "not more than 40 weeks",
+                "submittal_value": "34 weeks"
+              }
+            },
+            {
+              "id": "REQ-11",
+              "claim": "Warranty: comply, submittal 24 months meets minimum 24 months",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 19",
+                  "quote": "B. Warranty: minimum 24 months"
+                },
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 13",
+                  "quote": "Warranty: 24 months"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 24 months",
+                "submittal_value": "24 months"
+              }
+            },
+            {
+              "id": "EXC-01",
+              "claim": "Supplier-declared exception: Factory witness test is at the vendor's schedule, buyer notice 10 days",
+              "status": "deviate",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "submittals/Calder.txt",
+                  "locator": "line 14",
+                  "quote": "Exception: Factory witness test is at the vendor's schedule, buyer notice 10 days"
+                }
+              ],
+              "data": {
+                "declared_by_supplier": true
+              }
+            }
+          ],
+          "handoff": {
+            "required": false,
+            "reasons": []
+          },
+          "run": {
+            "latency_ms": 4,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        },
+        "Northgrid": {
+          "schema": "foreman.v1",
+          "agent": "spec_compliance",
+          "status": "ok",
+          "confidence": 0.95,
+          "result": {
+            "vendor": "Northgrid",
+            "verdict": "reject_or_resubmit",
+            "counts": {
+              "comply": 7,
+              "deviate": 4,
+              "missing": 0,
+              "unclear": 0
+            },
+            "requirements": [
+              {
+                "req_id": "REQ-01",
+                "requirement": "System voltage",
+                "spec_value": "480 V",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 480 V equals required 480 V",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 7",
+                    "quote": "A. System voltage: 480 V"
+                  },
+                  {
+                    "doc": "submittals/Northgrid.txt",
+                    "locator": "line 3",
+                    "quote": "System voltage: 480 V"
+                  }
+                ],
+                "submittal_value": "480 V",
+                "matched_label": "System voltage"
+              },
+              {
+                "req_id": "REQ-02",
+                "requirement": "Main bus ampacity",
+                "spec_value": "minimum 3000 A",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 3000 A meets minimum 3000 A",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 8",
+                    "quote": "B. Main bus ampacity: minimum 3000 A"
+                  },
+                  {
+                    "doc": "submittals/Northgrid.txt",
+                    "locator": "line 4",
+                    "quote": "Main bus rating: 3000 A"
+                  }
+                ],
+                "submittal_value": "3000 A",
+                "matched_label": "Main bus rating"
+              },
+              {
+                "req_id": "REQ-03",
+                "requirement": "Short-circuit withstand rating",
+                "spec_value": "minimum 65 kA",
+                "status": "deviate",
+                "confidence": 0.95,
+                "explanation": "submittal 50 kA is below minimum 65 kA",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 9",
+                    "quote": "C. Short-circuit withstand rating: minimum 65 kA"
+                  },
+                  {
+                    "doc": "submittals/Northgrid.txt",
+                    "locator": "line 5",
+                    "quote": "Short-circuit rating: 50 kA at 480 V"
+                  }
+                ],
+                "submittal_value": "50 kA at 480 V",
+                "matched_label": "Short-circuit rating"
+              },
+              {
+                "req_id": "REQ-04",
+                "requirement": "Frequency",
+                "spec_value": "60 Hz",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 60 Hz equals required 60 Hz",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 10",
+                    "quote": "D. Frequency: 60 Hz"
+                  },
+                  {
+                    "doc": "submittals/Northgrid.txt",
+                    "locator": "line 6",
+                    "quote": "Frequency: 60 Hz"
+                  }
+                ],
+                "submittal_value": "60 Hz",
+                "matched_label": "Frequency"
+              },
+              {
+                "req_id": "REQ-05",
+                "requirement": "Enclosure type",
+                "spec_value": "NEMA 3R",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'NEMA 3R', which satisfies 'NEMA 3R'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 12",
+                    "quote": "A. Enclosure type: NEMA 3R"
+                  },
+                  {
+                    "doc": "submittals/Northgrid.txt",
+                    "locator": "line 7",
+                    "quote": "Enclosure type: NEMA 3R"
+                  }
+                ],
+                "submittal_value": "NEMA 3R",
+                "matched_label": "Enclosure type"
+              },
+              {
+                "req_id": "REQ-06",
+                "requirement": "Bus material",
+                "spec_value": "tin-plated copper",
+                "status": "deviate",
+                "confidence": 0.95,
+                "explanation": "submittal states 'Aluminum', spec requires 'tin-plated copper'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 13",
+                    "quote": "B. Bus material: tin-plated copper"
+                  },
+                  {
+                    "doc": "submittals/Northgrid.txt",
+                    "locator": "line 8",
+                    "quote": "Bus material: Aluminum"
+                  }
+                ],
+                "submittal_value": "Aluminum",
+                "matched_label": "Bus material"
+              },
+              {
+                "req_id": "REQ-07",
+                "requirement": "Listing",
+                "spec_value": "UL 891",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'UL 891', which satisfies 'UL 891'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 14",
+                    "quote": "C. Listing: UL 891"
+                  },
+                  {
+                    "doc": "submittals/Northgrid.txt",
+                    "locator": "line 9",
+                    "quote": "Standards: UL 891"
+                  }
+                ],
+                "submittal_value": "UL 891",
+                "matched_label": "Standards"
+              },
+              {
+                "req_id": "REQ-08",
+                "requirement": "Revenue metering",
+                "spec_value": "ANSI C12.20 Class 0.2",
+                "status": "deviate",
+                "confidence": 0.95,
+                "explanation": "submittal states 'ANSI C12.20 Class 0.5', which conflicts with required 'ANSI C12.20 Class 0.2'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 15",
+                    "quote": "D. Revenue metering: ANSI C12.20 Class 0.2"
+                  },
+                  {
+                    "doc": "submittals/Northgrid.txt",
+                    "locator": "line 10",
+                    "quote": "Revenue metering: ANSI C12.20 Class 0.5"
+                  }
+                ],
+                "submittal_value": "ANSI C12.20 Class 0.5",
+                "matched_label": "Revenue metering"
+              },
+              {
+                "req_id": "REQ-09",
+                "requirement": "Communications",
+                "spec_value": "Modbus TCP",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'Modbus TCP', which satisfies 'Modbus TCP'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 16",
+                    "quote": "E. Communications: Modbus TCP"
+                  },
+                  {
+                    "doc": "submittals/Northgrid.txt",
+                    "locator": "line 11",
+                    "quote": "Communications: Modbus TCP"
+                  }
+                ],
+                "submittal_value": "Modbus TCP",
+                "matched_label": "Communications"
+              },
+              {
+                "req_id": "REQ-10",
+                "requirement": "Delivery time",
+                "spec_value": "not more than 40 weeks",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 36 weeks is within maximum 40 weeks",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 18",
+                    "quote": "A. Delivery time: not more than 40 weeks"
+                  },
+                  {
+                    "doc": "submittals/Northgrid.txt",
+                    "locator": "line 12",
+                    "quote": "Delivery: 36 weeks"
+                  }
+                ],
+                "submittal_value": "36 weeks",
+                "matched_label": "Delivery"
+              },
+              {
+                "req_id": "REQ-11",
+                "requirement": "Warranty",
+                "spec_value": "minimum 24 months",
+                "status": "deviate",
+                "confidence": 0.95,
+                "explanation": "submittal 12 months is below minimum 24 months",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 19",
+                    "quote": "B. Warranty: minimum 24 months"
+                  },
+                  {
+                    "doc": "submittals/Northgrid.txt",
+                    "locator": "line 13",
+                    "quote": "Warranty: 12 months"
+                  }
+                ],
+                "submittal_value": "12 months",
+                "matched_label": "Warranty"
+              }
+            ],
+            "declared_exceptions": [],
+            "documents": {
+              "spec": "spec_26_13_00.txt",
+              "submittal": "submittals/Northgrid.txt"
+            }
+          },
+          "findings": [
+            {
+              "id": "REQ-01",
+              "claim": "System voltage: comply, submittal 480 V equals required 480 V",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 7",
+                  "quote": "A. System voltage: 480 V"
+                },
+                {
+                  "doc": "submittals/Northgrid.txt",
+                  "locator": "line 3",
+                  "quote": "System voltage: 480 V"
+                }
+              ],
+              "data": {
+                "spec_value": "480 V",
+                "submittal_value": "480 V"
+              }
+            },
+            {
+              "id": "REQ-02",
+              "claim": "Main bus ampacity: comply, submittal 3000 A meets minimum 3000 A",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 8",
+                  "quote": "B. Main bus ampacity: minimum 3000 A"
+                },
+                {
+                  "doc": "submittals/Northgrid.txt",
+                  "locator": "line 4",
+                  "quote": "Main bus rating: 3000 A"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 3000 A",
+                "submittal_value": "3000 A"
+              }
+            },
+            {
+              "id": "REQ-03",
+              "claim": "Short-circuit withstand rating: deviate, submittal 50 kA is below minimum 65 kA",
+              "status": "deviate",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 9",
+                  "quote": "C. Short-circuit withstand rating: minimum 65 kA"
+                },
+                {
+                  "doc": "submittals/Northgrid.txt",
+                  "locator": "line 5",
+                  "quote": "Short-circuit rating: 50 kA at 480 V"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 65 kA",
+                "submittal_value": "50 kA at 480 V"
+              }
+            },
+            {
+              "id": "REQ-04",
+              "claim": "Frequency: comply, submittal 60 Hz equals required 60 Hz",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 10",
+                  "quote": "D. Frequency: 60 Hz"
+                },
+                {
+                  "doc": "submittals/Northgrid.txt",
+                  "locator": "line 6",
+                  "quote": "Frequency: 60 Hz"
+                }
+              ],
+              "data": {
+                "spec_value": "60 Hz",
+                "submittal_value": "60 Hz"
+              }
+            },
+            {
+              "id": "REQ-05",
+              "claim": "Enclosure type: comply, submittal states 'NEMA 3R', which satisfies 'NEMA 3R'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 12",
+                  "quote": "A. Enclosure type: NEMA 3R"
+                },
+                {
+                  "doc": "submittals/Northgrid.txt",
+                  "locator": "line 7",
+                  "quote": "Enclosure type: NEMA 3R"
+                }
+              ],
+              "data": {
+                "spec_value": "NEMA 3R",
+                "submittal_value": "NEMA 3R"
+              }
+            },
+            {
+              "id": "REQ-06",
+              "claim": "Bus material: deviate, submittal states 'Aluminum', spec requires 'tin-plated copper'",
+              "status": "deviate",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 13",
+                  "quote": "B. Bus material: tin-plated copper"
+                },
+                {
+                  "doc": "submittals/Northgrid.txt",
+                  "locator": "line 8",
+                  "quote": "Bus material: Aluminum"
+                }
+              ],
+              "data": {
+                "spec_value": "tin-plated copper",
+                "submittal_value": "Aluminum"
+              }
+            },
+            {
+              "id": "REQ-07",
+              "claim": "Listing: comply, submittal states 'UL 891', which satisfies 'UL 891'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 14",
+                  "quote": "C. Listing: UL 891"
+                },
+                {
+                  "doc": "submittals/Northgrid.txt",
+                  "locator": "line 9",
+                  "quote": "Standards: UL 891"
+                }
+              ],
+              "data": {
+                "spec_value": "UL 891",
+                "submittal_value": "UL 891"
+              }
+            },
+            {
+              "id": "REQ-08",
+              "claim": "Revenue metering: deviate, submittal states 'ANSI C12.20 Class 0.5', which conflicts with required 'ANSI C12.20 Class 0.2'",
+              "status": "deviate",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 15",
+                  "quote": "D. Revenue metering: ANSI C12.20 Class 0.2"
+                },
+                {
+                  "doc": "submittals/Northgrid.txt",
+                  "locator": "line 10",
+                  "quote": "Revenue metering: ANSI C12.20 Class 0.5"
+                }
+              ],
+              "data": {
+                "spec_value": "ANSI C12.20 Class 0.2",
+                "submittal_value": "ANSI C12.20 Class 0.5"
+              }
+            },
+            {
+              "id": "REQ-09",
+              "claim": "Communications: comply, submittal states 'Modbus TCP', which satisfies 'Modbus TCP'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 16",
+                  "quote": "E. Communications: Modbus TCP"
+                },
+                {
+                  "doc": "submittals/Northgrid.txt",
+                  "locator": "line 11",
+                  "quote": "Communications: Modbus TCP"
+                }
+              ],
+              "data": {
+                "spec_value": "Modbus TCP",
+                "submittal_value": "Modbus TCP"
+              }
+            },
+            {
+              "id": "REQ-10",
+              "claim": "Delivery time: comply, submittal 36 weeks is within maximum 40 weeks",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 18",
+                  "quote": "A. Delivery time: not more than 40 weeks"
+                },
+                {
+                  "doc": "submittals/Northgrid.txt",
+                  "locator": "line 12",
+                  "quote": "Delivery: 36 weeks"
+                }
+              ],
+              "data": {
+                "spec_value": "not more than 40 weeks",
+                "submittal_value": "36 weeks"
+              }
+            },
+            {
+              "id": "REQ-11",
+              "claim": "Warranty: deviate, submittal 12 months is below minimum 24 months",
+              "status": "deviate",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 19",
+                  "quote": "B. Warranty: minimum 24 months"
+                },
+                {
+                  "doc": "submittals/Northgrid.txt",
+                  "locator": "line 13",
+                  "quote": "Warranty: 12 months"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 24 months",
+                "submittal_value": "12 months"
+              }
+            }
+          ],
+          "handoff": {
+            "required": false,
+            "reasons": []
+          },
+          "run": {
+            "latency_ms": 2,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        },
+        "Voltara": {
+          "schema": "foreman.v1",
+          "agent": "spec_compliance",
+          "status": "needs_human",
+          "confidence": 0.93,
+          "result": {
+            "vendor": "Voltara",
+            "verdict": "incomplete",
+            "counts": {
+              "comply": 10,
+              "deviate": 0,
+              "missing": 1,
+              "unclear": 0
+            },
+            "requirements": [
+              {
+                "req_id": "REQ-01",
+                "requirement": "System voltage",
+                "spec_value": "480 V",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 480 V equals required 480 V",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 7",
+                    "quote": "A. System voltage: 480 V"
+                  },
+                  {
+                    "doc": "submittals/Voltara.txt",
+                    "locator": "line 3",
+                    "quote": "Rated system voltage: 480 V, 3 phase"
+                  }
+                ],
+                "submittal_value": "480 V, 3 phase",
+                "matched_label": "Rated system voltage"
+              },
+              {
+                "req_id": "REQ-02",
+                "requirement": "Main bus ampacity",
+                "spec_value": "minimum 3000 A",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 3000 A meets minimum 3000 A",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 8",
+                    "quote": "B. Main bus ampacity: minimum 3000 A"
+                  },
+                  {
+                    "doc": "submittals/Voltara.txt",
+                    "locator": "line 4",
+                    "quote": "Rated continuous current (main bus): 3000 A"
+                  }
+                ],
+                "submittal_value": "3000 A",
+                "matched_label": "Rated continuous current (main bus)"
+              },
+              {
+                "req_id": "REQ-03",
+                "requirement": "Short-circuit withstand rating",
+                "spec_value": "minimum 65 kA",
+                "status": "comply",
+                "confidence": 0.91,
+                "explanation": "submittal 65 kA meets minimum 65 kA",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 9",
+                    "quote": "C. Short-circuit withstand rating: minimum 65 kA"
+                  },
+                  {
+                    "doc": "submittals/Voltara.txt",
+                    "locator": "line 5",
+                    "quote": "Short circuit current rating (SCCR): 65 kA"
+                  }
+                ],
+                "submittal_value": "65 kA",
+                "matched_label": "Short circuit current rating (SCCR)"
+              },
+              {
+                "req_id": "REQ-04",
+                "requirement": "Frequency",
+                "spec_value": "60 Hz",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 60 Hz equals required 60 Hz",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 10",
+                    "quote": "D. Frequency: 60 Hz"
+                  },
+                  {
+                    "doc": "submittals/Voltara.txt",
+                    "locator": "line 6",
+                    "quote": "Frequency: 60 Hz"
+                  }
+                ],
+                "submittal_value": "60 Hz",
+                "matched_label": "Frequency"
+              },
+              {
+                "req_id": "REQ-05",
+                "requirement": "Enclosure type",
+                "spec_value": "NEMA 3R",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'NEMA 3R, walk-in aisle option not included', which satisfies 'NEMA 3R'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 12",
+                    "quote": "A. Enclosure type: NEMA 3R"
+                  },
+                  {
+                    "doc": "submittals/Voltara.txt",
+                    "locator": "line 7",
+                    "quote": "Enclosure: NEMA 3R, walk-in aisle option not included"
+                  }
+                ],
+                "submittal_value": "NEMA 3R, walk-in aisle option not included",
+                "matched_label": "Enclosure"
+              },
+              {
+                "req_id": "REQ-06",
+                "requirement": "Bus material",
+                "spec_value": "tin-plated copper",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'Copper, tin plated', which satisfies 'tin-plated copper'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 13",
+                    "quote": "B. Bus material: tin-plated copper"
+                  },
+                  {
+                    "doc": "submittals/Voltara.txt",
+                    "locator": "line 8",
+                    "quote": "Busbar material: Copper, tin plated"
+                  }
+                ],
+                "submittal_value": "Copper, tin plated",
+                "matched_label": "Busbar material"
+              },
+              {
+                "req_id": "REQ-07",
+                "requirement": "Listing",
+                "spec_value": "UL 891",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'UL 891, CSA C22.2', which satisfies 'UL 891'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 14",
+                    "quote": "C. Listing: UL 891"
+                  },
+                  {
+                    "doc": "submittals/Voltara.txt",
+                    "locator": "line 9",
+                    "quote": "Listed to: UL 891, CSA C22.2"
+                  }
+                ],
+                "submittal_value": "UL 891, CSA C22.2",
+                "matched_label": "Listed to"
+              },
+              {
+                "req_id": "REQ-08",
+                "requirement": "Revenue metering",
+                "spec_value": "ANSI C12.20 Class 0.2",
+                "status": "comply",
+                "confidence": 0.91,
+                "explanation": "submittal states 'Revenue grade, ANSI C12.20 Class 0.2', which satisfies 'ANSI C12.20 Class 0.2'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 15",
+                    "quote": "D. Revenue metering: ANSI C12.20 Class 0.2"
+                  },
+                  {
+                    "doc": "submittals/Voltara.txt",
+                    "locator": "line 10",
+                    "quote": "Metering: Revenue grade, ANSI C12.20 Class 0.2"
+                  }
+                ],
+                "submittal_value": "Revenue grade, ANSI C12.20 Class 0.2",
+                "matched_label": "Metering"
+              },
+              {
+                "req_id": "REQ-09",
+                "requirement": "Communications",
+                "spec_value": "Modbus TCP",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'Modbus TCP, Modbus RTU', which satisfies 'Modbus TCP'",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 16",
+                    "quote": "E. Communications: Modbus TCP"
+                  },
+                  {
+                    "doc": "submittals/Voltara.txt",
+                    "locator": "line 11",
+                    "quote": "Communications: Modbus TCP, Modbus RTU"
+                  }
+                ],
+                "submittal_value": "Modbus TCP, Modbus RTU",
+                "matched_label": "Communications"
+              },
+              {
+                "req_id": "REQ-10",
+                "requirement": "Delivery time",
+                "spec_value": "not more than 40 weeks",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 38 weeks is within maximum 40 weeks",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 18",
+                    "quote": "A. Delivery time: not more than 40 weeks"
+                  },
+                  {
+                    "doc": "submittals/Voltara.txt",
+                    "locator": "line 12",
+                    "quote": "Lead time: 38 weeks after release"
+                  }
+                ],
+                "submittal_value": "38 weeks after release",
+                "matched_label": "Lead time"
+              },
+              {
+                "req_id": "REQ-11",
+                "requirement": "Warranty",
+                "spec_value": "minimum 24 months",
+                "status": "missing",
+                "confidence": 0.85,
+                "explanation": "the submittal has no line for this requirement",
+                "sources": [
+                  {
+                    "doc": "spec_26_13_00.txt",
+                    "locator": "line 19",
+                    "quote": "B. Warranty: minimum 24 months"
+                  }
+                ],
+                "submittal_value": null
+              }
+            ],
+            "declared_exceptions": [],
+            "documents": {
+              "spec": "spec_26_13_00.txt",
+              "submittal": "submittals/Voltara.txt"
+            }
+          },
+          "findings": [
+            {
+              "id": "REQ-01",
+              "claim": "System voltage: comply, submittal 480 V equals required 480 V",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 7",
+                  "quote": "A. System voltage: 480 V"
+                },
+                {
+                  "doc": "submittals/Voltara.txt",
+                  "locator": "line 3",
+                  "quote": "Rated system voltage: 480 V, 3 phase"
+                }
+              ],
+              "data": {
+                "spec_value": "480 V",
+                "submittal_value": "480 V, 3 phase"
+              }
+            },
+            {
+              "id": "REQ-02",
+              "claim": "Main bus ampacity: comply, submittal 3000 A meets minimum 3000 A",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 8",
+                  "quote": "B. Main bus ampacity: minimum 3000 A"
+                },
+                {
+                  "doc": "submittals/Voltara.txt",
+                  "locator": "line 4",
+                  "quote": "Rated continuous current (main bus): 3000 A"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 3000 A",
+                "submittal_value": "3000 A"
+              }
+            },
+            {
+              "id": "REQ-03",
+              "claim": "Short-circuit withstand rating: comply, submittal 65 kA meets minimum 65 kA",
+              "status": "comply",
+              "confidence": 0.91,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 9",
+                  "quote": "C. Short-circuit withstand rating: minimum 65 kA"
+                },
+                {
+                  "doc": "submittals/Voltara.txt",
+                  "locator": "line 5",
+                  "quote": "Short circuit current rating (SCCR): 65 kA"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 65 kA",
+                "submittal_value": "65 kA"
+              }
+            },
+            {
+              "id": "REQ-04",
+              "claim": "Frequency: comply, submittal 60 Hz equals required 60 Hz",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 10",
+                  "quote": "D. Frequency: 60 Hz"
+                },
+                {
+                  "doc": "submittals/Voltara.txt",
+                  "locator": "line 6",
+                  "quote": "Frequency: 60 Hz"
+                }
+              ],
+              "data": {
+                "spec_value": "60 Hz",
+                "submittal_value": "60 Hz"
+              }
+            },
+            {
+              "id": "REQ-05",
+              "claim": "Enclosure type: comply, submittal states 'NEMA 3R, walk-in aisle option not included', which satisfies 'NEMA 3R'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 12",
+                  "quote": "A. Enclosure type: NEMA 3R"
+                },
+                {
+                  "doc": "submittals/Voltara.txt",
+                  "locator": "line 7",
+                  "quote": "Enclosure: NEMA 3R, walk-in aisle option not included"
+                }
+              ],
+              "data": {
+                "spec_value": "NEMA 3R",
+                "submittal_value": "NEMA 3R, walk-in aisle option not included"
+              }
+            },
+            {
+              "id": "REQ-06",
+              "claim": "Bus material: comply, submittal states 'Copper, tin plated', which satisfies 'tin-plated copper'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 13",
+                  "quote": "B. Bus material: tin-plated copper"
+                },
+                {
+                  "doc": "submittals/Voltara.txt",
+                  "locator": "line 8",
+                  "quote": "Busbar material: Copper, tin plated"
+                }
+              ],
+              "data": {
+                "spec_value": "tin-plated copper",
+                "submittal_value": "Copper, tin plated"
+              }
+            },
+            {
+              "id": "REQ-07",
+              "claim": "Listing: comply, submittal states 'UL 891, CSA C22.2', which satisfies 'UL 891'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 14",
+                  "quote": "C. Listing: UL 891"
+                },
+                {
+                  "doc": "submittals/Voltara.txt",
+                  "locator": "line 9",
+                  "quote": "Listed to: UL 891, CSA C22.2"
+                }
+              ],
+              "data": {
+                "spec_value": "UL 891",
+                "submittal_value": "UL 891, CSA C22.2"
+              }
+            },
+            {
+              "id": "REQ-08",
+              "claim": "Revenue metering: comply, submittal states 'Revenue grade, ANSI C12.20 Class 0.2', which satisfies 'ANSI C12.20 Class 0.2'",
+              "status": "comply",
+              "confidence": 0.91,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 15",
+                  "quote": "D. Revenue metering: ANSI C12.20 Class 0.2"
+                },
+                {
+                  "doc": "submittals/Voltara.txt",
+                  "locator": "line 10",
+                  "quote": "Metering: Revenue grade, ANSI C12.20 Class 0.2"
+                }
+              ],
+              "data": {
+                "spec_value": "ANSI C12.20 Class 0.2",
+                "submittal_value": "Revenue grade, ANSI C12.20 Class 0.2"
+              }
+            },
+            {
+              "id": "REQ-09",
+              "claim": "Communications: comply, submittal states 'Modbus TCP, Modbus RTU', which satisfies 'Modbus TCP'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 16",
+                  "quote": "E. Communications: Modbus TCP"
+                },
+                {
+                  "doc": "submittals/Voltara.txt",
+                  "locator": "line 11",
+                  "quote": "Communications: Modbus TCP, Modbus RTU"
+                }
+              ],
+              "data": {
+                "spec_value": "Modbus TCP",
+                "submittal_value": "Modbus TCP, Modbus RTU"
+              }
+            },
+            {
+              "id": "REQ-10",
+              "claim": "Delivery time: comply, submittal 38 weeks is within maximum 40 weeks",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 18",
+                  "quote": "A. Delivery time: not more than 40 weeks"
+                },
+                {
+                  "doc": "submittals/Voltara.txt",
+                  "locator": "line 12",
+                  "quote": "Lead time: 38 weeks after release"
+                }
+              ],
+              "data": {
+                "spec_value": "not more than 40 weeks",
+                "submittal_value": "38 weeks after release"
+              }
+            },
+            {
+              "id": "REQ-11",
+              "claim": "Warranty: missing, the submittal has no line for this requirement",
+              "status": "missing",
+              "confidence": 0.85,
+              "sources": [
+                {
+                  "doc": "spec_26_13_00.txt",
+                  "locator": "line 19",
+                  "quote": "B. Warranty: minimum 24 months"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 24 months",
+                "submittal_value": null
+              }
+            }
+          ],
+          "handoff": {
+            "required": true,
+            "reasons": [
+              "1 requirement(s) are missing from the submittal (needs supplier follow-up)"
+            ]
+          },
+          "run": {
+            "latency_ms": 1,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        }
+      }
+    },
+    "leveling": {
+      "status": "done",
+      "input_hash": "e87cb9cc00807121",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "schema": "foreman.v1",
+        "agent": "bid_leveling",
+        "status": "ok",
+        "confidence": 0.75,
+        "result": {
+          "decision_date": "2026-12-07",
+          "need_by": "2027-09-15",
+          "budget": 560000,
+          "recommendation": {
+            "vendor": "Voltara",
+            "leveled_total": 515000.0
+          },
+          "bids": [
+            {
+              "vendor": "Calder",
+              "doc": "bids/Calder.txt",
+              "base_total": 544500.0,
+              "gap_adders": [],
+              "leveled_total": 544500.0,
+              "leveled_low": 544500.0,
+              "leveled_high": 544500.0,
+              "unpriceable": [],
+              "lead_weeks": 34.0,
+              "conditions": [
+                {
+                  "code": "escalation",
+                  "message": "Price can move after award (escalation or surcharge clause)",
+                  "doc": "bids/Calder.txt",
+                  "line": 22,
+                  "quote": "- Prices subject to commodity escalation if release is later than 30 days after award."
+                },
+                {
+                  "code": "liquidated_damages",
+                  "message": "Bidder rejects liquidated damages for late delivery",
+                  "doc": "bids/Calder.txt",
+                  "line": 23,
+                  "quote": "- Calder does not accept liquidated damages for late delivery."
+                },
+                {
+                  "code": "lead_time_conditional",
+                  "message": "Lead time clock starts only after submittal approval, so real delivery is later than the quoted weeks",
+                  "doc": "bids/Calder.txt",
+                  "line": 24,
+                  "quote": "- Lead time starts after approved submittal."
+                }
+              ],
+              "compliance_verdict": "review_exceptions",
+              "prequal_overall": "pass",
+              "disqualifiers": []
+            },
+            {
+              "vendor": "Northgrid",
+              "doc": "bids/Northgrid.txt",
+              "base_total": 477500.0,
+              "gap_adders": [],
+              "leveled_total": 477500.0,
+              "leveled_low": 477500.0,
+              "leveled_high": 477500.0,
+              "unpriceable": [],
+              "lead_weeks": 36.0,
+              "conditions": [
+                {
+                  "code": "validity_expired",
+                  "message": "Bid validity ended 2026-12-02, before the decision date",
+                  "doc": "bids/Northgrid.txt",
+                  "line": 5,
+                  "quote": "Validity: 30 days"
+                }
+              ],
+              "compliance_verdict": "reject_or_resubmit",
+              "prequal_overall": "flag",
+              "disqualifiers": [
+                "submittal deviates from spec",
+                "bid validity expired"
+              ]
+            },
+            {
+              "vendor": "Voltara",
+              "doc": "bids/Voltara.txt",
+              "base_total": 468500.0,
+              "gap_adders": [
+                {
+                  "scope_id": "S4",
+                  "status": "excluded",
+                  "estimate": 22500.0,
+                  "low": 21000.0,
+                  "high": 24000.0,
+                  "basis": "median of 2 other bid price(s) for this item"
+                },
+                {
+                  "scope_id": "S5",
+                  "status": "excluded",
+                  "estimate": 19250.0,
+                  "low": 18500.0,
+                  "high": 20000.0,
+                  "basis": "median of 2 other bid price(s) for this item"
+                },
+                {
+                  "scope_id": "S7",
+                  "status": "not_addressed",
+                  "estimate": 4750.0,
+                  "low": 4000.0,
+                  "high": 5500.0,
+                  "basis": "median of 2 other bid price(s) for this item"
+                }
+              ],
+              "leveled_total": 515000.0,
+              "leveled_low": 512000.0,
+              "leveled_high": 518000.0,
+              "unpriceable": [],
+              "lead_weeks": 38.0,
+              "conditions": [
+                {
+                  "code": "tax_excluded",
+                  "message": "Taxes or duties are not in the price",
+                  "doc": "bids/Voltara.txt",
+                  "line": 20,
+                  "quote": "- Prices held for the validity period. Taxes extra."
+                },
+                {
+                  "code": "freight_excluded",
+                  "message": "Freight is not in the price (FOB / ex-works)",
+                  "doc": "bids/Voltara.txt",
+                  "line": 6,
+                  "quote": "Delivery: 38 weeks FOB factory"
+                }
+              ],
+              "compliance_verdict": "incomplete",
+              "prequal_overall": "flag",
+              "disqualifiers": []
+            }
+          ],
+          "scope_matrix": {
+            "Calder": {
+              "S1": "included",
+              "S2": "included",
+              "S3": "included",
+              "S4": "included",
+              "S5": "included",
+              "S6": "included",
+              "S7": "included"
+            },
+            "Northgrid": {
+              "S1": "included",
+              "S2": "included",
+              "S3": "included",
+              "S4": "included",
+              "S5": "included",
+              "S6": "included",
+              "S7": "included"
+            },
+            "Voltara": {
+              "S1": "included",
+              "S2": "included",
+              "S3": "included",
+              "S4": "excluded",
+              "S5": "excluded",
+              "S6": "included",
+              "S7": "not_addressed"
+            }
+          },
+          "scope": [
+            {
+              "id": "S1",
+              "description": "Main switchboard assembly",
+              "keywords": [
+                "main",
+                "switchboard",
+                "assembly"
+              ]
+            },
+            {
+              "id": "S2",
+              "description": "Metering and monitoring package"
+            },
+            {
+              "id": "S3",
+              "description": "Factory witness testing"
+            },
+            {
+              "id": "S4",
+              "description": "Freight to site"
+            },
+            {
+              "id": "S5",
+              "description": "Site commissioning"
+            },
+            {
+              "id": "S6",
+              "description": "Spare parts kit"
+            },
+            {
+              "id": "S7",
+              "description": "Operator training"
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "COND-CAL-escalation",
+            "claim": "Calder: Price can move after award (escalation or surcharge clause)",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Calder.txt",
+                "locator": "line 22",
+                "quote": "- Prices subject to commodity escalation if release is later than 30 days after award."
+              }
+            ],
+            "data": {
+              "vendor": "Calder",
+              "code": "escalation"
+            }
+          },
+          {
+            "id": "COND-CAL-liquidated_damages",
+            "claim": "Calder: Bidder rejects liquidated damages for late delivery",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Calder.txt",
+                "locator": "line 23",
+                "quote": "- Calder does not accept liquidated damages for late delivery."
+              }
+            ],
+            "data": {
+              "vendor": "Calder",
+              "code": "liquidated_damages"
+            }
+          },
+          {
+            "id": "COND-CAL-lead_time_conditional",
+            "claim": "Calder: Lead time clock starts only after submittal approval, so real delivery is later than the quoted weeks",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Calder.txt",
+                "locator": "line 24",
+                "quote": "- Lead time starts after approved submittal."
+              }
+            ],
+            "data": {
+              "vendor": "Calder",
+              "code": "lead_time_conditional"
+            }
+          },
+          {
+            "id": "COND-NOR-validity_expired",
+            "claim": "Northgrid: Bid validity ended 2026-12-02, before the decision date",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Northgrid.txt",
+                "locator": "line 5",
+                "quote": "Validity: 30 days"
+              }
+            ],
+            "data": {
+              "vendor": "Northgrid",
+              "code": "validity_expired"
+            }
+          },
+          {
+            "id": "GAP-VOL-S4",
+            "claim": "Voltara excludes freight to site (S4)",
+            "status": "gap",
+            "confidence": 0.9,
+            "sources": [
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "line 6",
+                "quote": "Delivery: 38 weeks FOB factory"
+              }
+            ],
+            "data": {
+              "vendor": "Voltara",
+              "scope_id": "S4",
+              "kind": "excluded"
+            }
+          },
+          {
+            "id": "GAP-VOL-S5",
+            "claim": "Voltara excludes site commissioning (S5)",
+            "status": "gap",
+            "confidence": 0.9,
+            "sources": [
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "line 16",
+                "quote": "- Field testing and commissioning by others"
+              }
+            ],
+            "data": {
+              "vendor": "Voltara",
+              "scope_id": "S5",
+              "kind": "excluded"
+            }
+          },
+          {
+            "id": "GAP-VOL-S7",
+            "claim": "Voltara does not address operator training (S7): hidden gap",
+            "status": "gap",
+            "confidence": 0.75,
+            "sources": [
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "whole document",
+                "quote": "no line addresses this scope item"
+              }
+            ],
+            "data": {
+              "vendor": "Voltara",
+              "scope_id": "S7",
+              "kind": "not_addressed"
+            }
+          },
+          {
+            "id": "COND-VOL-tax_excluded",
+            "claim": "Voltara: Taxes or duties are not in the price",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "line 20",
+                "quote": "- Prices held for the validity period. Taxes extra."
+              }
+            ],
+            "data": {
+              "vendor": "Voltara",
+              "code": "tax_excluded"
+            }
+          },
+          {
+            "id": "COND-VOL-freight_excluded",
+            "claim": "Voltara: Freight is not in the price (FOB / ex-works)",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "line 6",
+                "quote": "Delivery: 38 weeks FOB factory"
+              }
+            ],
+            "data": {
+              "vendor": "Voltara",
+              "code": "freight_excluded"
+            }
+          },
+          {
+            "id": "AWARD",
+            "claim": "Recommend Voltara: lowest leveled price 515,000; 29,500 below the next eligible bid (Calder); submittal verdict: incomplete; pre-qualification: flag",
+            "status": "recommendation",
+            "confidence": 0.75,
+            "sources": [
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "line 10",
+                "quote": "- Main switchboard assembly, 480 V, 3000 A, 65 kA | 1 | $412,000"
+              },
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "line 11",
+                "quote": "- Metering and monitoring package | 1 | $38,000"
+              },
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "line 12",
+                "quote": "- Factory witness testing | 1 | $12,000"
+              }
+            ],
+            "data": {
+              "vendor": "Voltara"
+            }
+          }
+        ],
+        "handoff": {
+          "required": false,
+          "reasons": []
+        },
+        "run": {
+          "latency_ms": 4,
+          "models": [],
+          "cost_usd": 0.0
+        }
+      }
+    },
+    "lead_time": {
+      "status": "done",
+      "input_hash": "214fce98ac7395b0",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "schema": "foreman.v1",
+        "agent": "lead_time",
+        "status": "ok",
+        "confidence": 0.68,
+        "result": {
+          "category": "switchboard",
+          "as_of": "2026-12-07",
+          "n_records": 36,
+          "vendor": "Voltara",
+          "prediction": {
+            "basis": "vendor Voltara (10 orders)",
+            "days": {
+              "p10": 234,
+              "p50": 271,
+              "p90": 313
+            },
+            "weeks": {
+              "p10": 33.4,
+              "p50": 38.7,
+              "p90": 44.7
+            },
+            "delivery_dates": {
+              "p10": "2027-07-29",
+              "p50": "2027-09-04",
+              "p90": "2027-10-16"
+            },
+            "order_date": "2026-12-07"
+          },
+          "drivers": [
+            {
+              "driver": "recent_trend",
+              "effect_weeks": 4.0,
+              "text": "orders delivered in the last 12 months took 39 weeks (median) vs 35 weeks before"
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "LT-RANGE",
+            "claim": "switchboard: typically 38.7 weeks (p10 33.4, p90 44.7) based on vendor Voltara (10 orders)",
+            "status": "estimate",
+            "confidence": 0.68,
+            "sources": [
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 51",
+                "quote": "switchboard,Voltara,2025-08-31,2026-07-08"
+              },
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 57",
+                "quote": "switchboard,Voltara,2025-10-22,2026-07-14"
+              },
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 71",
+                "quote": "switchboard,Voltara,2026-07-17,2027-05-26"
+              }
+            ],
+            "data": {
+              "n": 10
+            }
+          },
+          {
+            "id": "LT-TREND",
+            "claim": "Lead times are lengthening by about 4 weeks versus older orders",
+            "status": "driver",
+            "confidence": 0.7,
+            "sources": [
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 41",
+                "quote": "switchboard,Voltara,2025-03-15,2025-12-11"
+              },
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 44",
+                "quote": "switchboard,Calder,2025-04-10,2025-12-10"
+              }
+            ],
+            "data": {}
+          }
+        ],
+        "handoff": {
+          "required": false,
+          "reasons": []
+        },
+        "run": {
+          "latency_ms": 1,
+          "models": [],
+          "cost_usd": 0.0
+        }
+      }
+    },
+    "risk": {
+      "status": "done",
+      "input_hash": "8179de0d3e37fadc",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "schema": "foreman.v1",
+        "agent": "delivery_risk",
+        "status": "needs_human",
+        "confidence": 0.7,
+        "result": {
+          "as_of": "2026-12-07",
+          "ranked": [
+            {
+              "po_id": "PO-1001",
+              "item": "2500 kVA padmount transformer T1",
+              "vendor": "Helio Transformers",
+              "task": "Set transformer T1",
+              "need_on_site": "2027-06-01",
+              "promised": "2027-06-10",
+              "expected_arrival_p50": "2027-07-16",
+              "expected_arrival_p90": "2027-07-27",
+              "float_days_at_p90": -56,
+              "probability_late": 1.0,
+              "tier": "high",
+              "basis": "Helio Transformers own history (14 deliveries)",
+              "stale_days": 80,
+              "actions": [
+                "Ask vendor for a written ship date this week and price an expedite",
+                "Check if the install task can be resequenced or an alternate source exists",
+                "No vendor update for 80 days: request status"
+              ],
+              "score": 1.2
+            },
+            {
+              "po_id": "PO-1002",
+              "item": "2500 kVA padmount transformer T2",
+              "vendor": "Helio Transformers",
+              "task": "Set transformer T2",
+              "need_on_site": "2027-06-20",
+              "promised": "2027-07-01",
+              "expected_arrival_p50": "2027-08-06",
+              "expected_arrival_p90": "2027-08-17",
+              "float_days_at_p90": -58,
+              "probability_late": 1.0,
+              "tier": "high",
+              "basis": "Helio Transformers own history (14 deliveries)",
+              "stale_days": null,
+              "actions": [
+                "Ask vendor for a written ship date this week and price an expedite",
+                "Check if the install task can be resequenced or an alternate source exists"
+              ],
+              "score": 1.1
+            },
+            {
+              "po_id": "PO-NEW",
+              "item": "switchboard package (pending award)",
+              "vendor": "Voltara",
+              "task": "switchboard package (pending award)",
+              "need_on_site": "2027-09-15",
+              "promised": "2027-08-30",
+              "expected_arrival_p50": "2027-09-29",
+              "expected_arrival_p90": "2027-10-13",
+              "float_days_at_p90": -28,
+              "probability_late": 0.75,
+              "tier": "high",
+              "basis": "Voltara own history (12 deliveries)",
+              "stale_days": null,
+              "actions": [
+                "Ask vendor for a written ship date this week and price an expedite",
+                "Check if the install task can be resequenced or an alternate source exists"
+              ],
+              "score": 0.85
+            },
+            {
+              "po_id": "PO-1004",
+              "item": "1200 kW UPS module set",
+              "vendor": "Sentinel UPS",
+              "task": "Install UPS room equipment",
+              "need_on_site": "2027-07-30",
+              "promised": "2027-07-15",
+              "expected_arrival_p50": "2027-07-28",
+              "expected_arrival_p90": "2027-08-18",
+              "float_days_at_p90": -19,
+              "probability_late": 0.45,
+              "tier": "high",
+              "basis": "all-vendor history (67 deliveries): Sentinel UPS has only 3",
+              "stale_days": null,
+              "actions": [
+                "Ask vendor for a written ship date this week and price an expedite",
+                "Check if the install task can be resequenced or an alternate source exists"
+              ],
+              "score": 0.548
+            },
+            {
+              "po_id": "PO-1003",
+              "item": "2 MW diesel generator G1",
+              "vendor": "Ironwood Generators",
+              "task": "Set generator G1",
+              "need_on_site": "2027-06-15",
+              "promised": "2027-05-20",
+              "expected_arrival_p50": "2027-06-07",
+              "expected_arrival_p90": "2027-06-18",
+              "float_days_at_p90": -3,
+              "probability_late": 0.18,
+              "tier": "low",
+              "basis": "Ironwood Generators own history (11 deliveries)",
+              "stale_days": 38,
+              "actions": [
+                "No vendor update for 38 days: request status"
+              ],
+              "score": 0.382
+            },
+            {
+              "po_id": "PO-1005",
+              "item": "Air-cooled chiller CH-1",
+              "vendor": "Polar Chill",
+              "task": "Set chiller CH-1",
+              "need_on_site": "2027-07-10",
+              "promised": "2027-06-25",
+              "expected_arrival_p50": "2027-07-06",
+              "expected_arrival_p90": "2027-07-14",
+              "float_days_at_p90": -4,
+              "probability_late": 0.25,
+              "tier": "medium",
+              "basis": "Polar Chill own history (8 deliveries)",
+              "stale_days": null,
+              "actions": [
+                "Get a confirmed ship date and re-check weekly"
+              ],
+              "score": 0.35
+            }
+          ],
+          "summary": {
+            "high": 4,
+            "medium": 1,
+            "low": 1
+          }
+        },
+        "findings": [
+          {
+            "id": "RISK-PO-1001",
+            "claim": "2500 kVA padmount transformer T1 (PO-1001): 100% chance of arriving after 2027-06-01; p90 arrival 2027-07-27 leaves -56 days of float. Tier: high.",
+            "status": "high",
+            "confidence": 0.82,
+            "sources": [
+              {
+                "doc": "pos.csv",
+                "locator": "row 2",
+                "quote": "PO-1001,2500 kVA padmount transformer T1,Helio Transformers,2027-06-10,open,9,2026-09-18"
+              },
+              {
+                "doc": "schedule.csv",
+                "locator": "row 2",
+                "quote": "T-210,Set transformer T1,2027-06-01,PO-1001"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 33",
+                "quote": "Helio Transformers,H-032,2025-06-01,2025-06-29"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 34",
+                "quote": "Helio Transformers,H-033,2026-03-31,2026-04-13"
+              }
+            ],
+            "data": {
+              "po_id": "PO-1001",
+              "probability_late": 1.0
+            }
+          },
+          {
+            "id": "RISK-PO-1002",
+            "claim": "2500 kVA padmount transformer T2 (PO-1002): 100% chance of arriving after 2027-06-20; p90 arrival 2027-08-17 leaves -58 days of float. Tier: high.",
+            "status": "high",
+            "confidence": 0.82,
+            "sources": [
+              {
+                "doc": "pos.csv",
+                "locator": "row 3",
+                "quote": "PO-1002,2500 kVA padmount transformer T2,Helio Transformers,2027-07-01,open,9,2026-11-28"
+              },
+              {
+                "doc": "schedule.csv",
+                "locator": "row 3",
+                "quote": "T-215,Set transformer T2,2027-06-20,PO-1002"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 33",
+                "quote": "Helio Transformers,H-032,2025-06-01,2025-06-29"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 34",
+                "quote": "Helio Transformers,H-033,2026-03-31,2026-04-13"
+              }
+            ],
+            "data": {
+              "po_id": "PO-1002",
+              "probability_late": 1.0
+            }
+          },
+          {
+            "id": "RISK-PO-NEW",
+            "claim": "switchboard package (pending award) (PO-NEW): 75% chance of arriving after 2027-09-15; p90 arrival 2027-10-13 leaves -28 days of float. Tier: high.",
+            "status": "high",
+            "confidence": 0.75,
+            "sources": [
+              {
+                "doc": "pending_award",
+                "locator": "pending award",
+                "quote": "PO-NEW,switchboard package (pending award),Voltara,2027-08-30,pending,7,2026-12-07,2027-09-15,T-310"
+              },
+              {
+                "doc": "pending_award",
+                "locator": "pending award",
+                "quote": "T-310,switchboard package (pending award),2027-09-15,PO-NEW"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 2",
+                "quote": "Voltara,H-001,2025-03-02,2025-04-08"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 3",
+                "quote": "Voltara,H-002,2026-07-20,2026-07-30"
+              }
+            ],
+            "data": {
+              "po_id": "PO-NEW",
+              "probability_late": 0.75
+            }
+          },
+          {
+            "id": "RISK-PO-1004",
+            "claim": "1200 kW UPS module set (PO-1004): 44% chance of arriving after 2027-07-30; p90 arrival 2027-08-18 leaves -19 days of float. Tier: high.",
+            "status": "high",
+            "confidence": 0.5,
+            "sources": [
+              {
+                "doc": "pos.csv",
+                "locator": "row 5",
+                "quote": "PO-1004,1200 kW UPS module set,Sentinel UPS,2027-07-15,shipped,4,2026-12-01"
+              },
+              {
+                "doc": "schedule.csv",
+                "locator": "row 5",
+                "quote": "T-250,Install UPS room equipment,2027-07-30,PO-1004"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 2",
+                "quote": "Voltara,H-001,2025-03-02,2025-04-08"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 3",
+                "quote": "Voltara,H-002,2026-07-20,2026-07-30"
+              }
+            ],
+            "data": {
+              "po_id": "PO-1004",
+              "probability_late": 0.45
+            }
+          },
+          {
+            "id": "RISK-PO-1003",
+            "claim": "2 MW diesel generator G1 (PO-1003): 18% chance of arriving after 2027-06-15; p90 arrival 2027-06-18 leaves -3 days of float. Tier: low.",
+            "status": "low",
+            "confidence": 0.72,
+            "sources": [
+              {
+                "doc": "pos.csv",
+                "locator": "row 4",
+                "quote": "PO-1003,2 MW diesel generator G1,Ironwood Generators,2027-05-20,open,6,2026-10-30"
+              },
+              {
+                "doc": "schedule.csv",
+                "locator": "row 4",
+                "quote": "T-230,Set generator G1,2027-06-15,PO-1003"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 47",
+                "quote": "Ironwood Generators,H-046,2025-11-15,2025-11-21"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 48",
+                "quote": "Ironwood Generators,H-047,2025-12-24,2026-01-13"
+              }
+            ],
+            "data": {
+              "po_id": "PO-1003",
+              "probability_late": 0.18
+            }
+          },
+          {
+            "id": "RISK-PO-1005",
+            "claim": "Air-cooled chiller CH-1 (PO-1005): 25% chance of arriving after 2027-07-10; p90 arrival 2027-07-14 leaves -4 days of float. Tier: medium.",
+            "status": "medium",
+            "confidence": 0.62,
+            "sources": [
+              {
+                "doc": "pos.csv",
+                "locator": "row 6",
+                "quote": "PO-1005,Air-cooled chiller CH-1,Polar Chill,2027-06-25,open,5,2026-11-12"
+              },
+              {
+                "doc": "schedule.csv",
+                "locator": "row 6",
+                "quote": "T-270,Set chiller CH-1,2027-07-10,PO-1005"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 58",
+                "quote": "Polar Chill,H-057,2025-12-12,2025-12-26"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 59",
+                "quote": "Polar Chill,H-058,2025-04-29,2025-05-02"
+              }
+            ],
+            "data": {
+              "po_id": "PO-1005",
+              "probability_late": 0.25
+            }
+          }
+        ],
+        "handoff": {
+          "required": true,
+          "reasons": [
+            "PO-1004: thin vendor history, used all-vendor slip pattern"
+          ]
+        },
+        "run": {
+          "latency_ms": 1,
+          "models": [],
+          "cost_usd": 0.0
+        }
+      }
+    },
+    "discovery": {
+      "status": "done",
+      "input_hash": "28afc90d0b8357d3",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "schema": "foreman.v1",
+        "agent": "product_discovery",
+        "status": "needs_human",
+        "confidence": 0.85,
+        "result": {
+          "searched": 6,
+          "excluded_manufacturers": [
+            "calder",
+            "northgrid",
+            "voltara"
+          ],
+          "candidates": [
+            {
+              "product": "Arcwell AW-3000T",
+              "manufacturer": "Arcwell",
+              "model": "AW-3000T",
+              "catalog_row": 2,
+              "verdict": "equivalent",
+              "counts": {
+                "comply": 11,
+                "deviate": 0,
+                "missing": 0,
+                "unclear": 0
+              },
+              "falls_short": [],
+              "source_url": null
+            },
+            {
+              "product": "Brightline BL-S32",
+              "manufacturer": "Brightline",
+              "model": "BL-S32",
+              "catalog_row": 3,
+              "verdict": "equivalent",
+              "counts": {
+                "comply": 11,
+                "deviate": 0,
+                "missing": 0,
+                "unclear": 0
+              },
+              "falls_short": [],
+              "source_url": null
+            },
+            {
+              "product": "Fenwick FW-3000",
+              "manufacturer": "Fenwick",
+              "model": "FW-3000",
+              "catalog_row": 7,
+              "verdict": "near_match",
+              "counts": {
+                "comply": 10,
+                "deviate": 0,
+                "missing": 1,
+                "unclear": 0
+              },
+              "falls_short": [
+                {
+                  "requirement": "Revenue metering",
+                  "status": "missing",
+                  "why": "the submittal has no line for this requirement"
+                }
+              ],
+              "source_url": null
+            },
+            {
+              "product": "Cobalt Gear CG-3000",
+              "manufacturer": "Cobalt Gear",
+              "model": "CG-3000",
+              "catalog_row": 4,
+              "verdict": "near_match",
+              "counts": {
+                "comply": 10,
+                "deviate": 1,
+                "missing": 0,
+                "unclear": 0
+              },
+              "falls_short": [
+                {
+                  "requirement": "Enclosure type",
+                  "status": "deviate",
+                  "why": "submittal states 'NEMA 1', which conflicts with required 'NEMA 3R'"
+                }
+              ],
+              "source_url": null
+            },
+            {
+              "product": "Delmar DM-2500",
+              "manufacturer": "Delmar",
+              "model": "DM-2500",
+              "catalog_row": 5,
+              "verdict": "near_match",
+              "counts": {
+                "comply": 10,
+                "deviate": 1,
+                "missing": 0,
+                "unclear": 0
+              },
+              "falls_short": [
+                {
+                  "requirement": "Main bus ampacity",
+                  "status": "deviate",
+                  "why": "submittal 2500 A is below minimum 3000 A"
+                }
+              ],
+              "source_url": null
+            },
+            {
+              "product": "Everfield EF-3000S",
+              "manufacturer": "Everfield",
+              "model": "EF-3000S",
+              "catalog_row": 6,
+              "verdict": "near_match",
+              "counts": {
+                "comply": 9,
+                "deviate": 1,
+                "missing": 0,
+                "unclear": 1
+              },
+              "falls_short": [
+                {
+                  "requirement": "Bus material",
+                  "status": "unclear",
+                  "why": "submittal 'silver-plated copper' only partly matches spec 'tin-plated copper'"
+                },
+                {
+                  "requirement": "Delivery time",
+                  "status": "deviate",
+                  "why": "submittal 52 weeks exceeds maximum 40 weeks"
+                }
+              ],
+              "source_url": null
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "ALT-2",
+            "claim": "Arcwell AW-3000T: equivalent. Meets every requirement in the spec",
+            "status": "equivalent",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "catalog.csv",
+                "locator": "row 2",
+                "quote": "manufacturer=Arcwell,model=AW-3000T,System voltage=480 V,Main bus ampacity=3000 A,Short-circuit withstand rating=65 kA,Frequency=60 Hz,Enclosure type=NEMA 3R,Bus material=tin-plated copper,Listing=UL 891,Revenue metering=ANSI C12.20 Class 0.2,Communications=Modbus TCP,Delivery time=30 weeks,Warranty=24 months"
+              },
+              {
+                "doc": "spec_26_13_00.txt",
+                "locator": "line 7",
+                "quote": "A. System voltage: 480 V"
+              }
+            ],
+            "data": {
+              "catalog_row": 2
+            }
+          },
+          {
+            "id": "ALT-3",
+            "claim": "Brightline BL-S32: equivalent. Meets every requirement in the spec",
+            "status": "equivalent",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "catalog.csv",
+                "locator": "row 3",
+                "quote": "manufacturer=Brightline,model=BL-S32,System voltage=480 V,Main bus ampacity=3200 A,Short-circuit withstand rating=100 kA,Frequency=60 Hz,Enclosure type=NEMA 3R,Bus material=tin-plated copper,Listing=UL 891,Revenue metering=ANSI C12.20 Class 0.2,Communications=Modbus TCP,Delivery time=36 weeks,Warranty=36 months"
+              },
+              {
+                "doc": "spec_26_13_00.txt",
+                "locator": "line 7",
+                "quote": "A. System voltage: 480 V"
+              }
+            ],
+            "data": {
+              "catalog_row": 3
+            }
+          },
+          {
+            "id": "ALT-4",
+            "claim": "Cobalt Gear CG-3000: near match. Falls short on: Enclosure type (deviate)",
+            "status": "near_match",
+            "confidence": 0.55,
+            "sources": [
+              {
+                "doc": "catalog.csv",
+                "locator": "row 4",
+                "quote": "manufacturer=Cobalt Gear,model=CG-3000,System voltage=480 V,Main bus ampacity=3000 A,Short-circuit withstand rating=65 kA,Frequency=60 Hz,Enclosure type=NEMA 1,Bus material=tin-plated copper,Listing=UL 891,Revenue metering=ANSI C12.20 Class 0.2,Communications=Modbus TCP,Delivery time=28 weeks,Warranty=24 months"
+              },
+              {
+                "doc": "spec_26_13_00.txt",
+                "locator": "line 7",
+                "quote": "A. System voltage: 480 V"
+              }
+            ],
+            "data": {
+              "catalog_row": 4
+            }
+          },
+          {
+            "id": "ALT-5",
+            "claim": "Delmar DM-2500: near match. Falls short on: Main bus ampacity (deviate)",
+            "status": "near_match",
+            "confidence": 0.55,
+            "sources": [
+              {
+                "doc": "catalog.csv",
+                "locator": "row 5",
+                "quote": "manufacturer=Delmar,model=DM-2500,System voltage=480 V,Main bus ampacity=2500 A,Short-circuit withstand rating=65 kA,Frequency=60 Hz,Enclosure type=NEMA 3R,Bus material=tin-plated copper,Listing=UL 891,Revenue metering=ANSI C12.20 Class 0.2,Communications=Modbus TCP,Delivery time=26 weeks,Warranty=24 months"
+              },
+              {
+                "doc": "spec_26_13_00.txt",
+                "locator": "line 7",
+                "quote": "A. System voltage: 480 V"
+              }
+            ],
+            "data": {
+              "catalog_row": 5
+            }
+          },
+          {
+            "id": "ALT-6",
+            "claim": "Everfield EF-3000S: near match. Falls short on: Bus material (unclear); Delivery time (deviate)",
+            "status": "near_match",
+            "confidence": 0.55,
+            "sources": [
+              {
+                "doc": "catalog.csv",
+                "locator": "row 6",
+                "quote": "manufacturer=Everfield,model=EF-3000S,System voltage=480 V,Main bus ampacity=3000 A,Short-circuit withstand rating=65 kA,Frequency=60 Hz,Enclosure type=NEMA 3R,Bus material=silver-plated copper,Listing=UL 891,Revenue metering=ANSI C12.20 Class 0.2,Communications=Modbus TCP,Delivery time=52 weeks,Warranty=24 months"
+              },
+              {
+                "doc": "spec_26_13_00.txt",
+                "locator": "line 7",
+                "quote": "A. System voltage: 480 V"
+              }
+            ],
+            "data": {
+              "catalog_row": 6
+            }
+          },
+          {
+            "id": "ALT-7",
+            "claim": "Fenwick FW-3000: near match. Falls short on: Revenue metering (missing)",
+            "status": "near_match",
+            "confidence": 0.55,
+            "sources": [
+              {
+                "doc": "catalog.csv",
+                "locator": "row 7",
+                "quote": "manufacturer=Fenwick,model=FW-3000,System voltage=480 V,Main bus ampacity=3000 A,Short-circuit withstand rating=65 kA,Frequency=60 Hz,Enclosure type=NEMA 3R,Bus material=tin-plated copper,Listing=UL 891,Revenue metering=,Communications=Modbus TCP,Delivery time=32 weeks,Warranty=24 months"
+              },
+              {
+                "doc": "spec_26_13_00.txt",
+                "locator": "line 7",
+                "quote": "A. System voltage: 480 V"
+              }
+            ],
+            "data": {
+              "catalog_row": 7
+            }
+          }
+        ],
+        "handoff": {
+          "required": true,
+          "reasons": [
+            "near matches need an engineer to accept the stated shortfalls"
+          ]
+        },
+        "run": {
+          "latency_ms": 11,
+          "models": [],
+          "cost_usd": 0.0
+        }
+      }
+    },
+    "memo": {
+      "status": "done",
+      "input_hash": "2e8c713d02fdcaec",
+      "finished": "2026-12-06T10:38:04+00:00",
+      "output": {
+        "headline": "Recommend Voltara at 515,000 leveled",
+        "decision": {
+          "vendor": "Voltara",
+          "leveled_total": 515000.0,
+          "budget": 560000,
+          "within_budget": true
+        },
+        "confidence": 0.6,
+        "why": [
+          "Lowest leveled price among eligible bids: 515,000 (quoted base 468,500 plus 46,500 to cover scope the bid leaves out)",
+          "Calder: leveled 544,500",
+          "Northgrid: leveled 477,500, out because submittal deviates from spec; bid validity expired"
+        ],
+        "risks": [
+          {
+            "severity": "high",
+            "text": "History says Voltara deliveries run 38.7 weeks typically and up to 44.7 (p90): p90 arrival 2027-10-16 is after the need-by date 2027-09-15, though the quote says 38 weeks",
+            "sources": [
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 51",
+                "quote": "switchboard,Voltara,2025-08-31,2026-07-08"
+              },
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 57",
+                "quote": "switchboard,Voltara,2025-10-22,2026-07-14"
+              },
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 71",
+                "quote": "switchboard,Voltara,2026-07-17,2027-05-26"
+              }
+            ],
+            "from": "lead_time"
+          },
+          {
+            "severity": "high",
+            "text": "Delivery risk for the award itself: 75% chance of arriving after 2027-09-15",
+            "sources": [
+              {
+                "doc": "pending_award",
+                "locator": "pending award",
+                "quote": "PO-NEW,switchboard package (pending award),Voltara,2027-08-30,pending,7,2026-12-07,2027-09-15,T-310"
+              },
+              {
+                "doc": "pending_award",
+                "locator": "pending award",
+                "quote": "T-310,switchboard package (pending award),2027-09-15,PO-NEW"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 2",
+                "quote": "Voltara,H-001,2025-03-02,2025-04-08"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 3",
+                "quote": "Voltara,H-002,2026-07-20,2026-07-30"
+              }
+            ],
+            "from": "delivery_risk"
+          },
+          {
+            "severity": "medium",
+            "text": "Voltara excludes freight to site (S4)",
+            "sources": [
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "line 6",
+                "quote": "Delivery: 38 weeks FOB factory"
+              }
+            ],
+            "from": "bid_leveling"
+          },
+          {
+            "severity": "medium",
+            "text": "Voltara excludes site commissioning (S5)",
+            "sources": [
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "line 16",
+                "quote": "- Field testing and commissioning by others"
+              }
+            ],
+            "from": "bid_leveling"
+          },
+          {
+            "severity": "medium",
+            "text": "Voltara does not address operator training (S7): hidden gap",
+            "sources": [
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "whole document",
+                "quote": "no line addresses this scope item"
+              }
+            ],
+            "from": "bid_leveling"
+          },
+          {
+            "severity": "medium",
+            "text": "Voltara: Taxes or duties are not in the price",
+            "sources": [
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "line 20",
+                "quote": "- Prices held for the validity period. Taxes extra."
+              }
+            ],
+            "from": "bid_leveling"
+          },
+          {
+            "severity": "medium",
+            "text": "Voltara: Freight is not in the price (FOB / ex-works)",
+            "sources": [
+              {
+                "doc": "bids/Voltara.txt",
+                "locator": "line 6",
+                "quote": "Delivery: 38 weeks FOB factory"
+              }
+            ],
+            "from": "bid_leveling"
+          },
+          {
+            "severity": "medium",
+            "text": "Warranty: missing, the submittal has no line for this requirement",
+            "sources": [
+              {
+                "doc": "spec_26_13_00.txt",
+                "locator": "line 19",
+                "quote": "B. Warranty: minimum 24 months"
+              }
+            ],
+            "from": "spec_compliance"
+          },
+          {
+            "severity": "medium",
+            "text": "Safety record (EMR): EMR 1.05 (2025); flag above 1, fail at 1.25",
+            "sources": [
+              {
+                "doc": "insurer_letter_2025.pdf",
+                "locator": "page 1",
+                "quote": "Experience modification rate 1.05"
+              }
+            ],
+            "from": "vendor_prequal"
+          },
+          {
+            "severity": "medium",
+            "text": "Financial strength (current ratio): no evidence supplied for Voltara",
+            "sources": [
+              {
+                "doc": "dossier:Voltara",
+                "locator": "dossier",
+                "quote": "field absent"
+              }
+            ],
+            "from": "vendor_prequal"
+          }
+        ],
+        "other_projects_at_risk": [
+          {
+            "po_id": "PO-1001",
+            "item": "2500 kVA padmount transformer T1",
+            "probability_late": 1.0,
+            "float_days_at_p90": -56
+          },
+          {
+            "po_id": "PO-1002",
+            "item": "2500 kVA padmount transformer T2",
+            "probability_late": 1.0,
+            "float_days_at_p90": -58
+          },
+          {
+            "po_id": "PO-1004",
+            "item": "1200 kW UPS module set",
+            "probability_late": 0.45,
+            "float_days_at_p90": -19
+          }
+        ],
+        "lead_time_check": {
+          "quoted_weeks": 38.0,
+          "history_weeks": {
+            "p10": 33.4,
+            "p50": 38.7,
+            "p90": 44.7
+          },
+          "p50_date": "2027-09-04",
+          "p90_date": "2027-10-16",
+          "need_by": "2027-09-15",
+          "p90_after_need_by": true
+        },
+        "alternates": [
+          {
+            "product": "Arcwell AW-3000T",
+            "manufacturer": "Arcwell",
+            "model": "AW-3000T",
+            "catalog_row": 2,
+            "verdict": "equivalent",
+            "counts": {
+              "comply": 11,
+              "deviate": 0,
+              "missing": 0,
+              "unclear": 0
+            },
+            "falls_short": [],
+            "source_url": null
+          },
+          {
+            "product": "Brightline BL-S32",
+            "manufacturer": "Brightline",
+            "model": "BL-S32",
+            "catalog_row": 3,
+            "verdict": "equivalent",
+            "counts": {
+              "comply": 11,
+              "deviate": 0,
+              "missing": 0,
+              "unclear": 0
+            },
+            "falls_short": [],
+            "source_url": null
+          },
+          {
+            "product": "Fenwick FW-3000",
+            "manufacturer": "Fenwick",
+            "model": "FW-3000",
+            "catalog_row": 7,
+            "verdict": "near_match",
+            "counts": {
+              "comply": 10,
+              "deviate": 0,
+              "missing": 1,
+              "unclear": 0
+            },
+            "falls_short": [
+              {
+                "requirement": "Revenue metering",
+                "status": "missing",
+                "why": "the submittal has no line for this requirement"
+              }
+            ],
+            "source_url": null
+          },
+          {
+            "product": "Cobalt Gear CG-3000",
+            "manufacturer": "Cobalt Gear",
+            "model": "CG-3000",
+            "catalog_row": 4,
+            "verdict": "near_match",
+            "counts": {
+              "comply": 10,
+              "deviate": 1,
+              "missing": 0,
+              "unclear": 0
+            },
+            "falls_short": [
+              {
+                "requirement": "Enclosure type",
+                "status": "deviate",
+                "why": "submittal states 'NEMA 1', which conflicts with required 'NEMA 3R'"
+              }
+            ],
+            "source_url": null
+          }
+        ],
+        "open_questions": [
+          "[spec_compliance Voltara] 1 requirement(s) are missing from the submittal (needs supplier follow-up)",
+          "[vendor_prequal Voltara] Voltara: no evidence for Financial strength (current ratio)",
+          "[delivery_risk] PO-1004: thin vendor history, used all-vendor slip pattern",
+          "[product_discovery] near matches need an engineer to accept the stated shortfalls"
+        ],
+        "next_actions": [
+          {
+            "action": "Send award notice to Voltara",
+            "status": "waiting_for_human_approval",
+            "irreversible": true
+          },
+          {
+            "action": "Request missing/unclear items from the supplier before order release",
+            "status": "ready_to_draft",
+            "irreversible": false
+          }
+        ],
+        "generated": "2026-12-06T10:38:04+00:00"
+      }
+    }
+  },
+  "gates": {
+    "award": {
+      "status": "pending",
+      "memo_hash": "137a34d6d490ecb2",
+      "opened": "2026-12-06T10:38:04+00:00",
+      "vendor": "Voltara",
+      "question": "Approve awarding to Voltara?"
+    }
+  },
+  "started": "2026-12-06T10:38:04+00:00",
+  "finished": "2026-12-06T10:38:04+00:00"
+}

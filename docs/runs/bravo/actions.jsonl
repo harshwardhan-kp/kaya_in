@@ -1,0 +1,21 @@
+{"ts": "2026-12-06T10:38:04+00:00", "event": "workflow_start", "goal": "Award the 500 kW standby generator set before 2026-12-12, delivered by 2027-10-01", "vendors": ["Meridian", "Sable"]}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "step_start", "step": "prequal", "input_hash": "7c779b1c62667f2b"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "specialist_call", "step": "prequal", "agent": "vendor_prequal", "status": "ok", "confidence": 0.9, "findings": 6, "handoff": [], "schema_errors": [], "latency_ms": 1}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "specialist_call", "step": "prequal", "agent": "vendor_prequal", "status": "needs_human", "confidence": 0.9, "findings": 6, "handoff": ["Sable fails pre-qualification: a person must confirm before excluding them"], "schema_errors": [], "latency_ms": 0}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "step_done", "step": "prequal"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "step_start", "step": "compliance", "input_hash": "dc2b13de80a8b6b8"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "specialist_call", "step": "compliance", "agent": "spec_compliance", "status": "ok", "confidence": 0.93, "findings": 7, "handoff": [], "schema_errors": [], "latency_ms": 2}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "specialist_call", "step": "compliance", "agent": "spec_compliance", "status": "ok", "confidence": 0.93, "findings": 7, "handoff": [], "schema_errors": [], "latency_ms": 0}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "step_done", "step": "compliance"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "step_start", "step": "leveling", "input_hash": "2298e60a6355ba46"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "specialist_call", "step": "leveling", "agent": "bid_leveling", "status": "needs_human", "confidence": 0.5, "findings": 7, "handoff": ["only one bid remains eligible after disqualifiers"], "schema_errors": [], "latency_ms": 2}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "step_done", "step": "leveling"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "step_start", "step": "lead_time", "input_hash": "705c614904b829ad"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "specialist_call", "step": "lead_time", "agent": "lead_time", "status": "ok", "confidence": 0.67, "findings": 1, "handoff": [], "schema_errors": [], "latency_ms": 0}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "step_done", "step": "lead_time"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "step_start", "step": "risk", "input_hash": "fcc0c6ccc8e91449"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "specialist_call", "step": "risk", "agent": "delivery_risk", "status": "ok", "confidence": 0.65, "findings": 3, "handoff": [], "schema_errors": [], "latency_ms": 0}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "step_done", "step": "risk"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "step_not_needed", "step": "discovery", "reason": "recommended bid is clean and award delivery risk is not high"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "gate_opened", "gate": "award", "vendor": "Meridian"}
+{"ts": "2026-12-06T10:38:04+00:00", "event": "workflow_done", "gate": "pending"}
