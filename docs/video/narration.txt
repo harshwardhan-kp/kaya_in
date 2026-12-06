@@ -17,7 +17,7 @@ The award memo is the hero. It recommends Voltara at five hundred fifteen thousa
 Every claim carries its source: the document, the line, and the quoted text. A finding with no source is withheld, and forces a human handoff. Missing evidence is shown as missing. Confidence is on every finding, and the memo says why it is only point six.
 
 // DELIVERY RISK
-The check that matters most: the quote says thirty-eight weeks, but this vendor's own history says forty-four point seven at p ninety, landing after the need-by date. The award itself carries a seventy-five percent chance of arriving late.
+The check that matters most: the quote says thirty-eight weeks, but this vendor's own history says forty-six point two at p ninety, landing after the need-by date. The award itself carries a seventy-five percent chance of arriving late.
 
 // RESTART SAFE
 The conductor is restart safe. Crash it after leveling, and it resumes, skipping finished steps. Nothing runs twice. Every action is logged.
