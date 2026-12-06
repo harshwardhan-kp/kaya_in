@@ -52,8 +52,8 @@ their own through the same envelope, MCP and HTTP surfaces.
   "schema": "foreman.v1", "agent": "bid_leveling",
   "status": "ok | needs_human", "confidence": 0.75,
   "result": { "...agent specific..." },
-  "findings": [{"id": "GAP-VOL-S4", "claim": "...", "status": "gap", "confidence": 0.9,
-                "sources": [{"doc": "bids/Voltara.txt", "locator": "line 6", "quote": "Delivery: 38 weeks FOB factory"}]}],
+  "findings": [{"id": "GAP-VOL-S5", "claim": "Voltara excludes site commissioning (S5)", "status": "gap", "confidence": 0.9,
+                "sources": [{"doc": "bids/Voltara.txt", "locator": "line 16", "quote": "- Field testing and commissioning by others"}]}],
   "handoff": {"required": true, "reasons": ["..."]},
   "run": {"latency_ms": 3, "models": [], "cost_usd": 0.0}
 }
