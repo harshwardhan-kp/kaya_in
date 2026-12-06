@@ -409,7 +409,7 @@ s = slide()
 kicker(s, "Proof and build quality")
 headline(s, "Easy to run, fast, free, and measured against real documents, weak numbers included")
 stats = [
-    ("60", "tests: units, sources, restart, gate, MCP, ingest"),
+    ("62", "tests: units, sources, restart, gate, MCP, ingest"),
     ("~40 ms", "full six-specialist Alpha workflow, laptop CPU"),
     ("$0", "per run. No model is required"),
     ("0", "packages to install. Python 3.10+"),
