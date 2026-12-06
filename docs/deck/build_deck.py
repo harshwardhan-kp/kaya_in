@@ -279,7 +279,7 @@ jl = [
     [("{", {"color": P})],
     [("  \"schema\": ", {"color": K}), ("\"foreman.v1\"", {"color": S_}), (",", {"color": P})],
     [("  \"agent\": ", {"color": K}), ("\"bid_leveling\"", {"color": S_}), (",", {"color": P})],
-    [("  \"status\": ", {"color": K}), ("\"needs_human\"", {"color": S_}), (",", {"color": P})],
+    [("  \"status\": ", {"color": K}), ("\"ok\"", {"color": S_}), (",", {"color": P})],
     [("  \"confidence\": ", {"color": K}), ("0.75", {"color": N}), (",", {"color": P})],
     [("  \"findings\": ", {"color": K}), ("[{", {"color": P})],
     [("    \"claim\": ", {"color": K}), ("\"Voltara excludes site commissioning (S5)\"", {"color": S_}), (",", {"color": P})],
@@ -289,7 +289,7 @@ jl = [
     [("      \"quote\": ", {"color": K}), ("\"- Field testing and commissioning by others\"", {"color": S_})],
     [("    }]", {"color": P})],
     [("  }],", {"color": P})],
-    [("  \"handoff\": ", {"color": K}), ("{ \"required\": ", {"color": P}), ("true", {"color": N}), (" },", {"color": P})],
+    [("  \"handoff\": ", {"color": K}), ("{ \"required\": ", {"color": P}), ("false", {"color": N}), (", \"reasons\": [] }", {"color": P}), (",", {"color": P})],
     [("  \"run\": ", {"color": K}), ("{ \"models\": [], \"cost_usd\": ", {"color": P}), ("0.0", {"color": N}), (" }", {"color": P})],
     [("}", {"color": P})],
 ]
