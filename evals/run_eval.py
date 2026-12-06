@@ -1,0 +1,170 @@
+"""Measured accuracy of the real-document path.
+
+Reads evals/data/gold.json (hand labels on public documents), runs the documents through
+ingestion and then the specialists, and prints precision / recall per specialist and class.
+
+  python evals/fetch.py            # once, downloads the public PDFs (network)
+  python evals/run_eval.py         # writes evals/results.json and evals/results.md
+
+Two modes are scored side by side:
+  pipeline   PDF -> foreman.ingest -> specialist
+  raw        pdftotext output handed straight to the specialist (what the README used to require
+             people to avoid), to show what ingestion adds
+
+Split: 'dev' cases were used while the ingestion rules were written and tuned; 'heldout' cases
+were labelled first and run once with the rules frozen (see the README section for the history).
+"""
+import json, pathlib, re, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from foreman import bid_leveling, ingest, spec_compliance  # noqa: E402
+
+CACHE = HERE / "cache"
+GOLD = json.loads((HERE / "data" / "gold.json").read_text())
+MANI = {d["id"]: d for d in json.loads((HERE / "data" / "manifest.json").read_text())["documents"]}
+
+
+def pdf(doc_id):
+    return str(CACHE / MANI[doc_id]["file"])
+
+
+_cache = {}
+
+
+def ingest_doc(doc_id, kind, vendor=None):
+    k = (doc_id, kind)
+    if k not in _cache:
+        _cache[k] = ingest.ingest_file(pdf(doc_id), kind, vendor)
+    return _cache[k]
+
+
+def raw_text(doc_id):
+    return ingest.pdf_to_text(pdf(doc_id), layout=True)[0]
+
+
+# ------------------------------------------------------------ spec compliance
+def score_spec(mode):
+    rows = []  # per gold item: (split, gold, system_status)
+    extra = []  # system findings that match no gold item: (split, status)
+    for c in GOLD["spec_cases"]:
+        if mode == "pipeline":
+            spec_t = ingest_doc(c["spec"], "spec")["text"]
+            ds_t = ingest_doc(c["datasheet"], "datasheet")["text"]
+        else:
+            spec_t, ds_t = raw_text(c["spec"]), raw_text(c["datasheet"])
+        if mode == "pipeline":
+            res = spec_compliance.run(spec_t, ds_t, c["spec"], c["datasheet"], canonical=ingest.CANONICAL,
+                                      list_valued=ingest.LIST_VALUED, soft=ingest.SOFT,
+                                      mentioned=ingest.mention_checker(ingest_doc(c["datasheet"], "datasheet")["raw"]))["result"]
+        else:
+            res = spec_compliance.run(spec_t, ds_t, c["spec"], c["datasheet"])["result"]
+        reqs = res["requirements"]
+        used = set()
+        for it in c["items"]:
+            sys_status = "not_found"
+            if not it["label"].startswith("("):
+                for i, r in enumerate(reqs):
+                    if i in used:
+                        continue
+                    lab_ok = ingest._canon_label(r["requirement"]) == it["label"] or r["requirement"].lower() == it["label"].lower()
+                    if lab_ok and re.search(it["value_re"], r["spec_value"], re.I):
+                        sys_status = r["status"]; used.add(i); break
+            rows.append((c["split"], it["gold"], sys_status, c["id"], it["key"]))
+        for i, r in enumerate(reqs):
+            if i not in used:
+                extra.append((c["split"], r["status"], c["id"], r["requirement"], r["spec_value"]))
+    return rows, extra
+
+
+def prf(tp, fp, fn):
+    p = tp / (tp + fp) if tp + fp else None
+    r = tp / (tp + fn) if tp + fn else None
+    return p, r
+
+
+def spec_table(rows, extra, split):
+    out = {}
+    R = [x for x in rows if split == "all" or x[0] == split]
+    E = [x for x in extra if split == "all" or x[0] == split]
+    for cls in ("deviate", "missing"):
+        tp = sum(1 for s, g, y, *_ in R if g == cls and y == cls)
+        fn = sum(1 for s, g, y, *_ in R if g == cls and y != cls)
+        fp = sum(1 for s, g, y, *_ in R if g != cls and y == cls) + sum(1 for s, y, *_ in E if y == cls)
+        p, r = prf(tp, fp, fn)
+        out[cls] = {"tp": tp, "fp": fp, "fn": fn, "precision": p, "recall": r}
+    scored = [x for x in R if x[1] in ("comply", "deviate", "missing")]
+    out["status_accuracy"] = {"n": len(scored), "correct": sum(1 for s, g, y, *_ in scored if g == y)}
+    out["gold_items"] = len(R)
+    out["extra_system_findings"] = len(E)
+    return out
+
+
+# ------------------------------------------------------------ bid leveling
+def score_bids(mode):
+    bids, gold = [], {}
+    for c in GOLD["bid_cases"]:
+        if mode == "pipeline":
+            text = ingest_doc(c["doc"], "bid", c["vendor"])["text"]
+        else:
+            text = "Vendor: %s\n" % c["vendor"] + raw_text(c["doc"])
+        bids.append({"vendor": c["vendor"], "doc": c["doc"], "text": text})
+        gold[c["vendor"]] = c
+    env = bid_leveling.run(GOLD["scope"], bids, "2026-12-07")
+    matrix = env["result"]["scope_matrix"]
+    rows = []
+    for v, c in gold.items():
+        for sid, g in c["gold"].items():
+            rows.append((c["split"], g, matrix[v][sid], v, sid))
+    return rows
+
+
+def bid_table(rows, split):
+    R = [x for x in rows if split == "all" or x[0] == split]
+    out = {}
+    for cls in ("excluded", "not_addressed"):
+        tp = sum(1 for s, g, y, *_ in R if g == cls and y == cls)
+        fn = sum(1 for s, g, y, *_ in R if g == cls and y != cls)
+        fp = sum(1 for s, g, y, *_ in R if g != cls and y == cls)
+        p, r = prf(tp, fp, fn)
+        out[cls] = {"tp": tp, "fp": fp, "fn": fn, "precision": p, "recall": r}
+    out["status_accuracy"] = {"n": len(R), "correct": sum(1 for s, g, y, *_ in R if g == y)}
+    out["gold_items"] = len(R)
+    return out
+
+
+def fmt(x):
+    return "n/a" if x is None else f"{x:.2f}"
+
+
+def main():
+    results = {"spec_compliance": {}, "bid_leveling": {}}
+    detail = {"spec_compliance": [], "bid_leveling": []}
+    for mode in ("pipeline", "raw"):
+        rows, extra = score_spec(mode)
+        results["spec_compliance"][mode] = {sp: spec_table(rows, extra, sp) for sp in ("dev", "heldout", "all")}
+        brows = score_bids(mode)
+        results["bid_leveling"][mode] = {sp: bid_table(brows, sp) for sp in ("dev", "heldout", "all")}
+        if mode == "pipeline":
+            detail["spec_compliance"] = [{"split": s, "case": c, "item": k, "gold": g, "system": y} for s, g, y, c, k in rows] + \
+                [{"split": s, "case": c, "item": f"(no gold item) {l}: {v[:60]}", "gold": "-", "system": y} for s, y, c, l, v in extra]
+            detail["bid_leveling"] = [{"split": s, "vendor": v, "scope": sid, "gold": g, "system": y} for s, g, y, v, sid in brows]
+    results["cases"] = {"spec_pairs": len(GOLD["spec_cases"]), "spec_items": sum(len(c["items"]) for c in GOLD["spec_cases"]),
+                        "bids": len(GOLD["bid_cases"]), "bid_items": sum(len(c["gold"]) for c in GOLD["bid_cases"])}
+    (HERE / "results.json").write_text(json.dumps({"summary": results, "detail": detail}, indent=1))
+    md = ["| Specialist | Mode | Split | Gold items | Finding class | Precision | Recall | TP / FP / FN | Status accuracy |", "|---|---|---|---|---|---|---|---|---|"]
+    for sp_name, key, classes in (("spec_compliance", "spec_compliance", ("deviate", "missing")), ("bid_leveling", "bid_leveling", ("excluded", "not_addressed"))):
+        for mode in ("pipeline", "raw"):
+            for split in ("dev", "heldout", "all"):
+                t = results[key][mode][split]
+                for i, cls in enumerate(classes):
+                    c = t[cls]
+                    acc = t["status_accuracy"]
+                    md.append(f"| {sp_name if i == 0 else ''} | {mode if i == 0 else ''} | {split if i == 0 else ''} | {t['gold_items'] if i == 0 else ''} | {cls} | {fmt(c['precision'])} | {fmt(c['recall'])} | {c['tp']} / {c['fp']} / {c['fn']} | {(str(acc['correct']) + ' / ' + str(acc['n'])) if i == 0 else ''} |")
+    (HERE / "results.md").write_text("\n".join(md) + "\n")
+    print("\n".join(md))
+    print(json.dumps(results["cases"]))
+
+
+if __name__ == "__main__":
+    main()

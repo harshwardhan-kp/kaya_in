@@ -1,0 +1,125 @@
+{
+ "note": "Public documents. Not redistributed here: evals/fetch.py downloads them into evals/cache/ and checks the SHA-256. If a publisher has changed a file, the check fails loudly instead of scoring a different document.",
+ "documents": [
+  {
+   "id": "spec_nu_swbd",
+   "role": "spec",
+   "title": "Northwestern University, Section 26 2413 Switchboards (public design guideline, 2017)",
+   "url": "https://www.northwestern.edu/facilities/docs/construction/design_guidelines/26_electrical/NU_26%202413%20-%20SWITCHBOARDS.pdf",
+   "file": "spec_nu_swbd.pdf",
+   "sha256": "eb0bedb193f7a0d4d3494319483f825fd16046e294788c57f1c797f4d4085b05"
+  },
+  {
+   "id": "spec_txst_swbd",
+   "role": "spec",
+   "title": "Texas State University, Section 26 24 13 Switchboards (public construction standard, rev. 2021)",
+   "url": "https://docs.gato.txst.edu/141371/26_24_13-Switchboards.pdf",
+   "file": "spec_txst_swbd.pdf",
+   "sha256": "8344f0593e5176d9f0dc60e7f80a771302b1a34841a1bd6aafe88925dfaf6def"
+  },
+  {
+   "id": "ds_siemens_rapidsbx",
+   "role": "datasheet",
+   "title": "Siemens RapidSBx 1200A switchboard cut sheet",
+   "url": "https://cache.industry.siemens.com/dl/files/976/109971976/att_1287704/v1/SIE_SS_RapidSBx_RX.pdf",
+   "file": "ds_siemens_rapidsbx.pdf",
+   "sha256": "33fddde7adb96b2313f375ff1274a084aff333ae94c5f9f85437efef48e6e7f8"
+  },
+  {
+   "id": "ds_noark_mxs",
+   "role": "datasheet",
+   "title": "Noark Electric MxS low voltage switchboards data sheet",
+   "url": "https://na.noark-electric.com/wp-content/uploads/2025/09/LVSwitchboards_Data-Sheet.pdf",
+   "file": "ds_noark_mxs.pdf",
+   "sha256": "0fac8937671edbf4af99bb5556f15cc6055ed267e5a846d578de971842738943"
+  },
+  {
+   "id": "ds_modular_ul891",
+   "role": "datasheet",
+   "title": "Modular Power & Data UL891 switchboards product sheet",
+   "url": "https://modular-power.com/wp-content/uploads/2025/10/UL891_Switchboards_spec.pdf",
+   "file": "ds_modular_ul891.pdf",
+   "sha256": "0a1b5c5c11de580a92f3049c1c406bb5775a9d970aaa142d63a0cf97bbc0f61e"
+  },
+  {
+   "id": "spec_nu_gen",
+   "role": "spec",
+   "title": "Northwestern University, Section 26 3213 Engine Generators (public design guideline, 2017)",
+   "url": "https://www.northwestern.edu/facilities/docs/construction/design_guidelines/26_electrical/NU_26%203213%20-%20ENGINE%20GENERATORS.pdf",
+   "file": "spec_nu_gen.pdf",
+   "sha256": "e14861e6d03abe48bcd56aa1bbb9f272d087b8a3b0c8bb005079b0f84de066e5"
+  },
+  {
+   "id": "spec_txst_gen",
+   "role": "spec",
+   "title": "Texas State University, Section 26 32 13 Diesel Engine Generators (public construction standard)",
+   "url": "https://docs.gato.txst.edu/141363/26_32_13-Diesel-Engine-Generators.pdf",
+   "file": "spec_txst_gen.pdf",
+   "sha256": "0068be0d182db28dc94c44534c1344ba182c98e75ab247d835270be947090049"
+  },
+  {
+   "id": "ds_generac_sd175",
+   "role": "datasheet",
+   "title": "Generac SD175 175 kW diesel generator spec sheet",
+   "url": "https://www.generac.com/globalassets/products/business/stationary-generators/diesel-industrial-generators/spec-sheets/sd0175-175kw-diesel-generator-specsheet.pdf",
+   "file": "ds_generac_sd175.pdf",
+   "sha256": "0596eee2640226b96075e3cbb2473196e82a21b8211aecd5325d986ee23e4d60"
+  },
+  {
+   "id": "ds_generac_md1000",
+   "role": "datasheet",
+   "title": "Generac MD1000 1000 kW diesel generator spec sheet",
+   "url": "https://www.generac.com/globalassets/products/business/stationary-generators/diesel-industrial-generators/spec-sheets/md1000-spec-sheet.pdf",
+   "file": "ds_generac_md1000.pdf",
+   "sha256": "ca457fbfffaf4cb475a7920c3f134e6040317c7759deaaee43682331ee1e498c"
+  },
+  {
+   "id": "bid_myers_banning",
+   "role": "bid",
+   "title": "Myers Power Products proposal 33973-CA1 R7 to City of Banning, 15 kV switchgear (2021)",
+   "url": "https://banningca.gov/DocumentCenter/View/9096/Attach-3-Quote-33973-CA1-R7-City-of-Banning---Banning-Substation",
+   "file": "bid_myers_banning.pdf",
+   "sha256": "59f05bee4911202b03e4034345ad99f36c9b1da9a059afdbe853b1e55a999b2a"
+  },
+  {
+   "id": "bid_quinn_banning",
+   "role": "bid",
+   "title": "Quinn Power Systems quotation 2130 Rev1 to City of Banning, generator and ATS (2019)",
+   "url": "https://banningca.gov/DocumentCenter/View/6722/Attachment-2---Quinn-Power-Systems-Quote-121019",
+   "file": "bid_quinn_banning.pdf",
+   "sha256": "3547dad35957efa8ad0ffecf69f9a33e0f58cbd4550a9c76445bc754435be080"
+  },
+  {
+   "id": "bid_polarity_holland",
+   "role": "bid",
+   "title": "Polarity Electric proposal, Holland BPW Unit 7 and 8 switchgear upgrade (2025)",
+   "url": "https://cityofholland.civicweb.net/document/421407/2026-01-12%20Polarity%20Electric%20Bid%20Proposal.pdf?handle=992B9B40AEDA45838B940FD79A3659E1",
+   "file": "bid_polarity_holland.pdf",
+   "sha256": "c5bf3b9ef65a441a4fd0f4aba0b221c0cbc5b9c8641c89bbfba2994dd867d592"
+  },
+  {
+   "id": "bid_wpi_webb",
+   "role": "bid",
+   "title": "Waukesha-Pearce Industries quote 060822-ER001 to Webb County, generator installations (2022)",
+   "url": "https://public.destinyhosted.com/webbcdocs/2022/REG/20220613_1023/13470_Waukehsa-Pearce_Generator_Proposal.pdf",
+   "file": "bid_wpi_webb.pdf",
+   "sha256": "875dc1fc91b674525b7f973d73efa2c0ac30fa0a227e7e71e5bdbeea65eafe8b"
+  },
+  {
+   "id": "bid_cummins_holland",
+   "role": "bid",
+   "title": "Cummins quotation Q-118538 to Holland BPW, two 550 kW gas gensets (2022)",
+   "url": "https://cityofholland.civicweb.net/document/159977/2022-08-08%20Cummins%20Proposal%20dated%20July%2026,%202022.pdf?handle=1F7BEB0C6185417680C198CA2A8D5616",
+   "file": "bid_cummins_holland.pdf",
+   "sha256": "a498b032bbab081ed8da760979e015299b5dc6714f498a43bbc06393ff5fb6df"
+  },
+  {
+   "id": "bid_cummins_ecorse",
+   "role": "bid",
+   "title": "Cummins proposal for Ecorse City Hall, 400 kW genset and transfer switch (2022)",
+   "url": "https://ecorse.civicweb.net/document/8028/",
+   "file": "bid_cummins_ecorse.pdf",
+   "sha256": "83114965b57792e4e216410dd7af438f4cc5c9aeeda8ecf6de1421c79e9ec543"
+  }
+ ]
+}

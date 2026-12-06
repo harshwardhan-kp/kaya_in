@@ -1,0 +1,1315 @@
+{
+ "summary": {
+  "spec_compliance": {
+   "pipeline": {
+    "dev": {
+     "deviate": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.6
+     },
+     "missing": {
+      "tp": 16,
+      "fp": 3,
+      "fn": 7,
+      "precision": 0.8421052631578947,
+      "recall": 0.6956521739130435
+     },
+     "status_accuracy": {
+      "n": 42,
+      "correct": 32
+     },
+     "gold_items": 48,
+     "extra_system_findings": 3
+    },
+    "heldout": {
+     "deviate": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 4,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "missing": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 4,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "status_accuracy": {
+      "n": 19,
+      "correct": 0
+     },
+     "gold_items": 22,
+     "extra_system_findings": 20
+    },
+    "all": {
+     "deviate": {
+      "tp": 3,
+      "fp": 3,
+      "fn": 6,
+      "precision": 0.5,
+      "recall": 0.3333333333333333
+     },
+     "missing": {
+      "tp": 16,
+      "fp": 8,
+      "fn": 11,
+      "precision": 0.6666666666666666,
+      "recall": 0.5925925925925926
+     },
+     "status_accuracy": {
+      "n": 61,
+      "correct": 32
+     },
+     "gold_items": 70,
+     "extra_system_findings": 23
+    }
+   },
+   "raw": {
+    "dev": {
+     "deviate": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "missing": {
+      "tp": 3,
+      "fp": 422,
+      "fn": 20,
+      "precision": 0.007058823529411765,
+      "recall": 0.13043478260869565
+     },
+     "status_accuracy": {
+      "n": 42,
+      "correct": 3
+     },
+     "gold_items": 48,
+     "extra_system_findings": 423
+    },
+    "heldout": {
+     "deviate": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "precision": null,
+      "recall": 0.0
+     },
+     "missing": {
+      "tp": 0,
+      "fp": 388,
+      "fn": 4,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "status_accuracy": {
+      "n": 19,
+      "correct": 0
+     },
+     "gold_items": 22,
+     "extra_system_findings": 380
+    },
+    "all": {
+     "deviate": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 9,
+      "precision": 0.0,
+      "recall": 0.0
+     },
+     "missing": {
+      "tp": 3,
+      "fp": 810,
+      "fn": 24,
+      "precision": 0.0036900369003690036,
+      "recall": 0.1111111111111111
+     },
+     "status_accuracy": {
+      "n": 61,
+      "correct": 3
+     },
+     "gold_items": 70,
+     "extra_system_findings": 803
+    }
+   }
+  },
+  "bid_leveling": {
+   "pipeline": {
+    "dev": {
+     "excluded": {
+      "tp": 7,
+      "fp": 7,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.875
+     },
+     "not_addressed": {
+      "tp": 9,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 27,
+      "correct": 17
+     },
+     "gold_items": 27
+    },
+    "heldout": {
+     "excluded": {
+      "tp": 15,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0
+     },
+     "not_addressed": {
+      "tp": 5,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.7142857142857143,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 27,
+      "correct": 20
+     },
+     "gold_items": 27
+    },
+    "all": {
+     "excluded": {
+      "tp": 22,
+      "fp": 12,
+      "fn": 1,
+      "precision": 0.6470588235294118,
+      "recall": 0.9565217391304348
+     },
+     "not_addressed": {
+      "tp": 14,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.7368421052631579,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 54,
+      "correct": 37
+     },
+     "gold_items": 54
+    }
+   },
+   "raw": {
+    "dev": {
+     "excluded": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "precision": null,
+      "recall": 0.0
+     },
+     "not_addressed": {
+      "tp": 9,
+      "fp": 18,
+      "fn": 0,
+      "precision": 0.3333333333333333,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 27,
+      "correct": 9
+     },
+     "gold_items": 27
+    },
+    "heldout": {
+     "excluded": {
+      "tp": 5,
+      "fp": 2,
+      "fn": 10,
+      "precision": 0.7142857142857143,
+      "recall": 0.3333333333333333
+     },
+     "not_addressed": {
+      "tp": 5,
+      "fp": 15,
+      "fn": 0,
+      "precision": 0.25,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 27,
+      "correct": 10
+     },
+     "gold_items": 27
+    },
+    "all": {
+     "excluded": {
+      "tp": 5,
+      "fp": 2,
+      "fn": 18,
+      "precision": 0.7142857142857143,
+      "recall": 0.21739130434782608
+     },
+     "not_addressed": {
+      "tp": 14,
+      "fp": 33,
+      "fn": 0,
+      "precision": 0.2978723404255319,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 54,
+      "correct": 19
+     },
+     "gold_items": 54
+    }
+   }
+  },
+  "cases": {
+   "spec_pairs": 10,
+   "spec_items": 70,
+   "bids": 6,
+   "bid_items": 54
+  }
+ },
+ "detail": {
+  "spec_compliance": [
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "voltage 480Y/277 or 208Y/120",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "indoor enclosure Type 1",
+    "gold": "deviate",
+    "system": "deviate"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "bus material copper",
+    "gold": "deviate",
+    "system": "deviate"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "bus plating silver",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "warranty six years",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "comply with NEMA PB 2",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "factory certified 30 cycle rating",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "communications Modbus/SCADA",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "voltage 480Y/277 or 208Y/120",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "indoor enclosure Type 1",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "bus material copper",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "bus plating silver",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "warranty six years",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "comply with NEMA PB 2",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "factory certified 30 cycle rating",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "communications Modbus/SCADA",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "voltage 480Y/277 or 208Y/120",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "indoor enclosure Type 1",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "bus material copper",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "bus plating silver",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "warranty six years",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "comply with NEMA PB 2",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "factory certified 30 cycle rating",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "communications Modbus/SCADA",
+    "gold": "unclear",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "system 480/277 or 208/120",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "60 Hz",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "bus insulated copper",
+    "gold": "deviate",
+    "system": "deviate"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "current density 1000 A/in2",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "MODBUS to BACnet meter gateway",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_siemens_rapidsbx",
+    "item": "future spaces 15 percent",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "system 480/277 or 208/120",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "60 Hz",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "bus insulated copper",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "current density 1000 A/in2",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "MODBUS to BACnet meter gateway",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_noark_mxs",
+    "item": "future spaces 15 percent",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "system 480/277 or 208/120",
+    "gold": "unclear",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "60 Hz",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "bus insulated copper",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "current density 1000 A/in2",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "mimic bus",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "MODBUS to BACnet meter gateway",
+    "gold": "unclear",
+    "system": "missing"
+   },
+   {
+    "split": "dev",
+    "case": "spec_txst_swbd__ds_modular_ul891",
+    "item": "future spaces 15 percent",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "fuel Grade DF-2",
+    "gold": "unclear",
+    "system": "deviate"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "engine speed 1800 rpm",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "permanent magnet excitation",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "warranty five years",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "EPA Tier (latest)",
+    "gold": "unclear",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "sound 85 dBA or less",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "UL 2200",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "steady-state voltage band 1 percent",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "168 hours run time prototype test",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "fuel Grade DF-2",
+    "gold": "comply",
+    "system": "deviate"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "engine speed 1800 rpm",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "permanent magnet excitation",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "warranty five years",
+    "gold": "deviate",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "EPA Tier (latest)",
+    "gold": "unclear",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "sound 85 dBA or less",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "UL 2200",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "steady-state voltage band 1 percent",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "168 hours run time prototype test",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "60 cycle",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "acceptable manufacturers Caterpillar, Cummins",
+    "gold": "deviate",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "60 cycle",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "acceptable manufacturers Caterpillar, Cummins",
+    "gold": "deviate",
+    "system": "not_found"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_siemens_rapidsbx",
+    "item": "(no gold item) System voltage: 600 V",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_noark_mxs",
+    "item": "(no gold item) System voltage: 600 V",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "dev",
+    "case": "spec_nu_swbd__ds_modular_ul891",
+    "item": "(no gold item) System voltage: 600 V",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "(no gold item) Voltage regulation: 10 percent",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "(no gold item) Frequency: 500 Hz",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "(no gold item) Sound level: 25 dB",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_sd175",
+    "item": "(no gold item) Fuel: diesel",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "(no gold item) Voltage regulation: 10 percent",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "(no gold item) Frequency: 500 Hz",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "(no gold item) Sound level: 25 dB",
+    "gold": "-",
+    "system": "deviate"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_nu_gen__ds_generac_md1000",
+    "item": "(no gold item) Fuel: diesel",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) Listing / standard: IEEE 100",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) Fuel: diesel",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) Engine speed: no more than 1800 RPM",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) Voltage regulation: plus or minus 2%",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) System voltage: 208 VAC",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_sd175",
+    "item": "(no gold item) System voltage: 480 VAC",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) Listing / standard: IEEE 100",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) Fuel: diesel",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) Engine speed: no more than 1800 RPM",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) Voltage regulation: plus or minus 2%",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) System voltage: 208 VAC",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout",
+    "case": "spec_txst_gen__ds_generac_md1000",
+    "item": "(no gold item) System voltage: 480 VAC",
+    "gold": "-",
+    "system": "unclear"
+   }
+  ],
+  "bid_leveling": [
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S1",
+    "gold": "included",
+    "system": "included"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S2",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S3",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S4",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S6",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S7",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S8",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Myers",
+    "scope": "S9",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S1",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S2",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S3",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S4",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S5",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S6",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Quinn",
+    "scope": "S9",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S1",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S2",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S3",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S4",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S5",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S6",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S7",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "dev",
+    "vendor": "Polarity",
+    "scope": "S9",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "WPI",
+    "scope": "S1",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "WPI",
+    "scope": "S2",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "WPI",
+    "scope": "S3",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "WPI",
+    "scope": "S4",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "WPI",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "WPI",
+    "scope": "S6",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "WPI",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "WPI",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "WPI",
+    "scope": "S9",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsHolland",
+    "scope": "S1",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsHolland",
+    "scope": "S2",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsHolland",
+    "scope": "S3",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsHolland",
+    "scope": "S4",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsHolland",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsHolland",
+    "scope": "S6",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsHolland",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsHolland",
+    "scope": "S8",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsHolland",
+    "scope": "S9",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsEcorse",
+    "scope": "S1",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsEcorse",
+    "scope": "S2",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsEcorse",
+    "scope": "S3",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsEcorse",
+    "scope": "S4",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsEcorse",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsEcorse",
+    "scope": "S6",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsEcorse",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsEcorse",
+    "scope": "S8",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout",
+    "vendor": "CumminsEcorse",
+    "scope": "S9",
+    "gold": "excluded",
+    "system": "excluded"
+   }
+  ]
+ }
+}

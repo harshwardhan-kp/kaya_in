@@ -1,0 +1,717 @@
+{
+ "scope": [
+  {
+   "id": "S1",
+   "description": "Freight to site"
+  },
+  {
+   "id": "S2",
+   "description": "Offloading and rigging at site"
+  },
+  {
+   "id": "S3",
+   "description": "Field installation"
+  },
+  {
+   "id": "S4",
+   "description": "Start-up and commissioning"
+  },
+  {
+   "id": "S5",
+   "description": "Third-party acceptance testing (NETA)"
+  },
+  {
+   "id": "S6",
+   "description": "Owner training"
+  },
+  {
+   "id": "S7",
+   "description": "Arc flash study"
+  },
+  {
+   "id": "S8",
+   "description": "Short-circuit and coordination study"
+  },
+  {
+   "id": "S9",
+   "description": "Permits"
+  }
+ ],
+ "spec_cases": [
+  {
+   "id": "spec_nu_swbd__ds_siemens_rapidsbx",
+   "split": "dev",
+   "spec": "spec_nu_swbd",
+   "datasheet": "ds_siemens_rapidsbx",
+   "items": [
+    {
+     "key": "voltage 480Y/277 or 208Y/120",
+     "label": "System voltage",
+     "value_re": "480/277",
+     "gold": "comply",
+     "note": "Siemens dual rated 208Y/120 or 480Y/277. Noark lists 480Y/277Vac. Modular says only 'up to 600VAC': ambiguous."
+    },
+    {
+     "key": "indoor enclosure Type 1",
+     "label": "Enclosure type",
+     "value_re": "Type 1",
+     "gold": "deviate",
+     "note": "Siemens is NEMA 3R Outdoor only. Noark and Modular offer Type 1 or 3R."
+    },
+    {
+     "key": "bus material copper",
+     "label": "Bus material",
+     "value_re": "copper",
+     "gold": "deviate",
+     "note": "Siemens: tin plated aluminum. Noark: copper bus. Modular: silver-plated copper."
+    },
+    {
+     "key": "bus plating silver",
+     "label": "Bus plating",
+     "value_re": "silver",
+     "gold": "deviate",
+     "note": "Siemens and Noark are tin plated. Modular standard is silver-plated copper."
+    },
+    {
+     "key": "warranty six years",
+     "label": "Warranty",
+     "value_re": "Six years",
+     "gold": "missing",
+     "note": "No warranty term in any of the three data sheets."
+    },
+    {
+     "key": "mimic bus",
+     "label": "Mimic bus",
+     "value_re": "required|mimic",
+     "gold": "missing",
+     "note": "No data sheet mentions a mimic bus."
+    },
+    {
+     "key": "comply with NEMA PB 2",
+     "label": "Listing / standard",
+     "value_re": "PB ?2",
+     "gold": "missing",
+     "note": "Siemens cites only UL 891. Noark and Modular cite NEMA PB-2."
+    },
+    {
+     "key": "factory certified 30 cycle rating",
+     "label": "(not in vocabulary)",
+     "value_re": "30 cycle",
+     "gold": "missing",
+     "note": "Requirement outside the extractor vocabulary. No data sheet states it."
+    },
+    {
+     "key": "communications Modbus/SCADA",
+     "label": "Communications",
+     "value_re": "Modbus",
+     "gold": "missing",
+     "note": "Noark and Modular mention communication devices without a protocol."
+    }
+   ]
+  },
+  {
+   "id": "spec_nu_swbd__ds_noark_mxs",
+   "split": "dev",
+   "spec": "spec_nu_swbd",
+   "datasheet": "ds_noark_mxs",
+   "items": [
+    {
+     "key": "voltage 480Y/277 or 208Y/120",
+     "label": "System voltage",
+     "value_re": "480/277",
+     "gold": "comply",
+     "note": "Siemens dual rated 208Y/120 or 480Y/277. Noark lists 480Y/277Vac. Modular says only 'up to 600VAC': ambiguous."
+    },
+    {
+     "key": "indoor enclosure Type 1",
+     "label": "Enclosure type",
+     "value_re": "Type 1",
+     "gold": "comply",
+     "note": "Siemens is NEMA 3R Outdoor only. Noark and Modular offer Type 1 or 3R."
+    },
+    {
+     "key": "bus material copper",
+     "label": "Bus material",
+     "value_re": "copper",
+     "gold": "comply",
+     "note": "Siemens: tin plated aluminum. Noark: copper bus. Modular: silver-plated copper."
+    },
+    {
+     "key": "bus plating silver",
+     "label": "Bus plating",
+     "value_re": "silver",
+     "gold": "deviate",
+     "note": "Siemens and Noark are tin plated. Modular standard is silver-plated copper."
+    },
+    {
+     "key": "warranty six years",
+     "label": "Warranty",
+     "value_re": "Six years",
+     "gold": "missing",
+     "note": "No warranty term in any of the three data sheets."
+    },
+    {
+     "key": "mimic bus",
+     "label": "Mimic bus",
+     "value_re": "required|mimic",
+     "gold": "missing",
+     "note": "No data sheet mentions a mimic bus."
+    },
+    {
+     "key": "comply with NEMA PB 2",
+     "label": "Listing / standard",
+     "value_re": "PB ?2",
+     "gold": "comply",
+     "note": "Siemens cites only UL 891. Noark and Modular cite NEMA PB-2."
+    },
+    {
+     "key": "factory certified 30 cycle rating",
+     "label": "(not in vocabulary)",
+     "value_re": "30 cycle",
+     "gold": "missing",
+     "note": "Requirement outside the extractor vocabulary. No data sheet states it."
+    },
+    {
+     "key": "communications Modbus/SCADA",
+     "label": "Communications",
+     "value_re": "Modbus",
+     "gold": "unclear",
+     "note": "Noark and Modular mention communication devices without a protocol."
+    }
+   ]
+  },
+  {
+   "id": "spec_nu_swbd__ds_modular_ul891",
+   "split": "dev",
+   "spec": "spec_nu_swbd",
+   "datasheet": "ds_modular_ul891",
+   "items": [
+    {
+     "key": "voltage 480Y/277 or 208Y/120",
+     "label": "System voltage",
+     "value_re": "480/277",
+     "gold": "unclear",
+     "note": "Siemens dual rated 208Y/120 or 480Y/277. Noark lists 480Y/277Vac. Modular says only 'up to 600VAC': ambiguous."
+    },
+    {
+     "key": "indoor enclosure Type 1",
+     "label": "Enclosure type",
+     "value_re": "Type 1",
+     "gold": "comply",
+     "note": "Siemens is NEMA 3R Outdoor only. Noark and Modular offer Type 1 or 3R."
+    },
+    {
+     "key": "bus material copper",
+     "label": "Bus material",
+     "value_re": "copper",
+     "gold": "comply",
+     "note": "Siemens: tin plated aluminum. Noark: copper bus. Modular: silver-plated copper."
+    },
+    {
+     "key": "bus plating silver",
+     "label": "Bus plating",
+     "value_re": "silver",
+     "gold": "comply",
+     "note": "Siemens and Noark are tin plated. Modular standard is silver-plated copper."
+    },
+    {
+     "key": "warranty six years",
+     "label": "Warranty",
+     "value_re": "Six years",
+     "gold": "missing",
+     "note": "No warranty term in any of the three data sheets."
+    },
+    {
+     "key": "mimic bus",
+     "label": "Mimic bus",
+     "value_re": "required|mimic",
+     "gold": "missing",
+     "note": "No data sheet mentions a mimic bus."
+    },
+    {
+     "key": "comply with NEMA PB 2",
+     "label": "Listing / standard",
+     "value_re": "PB ?2",
+     "gold": "comply",
+     "note": "Siemens cites only UL 891. Noark and Modular cite NEMA PB-2."
+    },
+    {
+     "key": "factory certified 30 cycle rating",
+     "label": "(not in vocabulary)",
+     "value_re": "30 cycle",
+     "gold": "missing",
+     "note": "Requirement outside the extractor vocabulary. No data sheet states it."
+    },
+    {
+     "key": "communications Modbus/SCADA",
+     "label": "Communications",
+     "value_re": "Modbus",
+     "gold": "unclear",
+     "note": "Noark and Modular mention communication devices without a protocol."
+    }
+   ]
+  },
+  {
+   "id": "spec_txst_swbd__ds_siemens_rapidsbx",
+   "split": "dev",
+   "spec": "spec_txst_swbd",
+   "datasheet": "ds_siemens_rapidsbx",
+   "items": [
+    {
+     "key": "system 480/277 or 208/120",
+     "label": "System voltage",
+     "value_re": "480/277",
+     "gold": "comply",
+     "note": "As above."
+    },
+    {
+     "key": "60 Hz",
+     "label": "Frequency",
+     "value_re": "60",
+     "gold": "missing",
+     "note": "None of the data sheets states a frequency."
+    },
+    {
+     "key": "bus insulated copper",
+     "label": "Bus material",
+     "value_re": "copper",
+     "gold": "deviate",
+     "note": "As above."
+    },
+    {
+     "key": "current density 1000 A/in2",
+     "label": "Bus current density",
+     "value_re": "1000",
+     "gold": "missing",
+     "note": "Only Modular states 1000A per sq in."
+    },
+    {
+     "key": "mimic bus",
+     "label": "Mimic bus",
+     "value_re": "required|mimic",
+     "gold": "missing",
+     "note": "As above."
+    },
+    {
+     "key": "MODBUS to BACnet meter gateway",
+     "label": "Communications",
+     "value_re": "MODBUS",
+     "gold": "missing",
+     "note": "As above."
+    },
+    {
+     "key": "future spaces 15 percent",
+     "label": "(not in vocabulary)",
+     "value_re": "15%",
+     "gold": "missing",
+     "note": "Requirement outside the extractor vocabulary. Siemens 'available unit space 28.75' is a size, not a 15 percent allowance."
+    }
+   ]
+  },
+  {
+   "id": "spec_txst_swbd__ds_noark_mxs",
+   "split": "dev",
+   "spec": "spec_txst_swbd",
+   "datasheet": "ds_noark_mxs",
+   "items": [
+    {
+     "key": "system 480/277 or 208/120",
+     "label": "System voltage",
+     "value_re": "480/277",
+     "gold": "comply",
+     "note": "As above."
+    },
+    {
+     "key": "60 Hz",
+     "label": "Frequency",
+     "value_re": "60",
+     "gold": "missing",
+     "note": "None of the data sheets states a frequency."
+    },
+    {
+     "key": "bus insulated copper",
+     "label": "Bus material",
+     "value_re": "copper",
+     "gold": "comply",
+     "note": "As above."
+    },
+    {
+     "key": "current density 1000 A/in2",
+     "label": "Bus current density",
+     "value_re": "1000",
+     "gold": "missing",
+     "note": "Only Modular states 1000A per sq in."
+    },
+    {
+     "key": "mimic bus",
+     "label": "Mimic bus",
+     "value_re": "required|mimic",
+     "gold": "missing",
+     "note": "As above."
+    },
+    {
+     "key": "MODBUS to BACnet meter gateway",
+     "label": "Communications",
+     "value_re": "MODBUS",
+     "gold": "unclear",
+     "note": "As above."
+    },
+    {
+     "key": "future spaces 15 percent",
+     "label": "(not in vocabulary)",
+     "value_re": "15%",
+     "gold": "missing",
+     "note": "Requirement outside the extractor vocabulary. Siemens 'available unit space 28.75' is a size, not a 15 percent allowance."
+    }
+   ]
+  },
+  {
+   "id": "spec_txst_swbd__ds_modular_ul891",
+   "split": "dev",
+   "spec": "spec_txst_swbd",
+   "datasheet": "ds_modular_ul891",
+   "items": [
+    {
+     "key": "system 480/277 or 208/120",
+     "label": "System voltage",
+     "value_re": "480/277",
+     "gold": "unclear",
+     "note": "As above."
+    },
+    {
+     "key": "60 Hz",
+     "label": "Frequency",
+     "value_re": "60",
+     "gold": "missing",
+     "note": "None of the data sheets states a frequency."
+    },
+    {
+     "key": "bus insulated copper",
+     "label": "Bus material",
+     "value_re": "copper",
+     "gold": "comply",
+     "note": "As above."
+    },
+    {
+     "key": "current density 1000 A/in2",
+     "label": "Bus current density",
+     "value_re": "1000",
+     "gold": "comply",
+     "note": "Only Modular states 1000A per sq in."
+    },
+    {
+     "key": "mimic bus",
+     "label": "Mimic bus",
+     "value_re": "required|mimic",
+     "gold": "missing",
+     "note": "As above."
+    },
+    {
+     "key": "MODBUS to BACnet meter gateway",
+     "label": "Communications",
+     "value_re": "MODBUS",
+     "gold": "unclear",
+     "note": "As above."
+    },
+    {
+     "key": "future spaces 15 percent",
+     "label": "(not in vocabulary)",
+     "value_re": "15%",
+     "gold": "missing",
+     "note": "Requirement outside the extractor vocabulary. Siemens 'available unit space 28.75' is a size, not a 15 percent allowance."
+    }
+   ]
+  },
+  {
+   "id": "spec_nu_gen__ds_generac_sd175",
+   "split": "heldout",
+   "spec": "spec_nu_gen",
+   "datasheet": "ds_generac_sd175",
+   "items": [
+    {
+     "key": "fuel Grade DF-2",
+     "label": "Fuel",
+     "value_re": "DF",
+     "gold": "unclear",
+     "note": "SD175: ultra low sulfur diesel (grade not named). MD1000: ultra low sulfur diesel #2."
+    },
+    {
+     "key": "engine speed 1800 rpm",
+     "label": "Engine speed",
+     "value_re": "1800",
+     "gold": "comply",
+     "note": "Both sheets: rated engine speed 1800 rpm."
+    },
+    {
+     "key": "permanent magnet excitation",
+     "label": "Excitation",
+     "value_re": "ermanent",
+     "gold": "comply",
+     "note": "SD175 standard excitation permanent magnet. MD1000 permanent magnet excitation."
+    },
+    {
+     "key": "warranty five years",
+     "label": "Warranty",
+     "value_re": "Five years",
+     "gold": "deviate",
+     "note": "Both: 2 year standard standby warranty, 5 year only as an option."
+    },
+    {
+     "key": "EPA Tier (latest)",
+     "label": "Emissions",
+     "value_re": "Tier",
+     "gold": "unclear",
+     "note": "SD175 'stationary emergency', MD1000 'Tier 2'. 'Latest Tier' is open to reading."
+    },
+    {
+     "key": "sound 85 dBA or less",
+     "label": "Sound level",
+     "value_re": "85",
+     "gold": "missing",
+     "note": "Neither sheet gives a dBA figure (SD175 points to another document)."
+    },
+    {
+     "key": "UL 2200",
+     "label": "Listing / standard",
+     "value_re": "2200",
+     "gold": "comply",
+     "note": "Both list UL2200."
+    },
+    {
+     "key": "steady-state voltage band 1 percent",
+     "label": "Voltage regulation",
+     "value_re": "1 percent",
+     "gold": "comply",
+     "note": "Both: regulation accuracy +/-0.25 percent, tighter than 1 percent."
+    },
+    {
+     "key": "168 hours run time prototype test",
+     "label": "(not in vocabulary)",
+     "value_re": "168",
+     "gold": "missing",
+     "note": "Requirement outside the extractor vocabulary. Neither sheet states it."
+    }
+   ]
+  },
+  {
+   "id": "spec_nu_gen__ds_generac_md1000",
+   "split": "heldout",
+   "spec": "spec_nu_gen",
+   "datasheet": "ds_generac_md1000",
+   "items": [
+    {
+     "key": "fuel Grade DF-2",
+     "label": "Fuel",
+     "value_re": "DF",
+     "gold": "comply",
+     "note": "SD175: ultra low sulfur diesel (grade not named). MD1000: ultra low sulfur diesel #2."
+    },
+    {
+     "key": "engine speed 1800 rpm",
+     "label": "Engine speed",
+     "value_re": "1800",
+     "gold": "comply",
+     "note": "Both sheets: rated engine speed 1800 rpm."
+    },
+    {
+     "key": "permanent magnet excitation",
+     "label": "Excitation",
+     "value_re": "ermanent",
+     "gold": "comply",
+     "note": "SD175 standard excitation permanent magnet. MD1000 permanent magnet excitation."
+    },
+    {
+     "key": "warranty five years",
+     "label": "Warranty",
+     "value_re": "Five years",
+     "gold": "deviate",
+     "note": "Both: 2 year standard standby warranty, 5 year only as an option."
+    },
+    {
+     "key": "EPA Tier (latest)",
+     "label": "Emissions",
+     "value_re": "Tier",
+     "gold": "unclear",
+     "note": "SD175 'stationary emergency', MD1000 'Tier 2'. 'Latest Tier' is open to reading."
+    },
+    {
+     "key": "sound 85 dBA or less",
+     "label": "Sound level",
+     "value_re": "85",
+     "gold": "missing",
+     "note": "Neither sheet gives a dBA figure (SD175 points to another document)."
+    },
+    {
+     "key": "UL 2200",
+     "label": "Listing / standard",
+     "value_re": "2200",
+     "gold": "comply",
+     "note": "Both list UL2200."
+    },
+    {
+     "key": "steady-state voltage band 1 percent",
+     "label": "Voltage regulation",
+     "value_re": "1 percent",
+     "gold": "comply",
+     "note": "Both: regulation accuracy +/-0.25 percent, tighter than 1 percent."
+    },
+    {
+     "key": "168 hours run time prototype test",
+     "label": "(not in vocabulary)",
+     "value_re": "168",
+     "gold": "missing",
+     "note": "Requirement outside the extractor vocabulary. Neither sheet states it."
+    }
+   ]
+  },
+  {
+   "id": "spec_txst_gen__ds_generac_sd175",
+   "split": "heldout",
+   "spec": "spec_txst_gen",
+   "datasheet": "ds_generac_sd175",
+   "items": [
+    {
+     "key": "60 cycle",
+     "label": "Frequency",
+     "value_re": "60",
+     "gold": "comply",
+     "note": "Both: 60 Hz."
+    },
+    {
+     "key": "acceptable manufacturers Caterpillar, Cummins",
+     "label": "(not in vocabulary)",
+     "value_re": "Caterpillar",
+     "gold": "deviate",
+     "note": "Both are Generac sets (MD1000 has a Perkins engine)."
+    }
+   ]
+  },
+  {
+   "id": "spec_txst_gen__ds_generac_md1000",
+   "split": "heldout",
+   "spec": "spec_txst_gen",
+   "datasheet": "ds_generac_md1000",
+   "items": [
+    {
+     "key": "60 cycle",
+     "label": "Frequency",
+     "value_re": "60",
+     "gold": "comply",
+     "note": "Both: 60 Hz."
+    },
+    {
+     "key": "acceptable manufacturers Caterpillar, Cummins",
+     "label": "(not in vocabulary)",
+     "value_re": "Caterpillar",
+     "gold": "deviate",
+     "note": "Both are Generac sets (MD1000 has a Perkins engine)."
+    }
+   ]
+  }
+ ],
+ "bid_cases": [
+  {
+   "split": "dev",
+   "doc": "bid_myers_banning",
+   "vendor": "Myers",
+   "gold": {
+    "S1": "included",
+    "S2": "included",
+    "S3": "excluded",
+    "S4": "excluded",
+    "S5": "excluded",
+    "S6": "excluded",
+    "S7": "excluded",
+    "S8": "excluded",
+    "S9": "not_addressed"
+   },
+   "note": "Freight FOB destination, offloading included. Excludes field installation, start-up, field testing, commissioning, training, studies. No permits line."
+  },
+  {
+   "split": "dev",
+   "doc": "bid_quinn_banning",
+   "vendor": "Quinn",
+   "gold": {
+    "S1": "included",
+    "S2": "excluded",
+    "S3": "included",
+    "S4": "included",
+    "S5": "not_addressed",
+    "S6": "included",
+    "S7": "not_addressed",
+    "S8": "not_addressed",
+    "S9": "included"
+   },
+   "note": "Freight to jobsite included, offload by others. Budget price covers installation. Startup, basic demonstration, SCAQMD permit included. No studies or testing line."
+  },
+  {
+   "split": "dev",
+   "doc": "bid_polarity_holland",
+   "vendor": "Polarity",
+   "gold": {
+    "S1": "not_addressed",
+    "S2": "not_addressed",
+    "S3": "included",
+    "S4": "included",
+    "S5": "included",
+    "S6": "not_addressed",
+    "S7": "excluded",
+    "S8": "not_addressed",
+    "S9": "not_addressed"
+   },
+   "note": "Installation contractor scope. Arc flash study excluded. No line on freight, rigging, training, other studies, permits."
+  },
+  {
+   "split": "heldout",
+   "doc": "bid_wpi_webb",
+   "vendor": "WPI",
+   "gold": {
+    "S1": "included",
+    "S2": "included",
+    "S3": "included",
+    "S4": "excluded",
+    "S5": "excluded",
+    "S6": "not_addressed",
+    "S7": "not_addressed",
+    "S8": "not_addressed",
+    "S9": "excluded"
+   },
+   "note": "Freight prepaid to jobsite, lifting support included. Startup and commissioning, third-party testing, permit fees excluded."
+  },
+  {
+   "split": "heldout",
+   "doc": "bid_cummins_holland",
+   "vendor": "CumminsHolland",
+   "gold": {
+    "S1": "included",
+    "S2": "excluded",
+    "S3": "excluded",
+    "S4": "included",
+    "S5": "excluded",
+    "S6": "excluded",
+    "S7": "not_addressed",
+    "S8": "excluded",
+    "S9": "excluded"
+   },
+   "note": "FOB origin freight prepaid (terms). Offloading, rigging and installation by others. Start-up included, NETA by others, owner training not provided, coordination study not provided, permits not included."
+  },
+  {
+   "split": "heldout",
+   "doc": "bid_cummins_ecorse",
+   "vendor": "CumminsEcorse",
+   "gold": {
+    "S1": "included",
+    "S2": "excluded",
+    "S3": "excluded",
+    "S4": "included",
+    "S5": "excluded",
+    "S6": "excluded",
+    "S7": "not_addressed",
+    "S8": "excluded",
+    "S9": "excluded"
+   },
+   "note": "Delivery to jobsite priced. Otherwise same notes as the Holland quote."
+  }
+ ],
+ "annotation": "Labels written by one annotator (the engineer who built Foreman, an AI-assisted workflow) from reading the source documents, before the held-out cases were run. Not independently double-labelled. Items marked unclear are ones where a human reviewer could reasonably go either way; they are scored as 'not a deviate or missing finding'."
+}

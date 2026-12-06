@@ -150,13 +150,33 @@ def _compare(req: Entry, sub: Entry) -> Tuple[str, str]:
     return "unclear", f"submittal '{sub.value}' only partly matches spec '{req_val}'"
 
 
-def check_entries(reqs: List[Entry], subs: List[Entry]) -> List[Dict[str, Any]]:
+def check_entries(reqs: List[Entry], subs: List[Entry], canonical: Optional[set] = None,
+                  list_valued: Optional[set] = None, soft: Optional[set] = None,
+                  mentioned: Optional[Any] = None) -> List[Dict[str, Any]]:
+    """canonical: labels that foreman.ingest wrote from a fixed vocabulary. A requirement with such a label is
+    only compared with submittal lines carrying the same label (no fuzzy match onto a different attribute).
+    mentioned(label) -> bool: True when the submittal text talks about that attribute somewhere even though no
+    value line could be read; a requirement with no line is then 'unclear' instead of 'missing'.
+    list_valued: the submittal lists several items under that label, so a value that is not listed is 'missing',
+    not a conflict. soft: a value that is not found is 'unclear' (a person decides)."""
+    canonical, list_valued, soft = canonical or set(), list_valued or set(), soft or set()
     rows = []
     for i, req in enumerate(reqs, start=1):
-        match, score, margin = _match_label(req, subs)
+        if req.label in canonical:
+            pool = [e for e in subs if e.label == req.label]
+            match, score, margin = _match_label(req, pool) if len(pool) != 1 else (pool[0], 1.0, 1.0)
+            if pool and len(pool) > 1 and score >= 0.99:
+                margin = 0.0  # two lines carry the same label: cannot tell which one applies
+        else:
+            match, score, margin = _match_label(req, subs)
         rid = f"REQ-{i:02d}"
         base = {"req_id": rid, "requirement": req.label, "spec_value": req.value}
         spec_src = source(req.doc, f"line {req.line}", req.raw)
+        if (match is None or score < 0.4) and mentioned and req.label in canonical and mentioned(req.label):
+            rows.append({**base, "status": "unclear", "confidence": 0.4,
+                         "explanation": "the submittal mentions this attribute but no value could be read from it: a person should check",
+                         "sources": [spec_src], "submittal_value": None})
+            continue
         if match is None or score < 0.4:
             rows.append({**base, "status": "missing", "confidence": 0.85,
                          "explanation": "the submittal has no line for this requirement",
@@ -169,6 +189,10 @@ def check_entries(reqs: List[Entry], subs: List[Entry]) -> List[Dict[str, Any]]:
                          "sources": [spec_src, sub_src], "submittal_value": match.value})
             continue
         status, why = _compare(req, match)
+        if status == "deviate" and req.label in list_valued:
+            status, why = "missing", f"the submittal lists '{match.value}', none of which states the required '{req.value}'"
+        elif status == "deviate" and req.label in soft:
+            status, why = "unclear", f"submittal '{match.value}' does not state the required '{req.value}' in a form that can be compared"
         conf = 0.95 if status in ("comply", "deviate") else 0.4
         conf *= min(1.0, 0.7 + score * 0.3)
         rows.append({**base, "status": status, "confidence": round(conf, 2), "explanation": why,
@@ -182,7 +206,8 @@ def extract_exceptions(subs: List[Entry]) -> List[Entry]:
 
 
 def run(spec_text: str, submittal_text: str, spec_name: str = "spec", submittal_name: str = "submittal",
-        vendor: Optional[str] = None) -> Dict[str, Any]:
+        vendor: Optional[str] = None, canonical: Optional[set] = None, list_valued: Optional[set] = None,
+        soft: Optional[set] = None, mentioned: Optional[Any] = None) -> Dict[str, Any]:
     t = Timer()
     reqs = parse_kv(spec_text, spec_name)
     subs_all = parse_kv(submittal_text, submittal_name)
@@ -193,7 +218,7 @@ def run(spec_text: str, submittal_text: str, spec_name: str = "spec", submittal_
         reasons.append("no 'label: value' requirement lines found in the spec")
     if not subs:
         reasons.append("no 'label: value' lines found in the submittal")
-    rows = check_entries(reqs, subs) if reqs and subs else []
+    rows = check_entries(reqs, subs, canonical, list_valued, soft, mentioned) if reqs and subs else []
     counts = {k: sum(1 for r in rows if r["status"] == k) for k in ("comply", "deviate", "missing", "unclear")}
     findings = []
     for r in rows:
