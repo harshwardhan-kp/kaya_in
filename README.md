@@ -78,7 +78,7 @@ and `delivery_risk`; a not-clean recommendation triggers `product_discovery`.
 * The cheapest bid (Northgrid, 477,500) is out: its submittal has 50 kA against a 65 kA spec, aluminum bus against tin-plated copper, 12 months warranty against 24, and its price validity ended 2026-12-02.
 * Voltara looks like 468,500 but excludes freight and commissioning and never mentions training. Priced from the other two bids' numbers, it levels to 515,000 and still wins against Calder (544,500).
 * Calder is not hidden: it carries escalation, no liquidated damages, and a lead time that starts after submittal approval.
-* History says Voltara runs 38.7 weeks typically and 44.7 at p90, so p90 arrival (2027-10-16) is after the 2027-09-15 need-by date, although the quote says 38 weeks. The award itself shows a 75% chance of being late.
+* History says Voltara runs 38.7 weeks typically and 46.2 at p90, so p90 arrival (2027-10-26) is after the 2027-09-15 need-by date, although the quote says 38 weeks. The award itself shows a 75% chance of being late.
 * Voltara's pre-qualification has no financial evidence, so the agent says `unknown` and asks a person. Its submittal has no warranty line, so it is `missing`, not assumed.
 * Existing transformer POs are flagged high risk. Backup products come from the catalogue, with shortfalls spelled out.
 

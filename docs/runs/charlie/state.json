@@ -5,7 +5,7 @@
     "prequal": {
       "status": "done",
       "input_hash": "e46680ec8d54d36c",
-      "finished": "2026-12-06T10:51:58+00:00",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "Aster": {
           "schema": "foreman.v1",
@@ -185,7 +185,7 @@
             ]
           },
           "run": {
-            "latency_ms": 1,
+            "latency_ms": 0,
             "models": [],
             "cost_usd": 0.0
           }
@@ -559,7 +559,7 @@
     "compliance": {
       "status": "done",
       "input_hash": "64d010e550c2a9b3",
-      "finished": "2026-12-06T10:51:58+00:00",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "Aster": {
           "schema": "foreman.v1",
@@ -2009,8 +2009,8 @@
     },
     "leveling": {
       "status": "done",
-      "input_hash": "c50c8340cacf0fa7",
-      "finished": "2026-12-06T10:51:58+00:00",
+      "input_hash": "89982c77a1b86e06",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "schema": "foreman.v1",
         "agent": "bid_leveling",
@@ -2394,44 +2394,53 @@
     "lead_time": {
       "status": "done",
       "input_hash": "ab0ee0d048f3583d",
-      "finished": "2026-12-06T10:51:58+00:00",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "schema": "foreman.v1",
         "agent": "lead_time",
         "status": "ok",
-        "confidence": 0.66,
+        "confidence": 0.63,
         "result": {
           "category": "laptop",
           "as_of": "2026-12-07",
           "n_records": 36,
           "vendor": "Brisa",
           "prediction": {
-            "basis": "vendor Brisa (14 orders)",
+            "basis": "vendor Brisa (14 orders), band calibrated on this history's own past forecast errors",
             "days": {
-              "p10": 42,
-              "p50": 48,
+              "p10": 37,
+              "p50": 53,
               "p90": 59
             },
             "weeks": {
-              "p10": 6.0,
-              "p50": 6.9,
-              "p90": 8.4
+              "p10": 5.2,
+              "p50": 7.6,
+              "p90": 8.5
             },
             "delivery_dates": {
-              "p10": "2027-01-18",
-              "p50": "2027-01-24",
+              "p10": "2027-01-13",
+              "p50": "2027-01-29",
               "p90": "2027-02-04"
             },
-            "order_date": "2026-12-07"
+            "order_date": "2026-12-07",
+            "error_calibration": {
+              "unadjusted_weeks": {
+                "p10": 5.2,
+                "p50": 6.9,
+                "p90": 8.5
+              },
+              "n_past_forecasts": 8,
+              "median_past_error_weeks": 0.7
+            }
           },
           "drivers": []
         },
         "findings": [
           {
             "id": "LT-RANGE",
-            "claim": "laptop: typically 6.9 weeks (p10 6, p90 8.4) based on vendor Brisa (14 orders)",
+            "claim": "laptop: typically 7.6 weeks (p10 5.2, p90 8.5) based on vendor Brisa (14 orders), band calibrated on this history's own past forecast errors",
             "status": "estimate",
-            "confidence": 0.66,
+            "confidence": 0.63,
             "sources": [
               {
                 "doc": "lead_history.csv",
@@ -2468,7 +2477,7 @@
     "risk": {
       "status": "done",
       "input_hash": "6fa551d689d44444",
-      "finished": "2026-12-06T10:51:58+00:00",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "schema": "foreman.v1",
         "agent": "delivery_risk",
@@ -2704,8 +2713,8 @@
     },
     "memo": {
       "status": "done",
-      "input_hash": "752ab8f26021334d",
-      "finished": "2026-12-06T10:51:58+00:00",
+      "input_hash": "a0e02941d14ecf67",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "headline": "Recommend Brisa at 367,750 leveled",
         "decision": {
@@ -2799,11 +2808,11 @@
         "lead_time_check": {
           "quoted_weeks": 7.0,
           "history_weeks": {
-            "p10": 6.0,
-            "p50": 6.9,
-            "p90": 8.4
+            "p10": 5.2,
+            "p50": 7.6,
+            "p90": 8.5
           },
-          "p50_date": "2027-01-24",
+          "p50_date": "2027-01-29",
           "p90_date": "2027-02-04",
           "need_by": "2027-03-15",
           "p90_after_need_by": false
@@ -2828,7 +2837,7 @@
             "irreversible": false
           }
         ],
-        "generated": "2026-12-06T10:51:58+00:00"
+        "generated": "2026-12-06T11:50:30+00:00"
       }
     }
   },
@@ -2836,11 +2845,11 @@
     "award": {
       "status": "pending",
       "memo_hash": "242e422ba7682132",
-      "opened": "2026-12-06T10:51:58+00:00",
+      "opened": "2026-12-06T11:50:30+00:00",
       "vendor": "Brisa",
       "question": "Approve awarding to Brisa?"
     }
   },
-  "started": "2026-12-06T10:51:58+00:00",
-  "finished": "2026-12-06T10:51:58+00:00"
+  "started": "2026-12-06T11:50:30+00:00",
+  "finished": "2026-12-06T11:50:30+00:00"
 }

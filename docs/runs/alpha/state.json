@@ -5,7 +5,7 @@
     "prequal": {
       "status": "done",
       "input_hash": "893c48ced6e6c16c",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "finished": "2026-12-06T11:58:06+00:00",
       "output": {
         "Calder": {
           "schema": "foreman.v1",
@@ -186,7 +186,7 @@
             "reasons": []
           },
           "run": {
-            "latency_ms": 1,
+            "latency_ms": 0,
             "models": [],
             "cost_usd": 0.0
           }
@@ -562,7 +562,7 @@
     "compliance": {
       "status": "done",
       "input_hash": "d61fc3c2d64421c1",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "finished": "2026-12-06T11:58:06+00:00",
       "output": {
         "Calder": {
           "schema": "foreman.v1",
@@ -1099,7 +1099,7 @@
             "reasons": []
           },
           "run": {
-            "latency_ms": 4,
+            "latency_ms": 3,
             "models": [],
             "cost_usd": 0.0
           }
@@ -1617,7 +1617,7 @@
             "reasons": []
           },
           "run": {
-            "latency_ms": 2,
+            "latency_ms": 1,
             "models": [],
             "cost_usd": 0.0
           }
@@ -1626,7 +1626,7 @@
           "schema": "foreman.v1",
           "agent": "spec_compliance",
           "status": "needs_human",
-          "confidence": 0.93,
+          "confidence": 0.89,
           "result": {
             "vendor": "Voltara",
             "verdict": "incomplete",
@@ -1862,7 +1862,7 @@
                 "requirement": "Warranty",
                 "spec_value": "minimum 24 months",
                 "status": "missing",
-                "confidence": 0.85,
+                "confidence": 0.35,
                 "explanation": "the submittal has no line for this requirement",
                 "sources": [
                   {
@@ -1871,7 +1871,8 @@
                     "quote": "B. Warranty: minimum 24 months"
                   }
                 ],
-                "submittal_value": null
+                "submittal_value": null,
+                "closest_match_score": 0.0
               }
             ],
             "declared_exceptions": [],
@@ -2105,7 +2106,7 @@
               "id": "REQ-11",
               "claim": "Warranty: missing, the submittal has no line for this requirement",
               "status": "missing",
-              "confidence": 0.85,
+              "confidence": 0.35,
               "sources": [
                 {
                   "doc": "spec_26_13_00.txt",
@@ -2135,8 +2136,8 @@
     },
     "leveling": {
       "status": "done",
-      "input_hash": "e87cb9cc00807121",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "input_hash": "c2854786fc109740",
+      "finished": "2026-12-06T11:58:06+00:00",
       "output": {
         "schema": "foreman.v1",
         "agent": "bid_leveling",
@@ -2533,12 +2534,12 @@
     "lead_time": {
       "status": "done",
       "input_hash": "214fce98ac7395b0",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "finished": "2026-12-06T11:58:06+00:00",
       "output": {
         "schema": "foreman.v1",
         "agent": "lead_time",
         "status": "ok",
-        "confidence": 0.68,
+        "confidence": 0.65,
         "result": {
           "category": "switchboard",
           "as_of": "2026-12-07",
@@ -2547,21 +2548,22 @@
           "prediction": {
             "basis": "vendor Voltara (10 orders)",
             "days": {
-              "p10": 234,
+              "p10": 219,
               "p50": 271,
-              "p90": 313
+              "p90": 323
             },
             "weeks": {
-              "p10": 33.4,
+              "p10": 31.2,
               "p50": 38.7,
-              "p90": 44.7
+              "p90": 46.2
             },
             "delivery_dates": {
-              "p10": "2027-07-29",
+              "p10": "2027-07-14",
               "p50": "2027-09-04",
-              "p90": "2027-10-16"
+              "p90": "2027-10-26"
             },
-            "order_date": "2026-12-07"
+            "order_date": "2026-12-07",
+            "error_calibration": null
           },
           "drivers": [
             {
@@ -2574,9 +2576,9 @@
         "findings": [
           {
             "id": "LT-RANGE",
-            "claim": "switchboard: typically 38.7 weeks (p10 33.4, p90 44.7) based on vendor Voltara (10 orders)",
+            "claim": "switchboard: typically 38.7 weeks (p10 31.2, p90 46.2) based on vendor Voltara (10 orders)",
             "status": "estimate",
-            "confidence": 0.68,
+            "confidence": 0.65,
             "sources": [
               {
                 "doc": "lead_history.csv",
@@ -2632,7 +2634,7 @@
     "risk": {
       "status": "done",
       "input_hash": "8179de0d3e37fadc",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "finished": "2026-12-06T11:58:06+00:00",
       "output": {
         "schema": "foreman.v1",
         "agent": "delivery_risk",
@@ -2968,7 +2970,7 @@
           ]
         },
         "run": {
-          "latency_ms": 1,
+          "latency_ms": 0,
           "models": [],
           "cost_usd": 0.0
         }
@@ -2977,7 +2979,7 @@
     "discovery": {
       "status": "done",
       "input_hash": "28afc90d0b8357d3",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "finished": "2026-12-06T11:58:06+00:00",
       "output": {
         "schema": "foreman.v1",
         "agent": "product_discovery",
@@ -3247,7 +3249,7 @@
           ]
         },
         "run": {
-          "latency_ms": 11,
+          "latency_ms": 16,
           "models": [],
           "cost_usd": 0.0
         }
@@ -3255,8 +3257,8 @@
     },
     "memo": {
       "status": "done",
-      "input_hash": "2e8c713d02fdcaec",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "input_hash": "c436cf9738102667",
+      "finished": "2026-12-06T11:58:06+00:00",
       "output": {
         "headline": "Recommend Voltara at 515,000 leveled",
         "decision": {
@@ -3274,7 +3276,7 @@
         "risks": [
           {
             "severity": "high",
-            "text": "History says Voltara deliveries run 38.7 weeks typically and up to 44.7 (p90): p90 arrival 2027-10-16 is after the need-by date 2027-09-15, though the quote says 38 weeks",
+            "text": "History says Voltara deliveries run 38.7 weeks typically and up to 46.2 (p90): p90 arrival 2027-10-26 is after the need-by date 2027-09-15, though the quote says 38 weeks",
             "sources": [
               {
                 "doc": "lead_history.csv",
@@ -3441,12 +3443,12 @@
         "lead_time_check": {
           "quoted_weeks": 38.0,
           "history_weeks": {
-            "p10": 33.4,
+            "p10": 31.2,
             "p50": 38.7,
-            "p90": 44.7
+            "p90": 46.2
           },
           "p50_date": "2027-09-04",
-          "p90_date": "2027-10-16",
+          "p90_date": "2027-10-26",
           "need_by": "2027-09-15",
           "p90_after_need_by": true
         },
@@ -3542,7 +3544,7 @@
             "irreversible": false
           }
         ],
-        "generated": "2026-12-06T10:38:04+00:00"
+        "generated": "2026-12-06T11:58:06+00:00"
       }
     }
   },
@@ -3550,11 +3552,11 @@
     "award": {
       "status": "pending",
       "memo_hash": "137a34d6d490ecb2",
-      "opened": "2026-12-06T10:38:04+00:00",
+      "opened": "2026-12-06T11:58:06+00:00",
       "vendor": "Voltara",
       "question": "Approve awarding to Voltara?"
     }
   },
-  "started": "2026-12-06T10:38:04+00:00",
-  "finished": "2026-12-06T10:38:04+00:00"
+  "started": "2026-12-06T11:58:06+00:00",
+  "finished": "2026-12-06T11:58:06+00:00"
 }

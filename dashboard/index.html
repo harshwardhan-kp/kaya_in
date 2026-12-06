@@ -122,7 +122,7 @@ pre.draft{white-space:pre-wrap;font:12.5px var(--mono);background:#12151a;border
 .log div:last-child{border-bottom:0}
 .log .tm{color:#525862;flex:none;width:64px;font-size:11px}
 .log .ev{color:var(--mute);flex:none;width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;letter-spacing:.02em}
-.log .tx{color:#c6c3bc;word-break:break-word;font-size:12px;flex:1}
+.log .tx{color:#cfccc4;word-break:break-word;font:12.5px/1.45 var(--sans);flex:1}
 /* live progress on the step strip while a run is in flight */
 .pipe{position:relative}
 .pipe.live:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:22%;background:linear-gradient(90deg,transparent,var(--acc),transparent);animation:scan 1.1s linear infinite}
@@ -259,18 +259,23 @@ function logView(){
   const L=snap.log||[];
   const t=e=>new Date(e.ts).toLocaleTimeString([], {hour12:false});
   const EV={specialist_call:'specialist call',step_start:'step start',step_done:'step done',step_skipped_already_done:'step skipped',gate_opened:'gate opened',gate_decision:'gate decision',draft_created:'draft created',step_not_needed:'not needed',crash_simulated:'crash simulated',workflow_start:'workflow start',workflow_done:'workflow done'};
+  const AGENTS={prequal:'Vendor pre-qualification',compliance:'Spec compliance',leveling:'Bid leveling',risk:'Delivery risk',discovery:'Product discovery',vendor_prequal:'Vendor pre-qualification',spec_compliance:'Spec compliance',bid_leveling:'Bid leveling',lead_time:'Lead time prediction',delivery_risk:'Delivery risk',product_discovery:'Product discovery',vendor_discovery:'Vendor discovery',document_ingest:'Document ingest',document_check:'Document check'};
+  const aname=a=>AGENTS[a]||String(a||'').replace(/_/g,' ');
+  const ST={ok:'ok',needs_human:'needs a person',error:'error'};
   const txt=e=>{switch(e.event){
-    case 'specialist_call':return `${e.agent} → ${e.status}, conf ${e.confidence}, ${e.findings} findings${e.schema_errors&&e.schema_errors.length?' SCHEMA ERRORS':''}`;
-    case 'step_start':return `${e.step} (inputs ${String(e.input_hash||'').slice(0,8)}…)`;
-    case 'step_skipped_already_done':return `${e.step}: same inputs, not repeated`;
-    case 'gate_opened':return `award gate opened for ${e.vendor}`;
-    case 'gate_decision':return `${e.decision} by ${e.by}`;
-    case 'draft_created':return `${e.what} to ${e.to}, sent=${e.sent}`;
-    case 'step_not_needed':return `${e.step}: ${e.reason}`;
-    case 'crash_simulated':return `simulated crash after ${e.after}`;
-    case 'workflow_start':return `goal: ${e.goal}`;
-    default:return e.step||''}};
-  return `<div class="card"><h3>Action log (${L.length} entries, every step and specialist call)</h3><div class="log">${L.slice().reverse().map(e=>`<div><span class="tm">${t(e)}</span><span class="ev">${esc(EV[e.event]||e.event)}</span><span class="tx">${esc(txt(e))}</span></div>`).join('')}</div></div>`}
+    case 'specialist_call':return `${aname(e.agent)} finished: ${ST[e.status]||String(e.status).replace(/_/g,' ')} with confidence ${e.confidence}, ${e.findings} finding${e.findings===1?'':'s'}${e.schema_errors&&e.schema_errors.length?' · schema errors':''}`;
+    case 'step_start':return `${aname(e.step)} started`;
+    case 'step_done':return `${aname(e.step)} done`;
+    case 'step_skipped_already_done':return `${aname(e.step)} had already run with the same inputs, so it was not repeated`;
+    case 'gate_opened':return `Award gate opened for ${e.vendor}, waiting for a person`;
+    case 'gate_decision':return `Award ${e.decision} by ${e.by}`;
+    case 'draft_created':return `${e.what} drafted for ${e.to}: ${e.sent?'sent':'not sent'}`;
+    case 'step_not_needed':return `${aname(e.step)} not needed: ${e.reason}`;
+    case 'crash_simulated':return `Simulated crash after ${aname(e.after)}; state saved for resume`;
+    case 'workflow_start':return `Run started. Goal: ${e.goal}`;
+    case 'workflow_done':return `Run finished`;
+    default:return e.step?aname(e.step):''}};
+  return `<div class="card"><h3>Action log: ${L.length} entries, every step and specialist call in plain language</h3><div class="log">${L.slice().reverse().map(e=>`<div><span class="tm">${t(e)}</span><span class="ev">${esc(EV[e.event]||e.event)}</span><span class="tx">${esc(txt(e))}</span></div>`).join('')}</div></div>`}
 
 function render(){
   tabs();const app=$('#app');

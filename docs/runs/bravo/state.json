@@ -5,7 +5,7 @@
     "prequal": {
       "status": "done",
       "input_hash": "7c779b1c62667f2b",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "Meridian": {
           "schema": "foreman.v1",
@@ -186,7 +186,7 @@
             "reasons": []
           },
           "run": {
-            "latency_ms": 1,
+            "latency_ms": 0,
             "models": [],
             "cost_usd": 0.0
           }
@@ -382,7 +382,7 @@
     "compliance": {
       "status": "done",
       "input_hash": "dc2b13de80a8b6b8",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "Meridian": {
           "schema": "foreman.v1",
@@ -1072,8 +1072,8 @@
     },
     "leveling": {
       "status": "done",
-      "input_hash": "2298e60a6355ba46",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "input_hash": "251327bd7471980c",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "schema": "foreman.v1",
         "agent": "bid_leveling",
@@ -1361,12 +1361,12 @@
     "lead_time": {
       "status": "done",
       "input_hash": "705c614904b829ad",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "schema": "foreman.v1",
         "agent": "lead_time",
         "status": "ok",
-        "confidence": 0.67,
+        "confidence": 0.66,
         "result": {
           "category": "generator",
           "as_of": "2026-12-07",
@@ -1375,21 +1375,22 @@
           "prediction": {
             "basis": "vendor Meridian (12 orders)",
             "days": {
-              "p10": 230,
+              "p10": 224,
               "p50": 260,
               "p90": 312
             },
             "weeks": {
-              "p10": 32.9,
+              "p10": 31.9,
               "p50": 37.1,
               "p90": 44.6
             },
             "delivery_dates": {
-              "p10": "2027-07-25",
+              "p10": "2027-07-19",
               "p50": "2027-08-24",
               "p90": "2027-10-15"
             },
-            "order_date": "2026-12-07"
+            "order_date": "2026-12-07",
+            "error_calibration": null
           },
           "drivers": [
             {
@@ -1402,9 +1403,9 @@
         "findings": [
           {
             "id": "LT-RANGE",
-            "claim": "generator: typically 37.1 weeks (p10 32.9, p90 44.6) based on vendor Meridian (12 orders)",
+            "claim": "generator: typically 37.1 weeks (p10 31.9, p90 44.6) based on vendor Meridian (12 orders)",
             "status": "estimate",
-            "confidence": 0.67,
+            "confidence": 0.66,
             "sources": [
               {
                 "doc": "lead_history.csv",
@@ -1441,7 +1442,7 @@
     "risk": {
       "status": "done",
       "input_hash": "fcc0c6ccc8e91449",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "schema": "foreman.v1",
         "agent": "delivery_risk",
@@ -1623,8 +1624,8 @@
     },
     "memo": {
       "status": "done",
-      "input_hash": "beb1d76594a2425b",
-      "finished": "2026-12-06T10:38:04+00:00",
+      "input_hash": "836857f9fcbb4e08",
+      "finished": "2026-12-06T11:50:30+00:00",
       "output": {
         "headline": "Recommend Meridian at 280,000 leveled",
         "decision": {
@@ -1685,7 +1686,7 @@
         "lead_time_check": {
           "quoted_weeks": 38.0,
           "history_weeks": {
-            "p10": 32.9,
+            "p10": 31.9,
             "p50": 37.1,
             "p90": 44.6
           },
@@ -1711,7 +1712,7 @@
             "irreversible": false
           }
         ],
-        "generated": "2026-12-06T10:38:04+00:00"
+        "generated": "2026-12-06T11:50:30+00:00"
       }
     }
   },
@@ -1719,11 +1720,11 @@
     "award": {
       "status": "pending",
       "memo_hash": "b9fa61aec64cc084",
-      "opened": "2026-12-06T10:38:04+00:00",
+      "opened": "2026-12-06T11:50:30+00:00",
       "vendor": "Meridian",
       "question": "Approve awarding to Meridian?"
     }
   },
-  "started": "2026-12-06T10:38:04+00:00",
-  "finished": "2026-12-06T10:38:04+00:00"
+  "started": "2026-12-06T11:50:30+00:00",
+  "finished": "2026-12-06T11:50:30+00:00"
 }
