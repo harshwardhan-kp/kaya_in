@@ -32,3 +32,34 @@ class IngestTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AlignTests(unittest.TestCase):
+    SPEC = ("PART 2 PRODUCTS\n"
+            "A. Short-circuit rating shall be a minimum of 65 kA at 480 V.\n"
+            "B. Maximum sound level shall not exceed 75 dBA at 10 ft.\n"
+            "C. Equipment shall comply with UL 891.\n"
+            "D. Provide a unicorn horn assembly with rainbow finish.\n")
+    DS = ("Short-circuit rating   100 kA at 480 V\n"
+          "Sound level   85 dBA at 10 ft\n"
+          "Listed to UL 891 and NEMA PB 2\n")
+
+    def test_numbers_codes_and_honest_fallback(self):
+        from foreman import align
+        r = {x["spec_value"][:12]: x["status"] for x in align.run(self.SPEC, self.DS)["result"]["requirements"]}
+        self.assertEqual(r["Short-circui"], "comply")
+        self.assertEqual(r["Maximum soun"], "deviate")
+        self.assertEqual(r["Equipment sh"], "comply")
+        self.assertIn(r["Provide a un"], ("missing", "unclear"))
+
+    def test_unit_conversion(self):
+        from foreman import align
+        q = align.quantities("rated 0.6 kV minimum")
+        self.assertEqual(q[0]["dim"], "voltage")
+        self.assertAlmostEqual(q[0]["val"], 600.0)
+
+    def test_doc_tools_text_in_and_bad_base64(self):
+        from foreman import doc_tools
+        out = doc_tools.document_check({"spec_text": self.SPEC, "datasheet_text": self.DS})
+        self.assertEqual(out["result"]["counts"]["deviate"], 1)
+        self.assertIn("error", doc_tools.document_check({"spec_pdf_base64": "!!!", "datasheet_text": self.DS}))

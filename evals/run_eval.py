@@ -74,7 +74,7 @@ def score_spec(mode):
         used = set()
         for it in c["items"]:
             sys_status = "not_found"
-            if not it["label"].startswith("("):
+            if mode == "generic" or not it["label"].startswith("("):
                 for i, r in enumerate(reqs):
                     if i in used and mode != "generic":
                         continue
@@ -168,7 +168,7 @@ def main():
     results["cases"] = {"spec_pairs": len(GOLD["spec_cases"]), "spec_items": sum(len(c["items"]) for c in GOLD["spec_cases"]),
                         "bids": len(GOLD["bid_cases"]), "bid_items": sum(len(c["gold"]) for c in GOLD["bid_cases"])}
     (HERE / "results.json").write_text(json.dumps({"summary": results, "detail": detail}, indent=1))
-    md = ["| Specialist | Mode | Split | Gold items | Finding class | Precision | Recall | TP / FP / FN | Status accuracy |", "|---|---|---|---|---|---|---|---|---|"]
+    md = ["| Specialist | Mode | Split | Gold items | Finding class | Precision (all findings) | Precision (gold items only) | Recall | TP / FP / FN | Status accuracy |", "|---|---|---|---|---|---|---|---|---|---|"]
     for sp_name, key, classes in (("spec_compliance", "spec_compliance", ("deviate", "missing")), ("bid_leveling", "bid_leveling", ("excluded", "not_addressed"))):
         for mode in (("pipeline", "generic", "raw") if key == "spec_compliance" else ("pipeline", "raw")):
             for split in ("dev", "heldout", "all"):
@@ -176,7 +176,7 @@ def main():
                 for i, cls in enumerate(classes):
                     c = t[cls]
                     acc = t["status_accuracy"]
-                    md.append(f"| {sp_name if i == 0 else ''} | {mode if i == 0 else ''} | {split if i == 0 else ''} | {t['gold_items'] if i == 0 else ''} | {cls} | {fmt(c['precision'])} | {fmt(c['recall'])} | {c['tp']} / {c['fp']} / {c['fn']} | {(str(acc['correct']) + ' / ' + str(acc['n'])) if i == 0 else ''} |")
+                    md.append(f"| {sp_name if i == 0 else ''} | {mode if i == 0 else ''} | {split if i == 0 else ''} | {t['gold_items'] if i == 0 else ''} | {cls} | {fmt(c['precision'])} | {fmt(c.get('precision_gold_only', c['precision']))} | {fmt(c['recall'])} | {c['tp']} / {c['fp']} / {c['fn']} | {(str(acc['correct']) + ' / ' + str(acc['n'])) if i == 0 else ''} |")
     (HERE / "results.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
     print(json.dumps(results["cases"]))

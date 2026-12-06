@@ -193,43 +193,57 @@ See [docs/CONFIDENCE.md](docs/CONFIDENCE.md): every rule that sets a confidence 
 
 ## Real documents: PDF ingestion and measured accuracy
 
-`python -m foreman ingest FILE.pdf --kind spec|datasheet|bid` turns a PDF into the plain text the specialists read, and `python -m foreman check-docs SPEC.pdf DATASHEET.pdf` runs spec compliance on two PDFs. It uses `pdftotext -layout` when present, with a pure-Python fallback that only handles Flate-compressed text streams. Scanned PDFs return a warning and go to a person. Ingestion handles dot leaders, column tables, wrapped lines, repeated headers and footers, and prose requirements. `foreman/spec_compliance.py` got small optional parameters so the ingested labels are only compared with datasheet lines of the same label.
+`python -m foreman ingest FILE.pdf --kind spec|datasheet|bid` turns a PDF into plain text. `python -m foreman check-docs SPEC.pdf DATASHEET.pdf` runs spec compliance on two PDFs in either of two modes:
 
-**Eval set.** 15 public documents, listed by URL and SHA-256 in `evals/data/manifest.json` (not committed; `python evals/fetch.py` downloads and verifies them). 10 spec/datasheet pairs (70 requirement items) and 6 bid cases (9 scope items each, 54 items). Gold labels are in `evals/data/gold.json`. Run `python evals/run_eval.py`.
+* `generic` (default): `foreman/align.py`. No product vocabulary. It cuts each spec sentence into standard codes (UL 891, ASHRAE 15), numeric limits with units (minimum, maximum, exact; unit conversion), and content words, aligns it to the datasheet line that covers those words (IDF weighted), compares numbers, and looks codes up anywhere in the datasheet. If alignment confidence is low it says `unclear` (a person checks); it says `missing` only when nothing on the datasheet talks about the requirement. Each finding cites both documents.
+* `switchgear`: the round-1 path in `foreman/ingest.py`, which maps lines onto a fixed switchboard attribute vocabulary. Good on switchboards, useless elsewhere.
 
-* Dev split: switchboard specs (Northwestern, Texas State) with Siemens RapidSBx, Noark MxS and Modular UL891 sheets; bids Myers/Banning, Quinn/Banning, Polarity/Holland. Rules were adjusted using these.
-* Held-out split: generator specs (Northwestern, Texas State) with Generac SD175 and MD1000 sheets; bids WPI/Webb County, Cummins/Holland, Cummins/Ecorse. No rule was adjusted after looking at held-out results. Disclosure: held-out was run once before tuning (`evals/results_v0_before_tuning.json`) and again after tuning on dev.
-* Gold labels come from one annotator (AI-assisted), written before the held-out run. N is small. Treat the numbers as a rough guide, not a benchmark.
-* "raw" feeds `pdftotext` output straight to the specialist with no ingestion, to show what the ingestion layer adds.
+PDF text comes from `pdftotext -layout` when present, with a pure-Python fallback for Flate-compressed text streams. Scanned PDFs return a warning and go to a person.
+From MCP or HTTP, `foreman/doc_tools.py` takes inline text or base64 PDF bytes (`document_ingest`, `document_check`); wiring into the tool registry is owned by the MCP batch.
 
-| Specialist | Mode | Split | Gold items | Finding class | Precision | Recall | TP / FP / FN | Status accuracy |
-|---|---|---|---|---|---|---|---|---|
-| spec_compliance | pipeline | dev | 48 | deviate | 1.00 | 0.60 | 3 / 0 / 2 | 32 / 42 |
-|  |  |  |  | missing | 0.84 | 0.70 | 16 / 3 / 7 |  |
-| spec_compliance | pipeline | heldout | 22 | deviate | 0.00 | 0.00 | 0 / 3 / 4 | 0 / 19 |
-|  |  |  |  | missing | 0.00 | 0.00 | 0 / 5 / 4 |  |
-| spec_compliance | pipeline | all | 70 | deviate | 0.50 | 0.33 | 3 / 3 / 6 | 32 / 61 |
-|  |  |  |  | missing | 0.67 | 0.59 | 16 / 8 / 11 |  |
-| spec_compliance | raw | dev | 48 | deviate | 0.00 | 0.00 | 0 / 2 / 5 | 3 / 42 |
-|  |  |  |  | missing | 0.01 | 0.13 | 3 / 422 / 20 |  |
-| spec_compliance | raw | heldout | 22 | deviate | n/a | 0.00 | 0 / 0 / 4 | 0 / 19 |
-|  |  |  |  | missing | 0.00 | 0.00 | 0 / 388 / 4 |  |
-| spec_compliance | raw | all | 70 | deviate | 0.00 | 0.00 | 0 / 2 / 9 | 3 / 61 |
-|  |  |  |  | missing | 0.00 | 0.11 | 3 / 810 / 24 |  |
-| bid_leveling | pipeline | dev | 27 | excluded | 0.50 | 0.88 | 7 / 7 / 1 | 17 / 27 |
-|  |  |  |  | not_addressed | 0.75 | 1.00 | 9 / 3 / 0 |  |
-| bid_leveling | pipeline | heldout | 27 | excluded | 0.75 | 1.00 | 15 / 5 / 0 | 20 / 27 |
-|  |  |  |  | not_addressed | 0.71 | 1.00 | 5 / 2 / 0 |  |
-| bid_leveling | pipeline | all | 54 | excluded | 0.65 | 0.96 | 22 / 12 / 1 | 37 / 54 |
-|  |  |  |  | not_addressed | 0.74 | 1.00 | 14 / 5 / 0 |  |
-| bid_leveling | raw | dev | 27 | excluded | n/a | 0.00 | 0 / 0 / 8 | 9 / 27 |
-|  |  |  |  | not_addressed | 0.33 | 1.00 | 9 / 18 / 0 |  |
-| bid_leveling | raw | heldout | 27 | excluded | 0.71 | 0.33 | 5 / 2 / 10 | 10 / 27 |
-|  |  |  |  | not_addressed | 0.25 | 1.00 | 5 / 15 / 0 |  |
-| bid_leveling | raw | all | 54 | excluded | 0.71 | 0.22 | 5 / 2 / 18 | 19 / 54 |
-|  |  |  |  | not_addressed | 0.30 | 1.00 | 14 / 33 / 0 |  |
+**Eval set.** 21 public documents listed by URL and SHA-256 in `evals/data/manifest.json` (not committed; `python evals/fetch.py` downloads and verifies). Gold labels are in `evals/data/gold.json`; run `python evals/run_eval.py`.
 
-Reading the table: the dev numbers are partly tuned, so they are optimistic. The held-out spec numbers are poor: the attribute vocabulary was built for switchboards and does not cover generator terms (table rows with a unit column, frequency regulation, manufacturer lists, THD, NFPA wording), and the specialist hands most of those items to a person as `missing` or `unclear` rather than guessing. Bid exclusion recall is high but precision is mid (about 0.5 to 0.75): merged text blocks from multi-column proposals make some included scope look excluded. Both are known limits.
+* Dev (70 spec items, 6 bid cases): switchboard specs (Northwestern, Texas State) against Siemens, Noark and Modular sheets; generator specs against Generac sheets; bids Myers/Banning, Quinn/Banning, Polarity/Holland, WPI/Webb, Cummins/Holland, Cummins/Ecorse. The generator cases and the last three bids were the round-1 held-out set. They were seen in round 1, so they are dev now.
+* Fresh held-out (22 spec items, 3 new categories): University of Houston chiller spec with the Trane CenTraVac catalog; Texas State pump spec with the Grundfos CR guide; Texas State pad-mount transformer spec with the ERMCO brochure. Labels were written from the documents before the generic matcher was run on them. There are no fresh held-out bids yet, so bid numbers below are dev only.
+* The generic matcher was run on the fresh held-out set once (4 of 22 status correct, `evals/results_round2_first_run.json`). The harness had a bug that day, which I fixed first. After that I fixed two matcher bugs: standard codes written as "AHRI Standard 550/590" were not read, and "not to exceed" was read as a minimum. The first came from the held-out failure. The post-fix number (6 of 22) is therefore not a clean held-out score. No threshold was tuned on it.
+* Gold labels come from one annotator (AI-assisted). N is small. Treat the numbers as a rough guide.
+* "Precision (all findings)" counts every system finding with no gold label as a false positive. "Gold items only" counts only labelled items. Generic mode reads every requirement sentence, so most of its findings are unlabelled.
+* `raw` feeds `pdftotext` output to the line-based specialist with no ingestion.
+
+| Specialist | Mode | Split | Gold items | Finding class | Precision (all findings) | Precision (gold items only) | Recall | TP / FP / FN | Status accuracy |
+|---|---|---|---|---|---|---|---|---|---|
+| spec_compliance | pipeline | dev | 70 | deviate | 0.50 | 0.60 | 0.33 | 3 / 3 / 6 | 32 / 61 |
+|  |  |  |  | missing | 0.67 | 0.80 | 0.59 | 16 / 8 / 11 |  |
+| spec_compliance | pipeline | heldout | 22 | deviate | n/a | n/a | 0.00 | 0 / 0 / 3 | 0 / 22 |
+|  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 2 / 9 |  |
+| spec_compliance | pipeline | all | 92 | deviate | 0.50 | 0.60 | 0.25 | 3 / 3 / 9 | 32 / 83 |
+|  |  |  |  | missing | 0.62 | 0.80 | 0.44 | 16 / 10 / 20 |  |
+| spec_compliance | generic | dev | 70 | deviate | 0.00 | 0.00 | 0.00 | 0 / 3 / 9 | 12 / 61 |
+|  |  |  |  | missing | 0.03 | 0.54 | 0.26 | 7 / 268 / 20 |  |
+| spec_compliance | generic | heldout | 22 | deviate | 0.00 | n/a | 0.00 | 0 / 2 / 3 | 6 / 22 |
+|  |  |  |  | missing | 0.05 | 0.60 | 0.33 | 3 / 61 / 6 |  |
+| spec_compliance | generic | all | 92 | deviate | 0.00 | 0.00 | 0.00 | 0 / 5 / 12 | 18 / 83 |
+|  |  |  |  | missing | 0.03 | 0.56 | 0.28 | 10 / 329 / 26 |  |
+| spec_compliance | raw | dev | 70 | deviate | 0.00 | n/a | 0.00 | 0 / 2 / 9 | 3 / 61 |
+|  |  |  |  | missing | 0.00 | 0.19 | 0.11 | 3 / 810 / 24 |  |
+| spec_compliance | raw | heldout | 22 | deviate | 0.00 | n/a | 0.00 | 0 / 3 / 3 | 0 / 22 |
+|  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 167 / 9 |  |
+| spec_compliance | raw | all | 92 | deviate | 0.00 | n/a | 0.00 | 0 / 5 / 12 | 3 / 83 |
+|  |  |  |  | missing | 0.00 | 0.19 | 0.08 | 3 / 977 / 33 |  |
+| bid_leveling | pipeline | dev | 54 | excluded | 0.65 | 0.65 | 0.96 | 22 / 12 / 1 | 37 / 54 |
+|  |  |  |  | not_addressed | 0.74 | 0.74 | 1.00 | 14 / 5 / 0 |  |
+| bid_leveling | pipeline | heldout | 0 | excluded | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 0 |
+|  |  |  |  | not_addressed | n/a | n/a | n/a | 0 / 0 / 0 |  |
+| bid_leveling | pipeline | all | 54 | excluded | 0.65 | 0.65 | 0.96 | 22 / 12 / 1 | 37 / 54 |
+|  |  |  |  | not_addressed | 0.74 | 0.74 | 1.00 | 14 / 5 / 0 |  |
+| bid_leveling | raw | dev | 54 | excluded | 0.71 | 0.71 | 0.22 | 5 / 2 / 18 | 19 / 54 |
+|  |  |  |  | not_addressed | 0.30 | 0.30 | 1.00 | 14 / 33 / 0 |  |
+| bid_leveling | raw | heldout | 0 | excluded | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 0 |
+|  |  |  |  | not_addressed | n/a | n/a | n/a | 0 / 0 / 0 |  |
+| bid_leveling | raw | all | 54 | excluded | 0.71 | 0.71 | 0.22 | 5 / 2 / 18 | 19 / 54 |
+|  |  |  |  | not_addressed | 0.30 | 0.30 | 1.00 | 14 / 33 / 0 |  |
+
+Reading the table: the generic matcher does not reach useful accuracy on `deviate`: 0 of 12 deviations found on dev and 0 of 3 on the fresh held-out set, because most real deviations are qualitative (copper vs aluminium, single-stage vs multistage), and a word-overlap matcher cannot tell that two lines disagree. It marks most items `unclear`, which is the honest answer, but that only sends them to a person. It is more useful for standard codes and numeric limits, and for flagging items the datasheet does not address. The switchgear mode is better on its own category and does nothing on others. Bid exclusion precision is mid (0.5 to 0.75): proposals with merged multi-column text make some included scope look excluded. These are known limits.
 
 ## Vocabulary, not answers
 The specialists use domain vocabulary (scope items, spec clauses, lead-time categories). That vocabulary is how they read documents. It is not a table of answers: results come from the files you give it, and with no evidence they hand off instead of guessing. Shown on a synthetic laptop spec (see above), where new vocabulary had to be added; not yet on a real non-electrical tender.

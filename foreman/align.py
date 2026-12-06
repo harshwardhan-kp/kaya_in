@@ -54,11 +54,11 @@ _UNIT_ALT = "|".join(sorted((re.escape(u) for u in _U2D), key=len, reverse=True)
 _NUM = r"[-+]?\d[\d,]*(?:\.\d+)?"
 _Q_AFTER = re.compile(rf"(?<![\w.])(?P<n>{_NUM})\s*(?:-\s*)?(?P<u>{_UNIT_ALT}|%)(?![A-Za-z])", re.I)
 _Q_BEFORE = re.compile(rf"(?<![\w])(?P<u>{_UNIT_ALT})\s{{2,}}(?:[A-Za-z/]+\s{{2,}})?(?P<n>{_NUM})(?![\w.])", re.I)
-_GE = re.compile(r"(minimum|min\.?|at least|not less than|no less than|or greater|or more|or higher|greater than|exceed(?:s|ing)? )", re.I)
+_GE = re.compile(r"(minimum|min\.?|at least|not less than|no less than|or greater|or more|or higher|greater than)", re.I)
 _LE = re.compile(r"(maximum|max\.?|at most|not (?:to )?exceed|not more than|no more than|up to|or less|or lower|less than|below)", re.I)
 
 _CODE = re.compile(r"\b(UL|NEMA|IEEE|ANSI|ASTM|NFPA|ASME|AHRI|ASHRAE|ISO|IEC|CSA|NSF|FM|NETA|ICC|IBC|CARB|EPA|NEC|AWWA|ASSE|SSPMA|SAE|ABMA|AGMA|DIN|EN|OSHA|CISPR|NSPS|HI)"
-                   r"[\s\-]*((?:[A-Z]{1,3}[\s\-]?)?\d[\w.]*(?:[\-/]\d[\w.]*)*)", re.I)
+                   r"[\s\-]*(?:(?:Standard|Std\.?|No\.?)\s+)?((?:[A-Z]{1,3}[\s\-]?)?\d[\w.]*(?:[\-/]\d[\w.]*)*)", re.I)
 
 _MODAL = re.compile(r"\b(shall|must|not exceeding|up to|only|prohibited|provide[sd]?|furnish\w*|required|requires?|minimum|maximum|not (?:to )?exceed|at least|comply|"
                     r"conform\w*|listed|rated|designed|suitable|capable|equipped|include[sd]?|constructed|accordance)\b", re.I)
@@ -99,6 +99,7 @@ def _to_base(n: float, unit: str) -> Optional[Tuple[str, float]]:
 
 def quantities(text: str, table: bool = False) -> List[Dict[str, Any]]:
     out = []
+    prev_end = 0
     for m in _Q_AFTER.finditer(text or ""):
         try:
             n = float(m.group("n").replace(",", ""))
@@ -106,13 +107,16 @@ def quantities(text: str, table: bool = False) -> List[Dict[str, Any]]:
             continue
         b = _to_base(n, m.group("u"))
         if b:
-            ctx_b = text[max(0, m.start() - 34): m.start()]
+            ctx_b = text[max(prev_end, m.start() - 34): m.start()]
             ctx_a = text[m.end(): m.end() + 22]
+            prev_end = m.end()
             op = "eq"
-            if _GE.search(ctx_b) or re.match(r"\s*(?:\)|,)?\s*(?:minimum|min|or greater|or more|or higher)", ctx_a, re.I):
-                op = "ge"
+            if re.search(r"\b(?:at|@|for|per|of)\s*$", ctx_b, re.I) and out:
+                op = "cond"  # 'at 480 V', 'at 10 ft': the condition under which the limit applies, not a limit
             elif _LE.search(ctx_b) or re.match(r"\s*(?:\)|,)?\s*(?:maximum|max|or less|or lower)", ctx_a, re.I):
                 op = "le"
+            elif _GE.search(ctx_b) or re.match(r"\s*(?:\)|,)?\s*(?:minimum|min|or greater|or more|or higher)", ctx_a, re.I):
+                op = "ge"
             out.append({"dim": b[0], "val": b[1], "op": op, "text": m.group(0).strip()})
     if table:
         for m in _Q_BEFORE.finditer(text or ""):
@@ -272,7 +276,7 @@ def _best(req_tok: set, req_q: List[Dict[str, Any]], segs, idf, inv):
 
 
 def _cmp(req_q: Dict[str, Any], ds_q: List[Dict[str, Any]]) -> Tuple[str, str]:
-    vals = [q for q in ds_q if q["dim"] == req_q["dim"]]
+    vals = [q for q in ds_q if q["dim"] == req_q["dim"] and q["op"] != "cond"]
     if not vals:
         return "none", "the aligned datasheet line has no number of the same kind"
     r = req_q["val"]
@@ -303,6 +307,7 @@ def check(spec_text: str, ds_texts: List[str], spec_name: str, ds_name: str) -> 
     segs = datasheet_segments(ds_texts, ds_name)
     idf, inv = _idf_index(segs)
     ds_norm = re.sub(r"[^A-Z0-9.]", "", "\n".join(ds_texts).upper())
+    ds_codes = {c for t in ds_texts for c in codes_in(t)}
     rows, k = [], 0
     for st in spec_statements(spec_text):
         ok, _why = is_requirement(st["text"])
@@ -318,8 +323,8 @@ def check(spec_text: str, ds_texts: List[str], spec_name: str, ds_name: str) -> 
         base = {"req_id": f"REQ-{k:02d}", "requirement": label, "spec_value": s}
         spec_src = source(spec_name, f"line {st['line']}", s[:220])
         seg, score, margin = _best(rt, rq, segs, idf, inv)
-        miss = [c for c in rc if c not in ds_norm]
-        hit = [c for c in rc if c in ds_norm]
+        miss = [c for c in rc if c not in ds_codes and c not in ds_norm]
+        hit = [c for c in rc if c in ds_codes or c in ds_norm]
         results = []
         if rq:
             if seg is None or score < T_WEAK:
@@ -327,7 +332,7 @@ def check(spec_text: str, ds_texts: List[str], spec_name: str, ds_name: str) -> 
             elif score < (T_NUM if any(q['dim'] in {x['dim'] for x in rq} for q in seg['q']) else T_STRONG) or margin < 0.0:
                 results.append(("unclear", f"closest datasheet line is only a partial match (score {score:.2f})"))
             else:
-                for q in rq:
+                for q in [x for x in rq if x["op"] != "cond"] or rq:
                     r = _cmp(q, seg["q"])
                     results.append(("unclear", r[1]) if r[0] == "none" else r)
         elif not rc:
