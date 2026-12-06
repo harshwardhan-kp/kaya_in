@@ -360,8 +360,8 @@ footer(s, 6)
 s = slide()
 kicker(s, "Demo: the award memo")
 headline(s, "Ten risks, each with a source you can open. The lead-time check is the one that matters.")
-s.shapes.add_picture("/tmp/mv/shots/hero.png", Inches(0.9), Inches(2.45), width=Inches(8.35))
-s.shapes.add_picture("/tmp/mv/shots/gate.png", Inches(0.9), Inches(4.78), width=Inches(4.1))
+s.shapes.add_picture("/tmp/kaya_in/docs/deck/assets/hero.png", Inches(0.9), Inches(2.45), width=Inches(8.35))
+s.shapes.add_picture("/tmp/kaya_in/docs/deck/assets/gate.png", Inches(0.9), Inches(4.78), width=Inches(4.1))
 text(s, 5.2, 4.9, 4.05, 1.4,
      "Live dashboard, same run: the memo above, the approval gate below. Every risk on the page opens to its source line; the gate is the only step that cannot be undone.",
      size=11, color=DIM, line_spacing=1.25)
