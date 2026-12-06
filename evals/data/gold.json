@@ -617,6 +617,187 @@
     }
    ],
    "origin": "round-1 held-out, used as dev from round 2"
+  },
+  {
+   "id": "spec_uh_chiller__ds_trane_ctv",
+   "split": "heldout",
+   "spec": "spec_uh_chiller",
+   "datasheet": "ds_trane_ctv",
+   "items": [
+    {
+     "key": "AHRI 550/590",
+     "label": "(new category)",
+     "value_re": "550/590",
+     "gold": "comply",
+     "note": "Trane catalog cites AHRI Standard 550/590."
+    },
+    {
+     "key": "UL 465",
+     "label": "(new category)",
+     "value_re": "UL 465",
+     "gold": "missing",
+     "note": "Trane lists some models as UL listed but never cites UL 465."
+    },
+    {
+     "key": "ASME Section VIII",
+     "label": "(new category)",
+     "value_re": "ASME Section VIII",
+     "gold": "comply",
+     "note": "Trane cites ASME Section VIII Division I."
+    },
+    {
+     "key": "ASHRAE 15",
+     "label": "(new category)",
+     "value_re": "ASHRAE Standard 15",
+     "gold": "comply",
+     "note": "Trane cites ANSI/ASHRAE 15."
+    },
+    {
+     "key": "ASHRAE 90.1",
+     "label": "(new category)",
+     "value_re": "90\\.1",
+     "gold": "missing",
+     "note": "No mention of ASHRAE 90.1 in the catalog."
+    },
+    {
+     "key": "hermetically sealed squirrel cage motor",
+     "label": "(new category)",
+     "value_re": "hermetically sealed low-slip",
+     "gold": "comply",
+     "note": "Trane: hermetically sealed two-pole squirrel cage induction motors."
+    },
+    {
+     "key": "carbon rupture disc on evaporator",
+     "label": "(new category)",
+     "value_re": "carbon rupture disc",
+     "gold": "comply",
+     "note": "Trane evaporator incorporates a carbon rupture disc per ASHRAE 15."
+    }
+   ],
+   "origin": "round-2 fresh held-out (new categories)"
+  },
+  {
+   "id": "spec_txst_pump__ds_grundfos_cr",
+   "split": "heldout",
+   "spec": "spec_txst_pump",
+   "datasheet": "ds_grundfos_cr",
+   "items": [
+    {
+     "key": "circulator 125 psi 225 F",
+     "label": "(new category)",
+     "value_re": "125 ?psi",
+     "gold": "comply",
+     "note": "CR: operating pressure 16 to 30 bar (232 psi and up), max liquid temperature 120 C (248 F)."
+    },
+    {
+     "key": "single stage end-suction",
+     "label": "(new category)",
+     "value_re": "single stage",
+     "gold": "deviate",
+     "note": "CR pumps are vertical multistage, not single-stage end-suction."
+    },
+    {
+     "key": "drip-proof motors",
+     "label": "(new category)",
+     "value_re": "Provide drip",
+     "gold": "deviate",
+     "note": "CR motors are totally enclosed (TEFC), not drip-proof."
+    },
+    {
+     "key": "mechanical shaft seals",
+     "label": "(new category)",
+     "value_re": "mechanical shafts? seals",
+     "gold": "comply",
+     "note": "CR has mechanical shaft seals."
+    },
+    {
+     "key": "UL 778",
+     "label": "(new category)",
+     "value_re": "UL 778",
+     "gold": "missing",
+     "note": "Not cited in the Grundfos guide."
+    },
+    {
+     "key": "ASME stamped tank 125 psi",
+     "label": "(new category)",
+     "value_re": "ASME Code",
+     "gold": "missing",
+     "note": "The guide covers pumps, not a pressure tank."
+    },
+    {
+     "key": "stainless steel fitted, iron body",
+     "label": "(new category)",
+     "value_re": "Stainless steel fitted",
+     "gold": "comply",
+     "note": "CR: cast iron head and base with stainless steel parts."
+    }
+   ],
+   "origin": "round-2 fresh held-out (new categories)"
+  },
+  {
+   "id": "spec_txst_xfmr__ds_ermco_3ph",
+   "split": "heldout",
+   "spec": "spec_txst_xfmr",
+   "datasheet": "ds_ermco_3ph",
+   "items": [
+    {
+     "key": "copper wound",
+     "label": "(new category)",
+     "value_re": "copper wound",
+     "gold": "missing",
+     "note": "ERMCO brochure does not state winding material."
+    },
+    {
+     "key": "55 degree C rating",
+     "label": "(new category)",
+     "value_re": "55 degree",
+     "gold": "deviate",
+     "note": "ERMCO: oil-filled, 65 C rise."
+    },
+    {
+     "key": "1 inch drain valve with sampler",
+     "label": "(new category)",
+     "value_re": "Drain Valve",
+     "gold": "comply",
+     "note": "ERMCO standard: 1 inch drain with sampler and fill plug."
+    },
+    {
+     "key": "FR-3 oil",
+     "label": "(new category)",
+     "value_re": "FR-3",
+     "gold": "missing",
+     "note": "ERMCO says oil-filled, does not name FR-3."
+    },
+    {
+     "key": "lifting lugs",
+     "label": "(new category)",
+     "value_re": "Lifting lugs",
+     "gold": "missing",
+     "note": "Not stated in the brochure."
+    },
+    {
+     "key": "nitrogen blanket",
+     "label": "(new category)",
+     "value_re": "Nitrogen blanket",
+     "gold": "missing",
+     "note": "Not stated."
+    },
+    {
+     "key": "dial-type thermometer",
+     "label": "(new category)",
+     "value_re": "Dial-type",
+     "gold": "missing",
+     "note": "Not stated."
+    },
+    {
+     "key": "3 phase pad-mount",
+     "label": "(new category)",
+     "value_re": "3 phase Pad",
+     "gold": "comply",
+     "note": "Three-phase pad-mounted transformer brochure."
+    }
+   ],
+   "origin": "round-2 fresh held-out (new categories)"
   }
  ],
  "bid_cases": [

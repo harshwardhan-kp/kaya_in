@@ -120,6 +120,60 @@
    "url": "https://ecorse.civicweb.net/document/8028/",
    "file": "bid_cummins_ecorse.pdf",
    "sha256": "83114965b57792e4e216410dd7af438f4cc5c9aeeda8ecf6de1421c79e9ec543"
+  },
+  {
+   "id": "spec_uh_chiller",
+   "role": "spec",
+   "title": "University of Houston Master Specification 23 6416 Centrifugal Water Chillers (08.2023)",
+   "url": "https://www.uh.edu/facilities-planning-construction/vendor-resources/owners-design-criteria/master-specs/pdf/23-6416-centrifugal-chillers-08.2023.pdf",
+   "file": "spec_uh_chiller.pdf",
+   "sha256": "2a2fd6f7cf23139666982396a898f12b60f5483251e23a9e133117b218f18396",
+   "set": "round-2 fresh held-out"
+  },
+  {
+   "id": "spec_txst_pump",
+   "role": "spec",
+   "title": "Texas State University, Section 22 11 23 Domestic Water Pumps (Jan 2015)",
+   "url": "https://docs.gato.txst.edu/141166/22_11_23-Domestic-Water-Pumps.pdf",
+   "file": "spec_txst_pump.pdf",
+   "sha256": "f71c1c49aec8f0551003bea69ffa4711221d7f60fdc6c4aac224b34e55e41c1c",
+   "set": "round-2 fresh held-out"
+  },
+  {
+   "id": "spec_txst_xfmr",
+   "role": "spec",
+   "title": "Texas State University, Section 26 12 19 25 kV Pad-Mounted Liquid-Filled Transformers (Feb 2026)",
+   "url": "https://docs.gato.txst.edu/773162/26_12_19-%2025KV%20Pad-Mounted-Liquid-Filled-Med-Volt-Transformers.pdf",
+   "file": "spec_txst_xfmr.pdf",
+   "sha256": "c43e94e5c16460b71c6202ff32aaab310d5a6f66ac1c30f5619ef8e4e73c75ba",
+   "set": "round-2 fresh held-out"
+  },
+  {
+   "id": "ds_trane_ctv",
+   "role": "datasheet",
+   "title": "Trane CenTraVac water-cooled chillers product catalog CTV-PRC021B-EN (06/30/2022)",
+   "url": "https://www.tranehk.com/files/Products/CTV-PRC021B-EN_06302022.pdf",
+   "file": "ds_trane_ctv.pdf",
+   "sha256": "bbf44af073e1705971a90a8668f79af35d7b8c2f5ab22f077f9a0f03600976b5",
+   "set": "round-2 fresh held-out"
+  },
+  {
+   "id": "ds_grundfos_cr",
+   "role": "datasheet",
+   "title": "Grundfos CR, CRI, CRN product guide (literature 6014742)",
+   "url": "https://api.grundfos.com/literature/Grundfosliterature-6014742.pdf",
+   "file": "ds_grundfos_cr.pdf",
+   "sha256": "acdfd5a442cb02d404a5d3321ce5033b87bb43c2c6e2a44aac55f6353492a858",
+   "set": "round-2 fresh held-out"
+  },
+  {
+   "id": "ds_ermco_3ph",
+   "role": "datasheet",
+   "title": "ERMCO three-phase pad-mounted distribution transformer brochure (rev 12/19/25)",
+   "url": "https://www.ermco-eci.com/wp-content/uploads/2026/01/ThreePhPadMnt-Final.pdf",
+   "file": "ds_ermco_3ph.pdf",
+   "sha256": "110d2dbf040f431c1fc4c34ad3bc59984619430b53c17f3d782058ab9724be6b",
+   "set": "round-2 fresh held-out"
   }
  ]
 }
