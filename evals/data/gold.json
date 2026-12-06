@@ -986,6 +986,194 @@
      "note": "ACH580-01 is a six-pulse drive with DC choke."
     }
    ]
+  },
+  {
+   "id": "spec_uh_panel__ds_sqd_nq",
+   "split": "heldout2",
+   "spec": "spec_uh_panel",
+   "datasheet": "ds_sqd_nq",
+   "origin": "round-3 held-out B (labelled before any run)",
+   "items": [
+    {
+     "key": "UL 67",
+     "label": "(generic)",
+     "value_re": "UL 67",
+     "gold": "missing",
+     "note": "Brochure never cites UL 67 (0 text hits)."
+    },
+    {
+     "key": "NEMA PB 1",
+     "label": "(generic)",
+     "value_re": "PB ?1",
+     "gold": "missing",
+     "note": "No NEMA PB 1 in the brochure."
+    },
+    {
+     "key": "Belleville washers",
+     "label": "(generic)",
+     "value_re": "Belleville",
+     "gold": "missing",
+     "note": "Not mentioned."
+    },
+    {
+     "key": "enclosure NEMA Type 1 indoor / 3R outdoor",
+     "label": "(generic)",
+     "value_re": "(?i)Type 1",
+     "gold": "comply",
+     "note": "Brochure lists enclosure types 1, 3R, 4/4X, 5, 12."
+    },
+    {
+     "key": "current limiting up to 200,000 A",
+     "label": "(generic)",
+     "value_re": "200,000",
+     "gold": "comply",
+     "note": "Brochure gives 200,000 A maximum series ratings."
+    }
+   ]
+  },
+  {
+   "id": "spec_nu_ahu__ds_trane_clch",
+   "split": "heldout2",
+   "spec": "spec_nu_ahu",
+   "datasheet": "ds_trane_clch",
+   "origin": "round-3 held-out B (labelled before any run)",
+   "items": [
+    {
+     "key": "ANSI/AHRI 430",
+     "label": "(generic)",
+     "value_re": "430",
+     "gold": "comply",
+     "note": "Trane: AHRI Standard 430-certified air-handling unit."
+    },
+    {
+     "key": "AHRI 410",
+     "label": "(generic)",
+     "value_re": "410",
+     "gold": "comply",
+     "note": "Trane: AHRI Standard 410-certified coils."
+    },
+    {
+     "key": "AHRI 260",
+     "label": "(generic)",
+     "value_re": "260",
+     "gold": "comply",
+     "note": "Trane cites AHRI Standard 260 sound testing."
+    },
+    {
+     "key": "NFPA 90A",
+     "label": "(generic)",
+     "value_re": "90A",
+     "gold": "comply",
+     "note": "Trane: panel assembly shall comply with NFPA 90A."
+    },
+    {
+     "key": "NFPA 90B",
+     "label": "(generic)",
+     "value_re": "90B",
+     "gold": "missing",
+     "note": "No NFPA 90B in the catalog."
+    },
+    {
+     "key": "AMCA 210",
+     "label": "(generic)",
+     "value_re": "AMCA 210|AMCA-210",
+     "gold": "missing",
+     "note": "Catalog cites AMCA 204 and 511, not 210."
+    },
+    {
+     "key": "ARI 270",
+     "label": "(generic)",
+     "value_re": "270",
+     "gold": "missing",
+     "note": "No ARI 270."
+    },
+    {
+     "key": "ANSI/UL 900",
+     "label": "(generic)",
+     "value_re": "UL 900",
+     "gold": "missing",
+     "note": "No UL 900."
+    },
+    {
+     "key": "AMCA 611",
+     "label": "(generic)",
+     "value_re": "611",
+     "gold": "missing",
+     "note": "No AMCA 611."
+    },
+    {
+     "key": "ISO 9614",
+     "label": "(generic)",
+     "value_re": "9614",
+     "gold": "missing",
+     "note": "No ISO 9614."
+    },
+    {
+     "key": "5 year warranty",
+     "label": "(generic)",
+     "value_re": "(?i)warrant",
+     "gold": "missing",
+     "note": "Catalog states no warranty term."
+    }
+   ]
+  },
+  {
+   "id": "spec_uh_ups__ds_vertiv_apm",
+   "split": "heldout2",
+   "spec": "spec_uh_ups",
+   "datasheet": "ds_vertiv_apm",
+   "origin": "round-3 held-out B (labelled before any run)",
+   "items": [
+    {
+     "key": "UL 1778",
+     "label": "(generic)",
+     "value_re": "1778",
+     "gold": "missing",
+     "note": "Brochure cites IEC/EN 62040, not UL 1778."
+    },
+    {
+     "key": "NFPA 75",
+     "label": "(generic)",
+     "value_re": "NFPA 75|75",
+     "gold": "missing",
+     "note": "No NFPA 75."
+    },
+    {
+     "key": "input THD 5% max",
+     "label": "(generic)",
+     "value_re": "(?i)THD",
+     "gold": "comply",
+     "note": "Input THDI <5% (<=3% on another model)."
+    },
+    {
+     "key": "efficiency 95% at full load",
+     "label": "(generic)",
+     "value_re": "(?i)efficiency",
+     "gold": "comply",
+     "note": "95 to 96% on-line double conversion for load above 30%."
+    },
+    {
+     "key": "output frequency +-0.1%",
+     "label": "(generic)",
+     "value_re": "0\\.1",
+     "gold": "comply",
+     "note": "Output frequency stability +-0.02%."
+    },
+    {
+     "key": "ambient 32 to 104 F",
+     "label": "(generic)",
+     "value_re": "104",
+     "gold": "comply",
+     "note": "Operating temperature 0 to 40 C."
+    },
+    {
+     "key": "overload 125% for 10 minutes",
+     "label": "(generic)",
+     "value_re": "125",
+     "gold": "comply",
+     "note": "Brochure lists 125% for 10 minutes."
+    }
+   ]
   }
  ],
  "bid_cases": [
@@ -1132,6 +1320,60 @@
     "S9": "included"
    },
    "note": "FOB jobsite freight, crane setting included. NETA by others. Permit included in gas installation line."
+  },
+  {
+   "split": "heldout2",
+   "doc": "bid_dodge",
+   "vendor": "TotalEnergy",
+   "origin": "round-3 held-out B (labelled before any run)",
+   "gold": {
+    "S1": "included",
+    "S2": "excluded",
+    "S3": "excluded",
+    "S4": "included",
+    "S5": "excluded",
+    "S6": "included",
+    "S7": "not_addressed",
+    "S8": "excluded",
+    "S9": "excluded"
+   },
+   "note": "Freight priced. Off-loading, installation, NETA, studies by others. Start-up and training included. Permits not included."
+  },
+  {
+   "split": "heldout2",
+   "doc": "bid_madeira",
+   "vendor": "IPS",
+   "origin": "round-3 held-out B (labelled before any run)",
+   "gold": {
+    "S1": "included",
+    "S2": "included",
+    "S3": "included",
+    "S4": "included",
+    "S5": "excluded",
+    "S6": "not_addressed",
+    "S7": "not_addressed",
+    "S8": "not_addressed",
+    "S9": "not_addressed"
+   },
+   "note": "Freight to jobsite priced. Off-loading and installation listed. Start-up and load test quoted. NETA by others. Training, studies, permits not mentioned."
+  },
+  {
+   "split": "heldout2",
+   "doc": "bid_westford",
+   "vendor": "FMPower",
+   "origin": "round-3 held-out B (labelled before any run)",
+   "gold": {
+    "S1": "included",
+    "S2": "not_addressed",
+    "S3": "included",
+    "S4": "included",
+    "S5": "not_addressed",
+    "S6": "not_addressed",
+    "S7": "not_addressed",
+    "S8": "not_addressed",
+    "S9": "included"
+   },
+   "note": "Sale and delivery, installation, NFPA 110 startup and commissioning, permits and inspection included. Nothing on rigging, NETA, training or studies."
   }
  ],
  "annotation": "Labels written by one annotator (the engineer who built Foreman, an AI-assisted workflow) from reading the source documents, before the held-out cases were run. Not independently double-labelled. Items marked unclear are ones where a human reviewer could reasonably go either way; they are scored as 'not a deviate or missing finding'. Round 2: the round-1 held-out cases are now dev cases (they were seen). A fresh held-out set (new categories) was added after the generic matcher was frozen."

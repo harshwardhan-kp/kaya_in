@@ -246,6 +246,87 @@
    "file": "bid_stonemtn.pdf",
    "sha256": "f998df80bc9e55e0340594cfe2f90f0b301ccbe2951b753b4514947a91d32b0c",
    "set": "round-2 true held-out"
+  },
+  {
+   "id": "spec_uh_panel",
+   "role": "spec",
+   "title": "University of Houston Section 26 24 16 Panelboards (public master spec, rev. 1/29/2018)",
+   "url": "https://www.uh.edu/facilities-planning-construction/vendor-resources/owners-design-criteria/master-specs/pdf/26-24-16-panelboards.pdf",
+   "file": "spec_uh_panel.pdf",
+   "sha256": "698a6515da781e48077d7417618af828e232c00422fcc6cd146ed0c0912297fa",
+   "set": "round-3 held-out B"
+  },
+  {
+   "id": "ds_sqd_nq",
+   "role": "datasheet",
+   "title": "Square D NQ, NF, I-Line and QMB panelboard products brochure",
+   "url": "https://images.salsify.com/image/upload/s--6gPdR7U8--/ce1201ae1851f2de76cbf846ec406cfb9de43add.pdf",
+   "file": "ds_sqd_nq.pdf",
+   "sha256": "dbc85eced3b04e6aadb268106a9f12812065eeb7185faa28fa04185a3b144b1b",
+   "set": "round-3 held-out B"
+  },
+  {
+   "id": "spec_nu_ahu",
+   "role": "spec",
+   "title": "Northwestern University Section 23 7323 Factory Fabricated Custom Air Handling Units",
+   "url": "https://www.northwestern.edu/facilities/docs/construction/design_guidelines/23_hvac/NU_23%207323%20-%20FACTORY%20FABRICATED%20CUSTOM%20AIR%20HANDLING%20UNITS.pdf",
+   "file": "spec_nu_ahu.pdf",
+   "sha256": "3ac153b1b95f3cc4b41c2f8a9c4399cd12dd4b61ad968ebac8efd608626de17e",
+   "set": "round-3 held-out B"
+  },
+  {
+   "id": "ds_trane_clch",
+   "role": "datasheet",
+   "title": "Trane Performance Climate Changer air handlers catalog CLCH-PRC032D-EN (12/01/2025)",
+   "url": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Product%20Catalog/CLCH-PRC032D-EN_12012025.pdf",
+   "file": "ds_trane_clch.pdf",
+   "sha256": "e8571543c9b7329a82cae07e113d5e51637bd7c886e68a73e32dd542fac3a3ba",
+   "set": "round-3 held-out B"
+  },
+  {
+   "id": "spec_uh_ups",
+   "role": "spec",
+   "title": "University of Houston Section 26 33 53 Static Uninterruptible Power Supply (08/2020)",
+   "url": "https://www.uh.edu/facilities-planning-construction/vendor-resources/owners-design-criteria/master-specs/div-26-10-5-2020/26-3353-static-uninterruptible-power-supply-08.2020.pdf",
+   "file": "spec_uh_ups.pdf",
+   "sha256": "e98753d9f27a71ab2ce263fb43fdaa82c93d6df926b704a7de95dba3c95a02bd",
+   "set": "round-3 held-out B"
+  },
+  {
+   "id": "ds_vertiv_apm",
+   "role": "datasheet",
+   "title": "Vertiv Liebert APM 30-600 kW UPS brochure",
+   "url": "https://www.vertiv.com/globalassets/products/critical-power/uninterruptible-power-supplies-ups/liebert-apm-30-600-kw-brochure-english.pdf",
+   "file": "ds_vertiv_apm.pdf",
+   "sha256": "7ebd01593e0c9f40c3aaef04880d6af19f07c6f887d37d4647e80ae4aff3c3b1",
+   "set": "round-3 held-out B"
+  },
+  {
+   "id": "bid_dodge",
+   "role": "bid",
+   "title": "Total Energy Systems quote 0026967243, Dodgeville WI EMS facility Kohler KG80 generator (03/20/2023)",
+   "url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/dodgevllwi-meet-7875a7e12c584b169ab027715cddd67f/ITEM-Attachment-001-c4408b2d96c04cd49a9548ce9ed550f3.pdf",
+   "file": "bid_dodge.pdf",
+   "sha256": "7d2967141e7123a7b2d9d5a2fca1586e99e8b1779d02b3602e41ef87e8d1af56",
+   "set": "round-3 held-out B"
+  },
+  {
+   "id": "bid_madeira",
+   "role": "bid",
+   "title": "IPS Power Systems proposal IPS-45760, Madeira Beach FL public works Kohler KG100 generator (07/23/2025)",
+   "url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/mdrabchfl-meet-71215df17e744d15a5108cbb613474ae/ITEM-Attachment-001-d87c1f9b0bcf43beab7bdbb24189a940.pdf",
+   "file": "bid_madeira.pdf",
+   "sha256": "4c55358acfd151916a96013019a3551dfd12fd4a6ce77898570a44387536c771",
+   "set": "round-3 held-out B"
+  },
+  {
+   "id": "bid_westford",
+   "role": "bid",
+   "title": "FM Power Systems generator proposal, Robinson School Westford MA (08/07/2026)",
+   "url": "https://data.westfordma.gov/capital/attachments/8548-1.pdf",
+   "file": "bid_westford.pdf",
+   "sha256": "1f4402544de96a012f6863dbe408e4f1f139885377be567aa9d9ba9d0b3283ae",
+   "set": "round-3 held-out B"
   }
  ]
 }

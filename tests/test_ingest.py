@@ -113,3 +113,14 @@ class DocToolsInlineText(unittest.TestCase):
         reqs = [r["requirement"] for r in d["result"]["requirements"]]
         self.assertEqual(len(reqs), 3)
         self.assertTrue(any("Warranty" in r for r in reqs))
+
+
+class GroupedHandoff(unittest.TestCase):
+    def test_unmatched_rows_are_one_handoff_finding(self):
+        from foreman import doc_tools
+        spec = "Switchboard shall be UL 891 listed.\nWarranty shall be five years.\nEnclosure shall be NEMA 3R.\n"
+        d = doc_tools.document_check({"spec_text": spec, "datasheet_text": "UL 891 listed switchboard.\nEnclosure NEMA 3R.\n"})
+        ids = [f["id"] if "id" in f else f.get("finding_id") for f in d["findings"]]
+        self.assertEqual(sum(1 for f in d["findings"] if "needs_review" in str(f)), 1)
+        self.assertEqual(len(d["result"]["handoff"]), 1)
+        self.assertEqual(len(d["result"]["requirements"]), 3)

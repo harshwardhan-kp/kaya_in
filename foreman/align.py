@@ -390,8 +390,18 @@ def run(spec_text: str, ds_texts: Any, spec_name: str = "spec", ds_name: str = "
         from . import llm_compare as lc
         rows, llm_info = lc.refine(rows, "\n".join(ds_texts), ds_name, None if llm_compare is True else llm_compare, conf_cap)
     counts = {k: sum(1 for r in rows if r["status"] == k) for k in ("comply", "deviate", "missing", "unclear")}
+    # Only matched rows (comply / deviate) are individual findings. Unclear and missing rows are one grouped handoff:
+    # a word-overlap matcher says "missing" far too often to list each one as a finding (see evals/results.md).
+    shown = [r for r in rows if r["status"] in ("comply", "deviate")]
+    handoff = [r for r in rows if r["status"] in ("unclear", "missing")]
     findings = [finding(r["req_id"], f"{r['requirement']}: {r['status']}, {r['explanation']}", r["sources"], r["confidence"],
-                        r["status"], {"spec_value": r["spec_value"], "submittal_value": r["submittal_value"]}) for r in rows]
+                        r["status"], {"spec_value": r["spec_value"], "submittal_value": r["submittal_value"]}) for r in shown]
+    if handoff:
+        src = [s for r in handoff[:3] for s in r["sources"][:1]]
+        findings.append(finding("handoff", f"{len(handoff)} requirement(s) not matched with confidence ({sum(1 for r in handoff if r['status'] == 'missing')} "
+                                f"nothing found, {sum(1 for r in handoff if r['status'] == 'unclear')} unclear): a person checks them, see result.handoff",
+                                src, min(r["confidence"] for r in handoff), "needs_review",
+                                {"req_ids": [r["req_id"] for r in handoff]}))
     reasons = []
     if not rows:
         reasons.append("no requirement sentences found in the spec")
@@ -403,5 +413,6 @@ def run(spec_text: str, ds_texts: Any, spec_name: str = "spec", ds_name: str = "
     confs = [r["confidence"] for r in rows] or [0.0]
     result = {"vendor": vendor, "verdict": verdict, "counts": counts, "requirements": rows,
               "declared_exceptions": [], "documents": {"spec": spec_name, "submittal": ds_name}, "method": "generic alignment",
-              "confidence_cap": conf_cap, "llm_compare": llm_info}
+              "confidence_cap": conf_cap, "llm_compare": llm_info,
+              "handoff": [{"req_id": r["req_id"], "requirement": r["requirement"], "status": r["status"]} for r in handoff]}
     return make_envelope(AGENT, result, findings, sum(confs) / len(confs), reasons, t)

@@ -443,12 +443,17 @@ def finalize(entries: List[Dict[str, Any]], merge: bool) -> List[Dict[str, Any]]
     return out
 
 
+def _read_text(p: str) -> str:
+    with open(p, encoding="utf-8", errors="replace") as fh:
+        return fh.read()
+
+
 def check_documents_generic(spec_path: str, datasheet_path: str, vendor: Optional[str] = None, llm_compare: Any = None) -> Dict[str, Any]:
     """Any product category: no vocabulary. Sentence-level alignment with numeric-with-units comparison (foreman.align)."""
     from . import align
     sp = ingest_file(spec_path, "spec")
     ds_raw = [pdf_to_text(datasheet_path, layout=True)[0], pdf_to_text(datasheet_path, layout=False)[0]] \
-        if datasheet_path.lower().endswith(".pdf") else [open(datasheet_path, encoding="utf-8", errors="replace").read()]
+        if datasheet_path.lower().endswith(".pdf") else [_read_text(datasheet_path)]
     spec_raw = sp.get("raw", "")
     pdf_in = spec_path.lower().endswith('.pdf') or datasheet_path.lower().endswith('.pdf')
     env = align.run(spec_raw, ds_raw, spec_path, datasheet_path, vendor, conf_cap=align.PDF_CONF_CAP if pdf_in else None, llm_compare=llm_compare)

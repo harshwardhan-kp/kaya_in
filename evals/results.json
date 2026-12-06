@@ -74,6 +74,30 @@
      "gold_items": 23,
      "extra_system_findings": 8
     },
+    "heldout2": {
+     "deviate": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 12,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "status_accuracy": {
+      "n": 23,
+      "correct": 0
+     },
+     "gold_items": 23,
+     "extra_system_findings": 15
+    },
     "all": {
      "deviate": {
       "tp": 3,
@@ -85,23 +109,24 @@
      },
      "missing": {
       "tp": 16,
-      "fp": 11,
-      "fn": 34,
-      "precision": 0.5925925925925926,
-      "recall": 0.32,
+      "fp": 14,
+      "fn": 46,
+      "precision": 0.5333333333333333,
+      "recall": 0.25806451612903225,
       "precision_gold_only": 0.8
      },
      "status_accuracy": {
-      "n": 106,
+      "n": 129,
       "correct": 32
      },
-     "gold_items": 115,
-     "extra_system_findings": 37
+     "gold_items": 138,
+     "extra_system_findings": 52
     },
     "extra_findings": {
      "dev": 23,
      "seen": 6,
-     "heldout": 8
+     "heldout": 8,
+     "heldout2": 15
     }
    },
    "generic": {
@@ -116,9 +141,9 @@
      },
      "missing": {
       "tp": 7,
-      "fp": 269,
+      "fp": 268,
       "fn": 20,
-      "precision": 0.025362318840579712,
+      "precision": 0.025454545454545455,
       "recall": 0.25925925925925924,
       "precision_gold_only": 0.5384615384615384
      },
@@ -140,11 +165,11 @@
      },
      "missing": {
       "tp": 3,
-      "fp": 60,
+      "fp": 59,
       "fn": 6,
-      "precision": 0.047619047619047616,
+      "precision": 0.04838709677419355,
       "recall": 0.3333333333333333,
-      "precision_gold_only": 0.6
+      "precision_gold_only": 1.0
      },
      "status_accuracy": {
       "n": 22,
@@ -177,34 +202,59 @@
      "gold_items": 23,
      "extra_system_findings": 288
     },
+    "heldout2": {
+     "deviate": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 8,
+      "fp": 98,
+      "fn": 4,
+      "precision": 0.07547169811320754,
+      "recall": 0.6666666666666666,
+      "precision_gold_only": 0.8888888888888888
+     },
+     "status_accuracy": {
+      "n": 23,
+      "correct": 11
+     },
+     "gold_items": 23,
+     "extra_system_findings": 487
+    },
     "all": {
      "deviate": {
       "tp": 0,
-      "fp": 8,
+      "fp": 13,
       "fn": 12,
       "precision": 0.0,
       "recall": 0.0,
       "precision_gold_only": 0.0
      },
      "missing": {
-      "tp": 16,
-      "fp": 406,
-      "fn": 34,
-      "precision": 0.037914691943127965,
-      "recall": 0.32,
-      "precision_gold_only": 0.5714285714285714
+      "tp": 24,
+      "fp": 502,
+      "fn": 38,
+      "precision": 0.045627376425855515,
+      "recall": 0.3870967741935484,
+      "precision_gold_only": 0.6857142857142857
      },
      "status_accuracy": {
-      "n": 106,
-      "correct": 25
+      "n": 129,
+      "correct": 36
      },
-     "gold_items": 115,
-     "extra_system_findings": 1724
+     "gold_items": 138,
+     "extra_system_findings": 2211
     },
     "extra_findings": {
      "dev": 1155,
      "seen": 281,
-     "heldout": 288
+     "heldout": 288,
+     "heldout2": 487
     }
    },
    "raw": {
@@ -280,10 +330,34 @@
      "gold_items": 23,
      "extra_system_findings": 363
     },
+    "heldout2": {
+     "deviate": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": null,
+      "precision_gold_only": null
+     },
+     "missing": {
+      "tp": 0,
+      "fp": 274,
+      "fn": 12,
+      "precision": 0.0,
+      "recall": 0.0,
+      "precision_gold_only": null
+     },
+     "status_accuracy": {
+      "n": 23,
+      "correct": 0
+     },
+     "gold_items": 23,
+     "extra_system_findings": 278
+    },
     "all": {
      "deviate": {
       "tp": 0,
-      "fp": 20,
+      "fp": 24,
       "fn": 12,
       "precision": 0.0,
       "recall": 0.0,
@@ -291,23 +365,24 @@
      },
      "missing": {
       "tp": 3,
-      "fp": 1275,
-      "fn": 47,
-      "precision": 0.002347417840375587,
-      "recall": 0.06,
+      "fp": 1549,
+      "fn": 59,
+      "precision": 0.0019329896907216496,
+      "recall": 0.04838709677419355,
       "precision_gold_only": 0.1875
      },
      "status_accuracy": {
-      "n": 106,
+      "n": 129,
       "correct": 3
      },
-     "gold_items": 115,
-     "extra_system_findings": 1348
+     "gold_items": 138,
+     "extra_system_findings": 1626
     },
     "extra_findings": {
      "dev": 803,
      "seen": 182,
-     "heldout": 363
+     "heldout": 363,
+     "heldout2": 278
     }
    }
   },
@@ -376,26 +451,47 @@
      },
      "gold_items": 18
     },
-    "all": {
+    "heldout2": {
      "excluded": {
-      "tp": 23,
-      "fp": 16,
+      "tp": 3,
+      "fp": 2,
       "fn": 3,
-      "precision": 0.5897435897435898,
-      "recall": 0.8846153846153846
+      "precision": 0.6,
+      "recall": 0.5
      },
      "not_addressed": {
-      "tp": 18,
-      "fp": 14,
+      "tp": 10,
+      "fp": 12,
       "fn": 0,
-      "precision": 0.5625,
+      "precision": 0.45454545454545453,
       "recall": 1.0
      },
      "status_accuracy": {
-      "n": 72,
-      "correct": 42
+      "n": 27,
+      "correct": 13
      },
-     "gold_items": 72
+     "gold_items": 27
+    },
+    "all": {
+     "excluded": {
+      "tp": 26,
+      "fp": 18,
+      "fn": 6,
+      "precision": 0.5909090909090909,
+      "recall": 0.8125
+     },
+     "not_addressed": {
+      "tp": 28,
+      "fp": 26,
+      "fn": 0,
+      "precision": 0.5185185185185185,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 99,
+      "correct": 55
+     },
+     "gold_items": 99
     }
    },
    "raw": {
@@ -462,34 +558,55 @@
      },
      "gold_items": 18
     },
-    "all": {
+    "heldout2": {
      "excluded": {
-      "tp": 5,
-      "fp": 2,
-      "fn": 21,
-      "precision": 0.7142857142857143,
-      "recall": 0.19230769230769232
+      "tp": 0,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.0,
+      "recall": 0.0
      },
      "not_addressed": {
-      "tp": 18,
-      "fp": 47,
+      "tp": 10,
+      "fp": 16,
       "fn": 0,
-      "precision": 0.27692307692307694,
+      "precision": 0.38461538461538464,
       "recall": 1.0
      },
      "status_accuracy": {
-      "n": 72,
-      "correct": 23
+      "n": 27,
+      "correct": 10
      },
-     "gold_items": 72
+     "gold_items": 27
+    },
+    "all": {
+     "excluded": {
+      "tp": 5,
+      "fp": 3,
+      "fn": 27,
+      "precision": 0.625,
+      "recall": 0.15625
+     },
+     "not_addressed": {
+      "tp": 28,
+      "fp": 63,
+      "fn": 0,
+      "precision": 0.3076923076923077,
+      "recall": 1.0
+     },
+     "status_accuracy": {
+      "n": 99,
+      "correct": 33
+     },
+     "gold_items": 99
     }
    }
   },
   "cases": {
-   "spec_pairs": 16,
-   "spec_items": 115,
-   "bids": 8,
-   "bid_items": 72
+   "spec_pairs": 19,
+   "spec_items": 138,
+   "bids": 11,
+   "bid_items": 99
   },
   "confidence_bins_generic_uncapped": {
    "dev": {
@@ -533,12 +650,48 @@
      "n": 1,
      "correct": 1
     }
+   },
+   "heldout2": {
+    "0.0-0.5": {
+     "n": 13,
+     "correct": 3
+    },
+    "0.5-0.7": {
+     "n": 7,
+     "correct": 6
+    },
+    "0.7-1.0": {
+     "n": 2,
+     "correct": 2
+    }
    }
   },
   "confidence_cap": {
    "cap": 0.55,
-   "rows_at_or_above_0.7_uncapped": 12,
+   "rows_at_or_above_0.7_uncapped": 14,
    "rows_at_or_above_0.7_capped": 0
+  },
+  "findings_flood_generic": {
+   "dev": {
+    "pairs": 10,
+    "requirement_rows": 1213,
+    "findings_surfaced_now": 48
+   },
+   "seen": {
+    "pairs": 3,
+    "requirement_rows": 296,
+    "findings_surfaced_now": 28
+   },
+   "heldout": {
+    "pairs": 3,
+    "requirement_rows": 309,
+    "findings_surfaced_now": 16
+   },
+   "heldout2": {
+    "pairs": 3,
+    "requirement_rows": 509,
+    "findings_surfaced_now": 30
+   }
   }
  },
  "detail": {
@@ -1349,6 +1502,167 @@
     "system": "not_found"
    },
    {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "UL 67",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "NEMA PB 1",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "Belleville washers",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "enclosure NEMA Type 1 indoor / 3R outdoor",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "current limiting up to 200,000 A",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "ANSI/AHRI 430",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "AHRI 410",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "AHRI 260",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "NFPA 90A",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "NFPA 90B",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "AMCA 210",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "ARI 270",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "ANSI/UL 900",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "AMCA 611",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "ISO 9614",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "5 year warranty",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "UL 1778",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "NFPA 75",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "input THD 5% max",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "efficiency 95% at full load",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "output frequency +-0.1%",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "ambient 32 to 104 F",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "overload 125% for 10 minutes",
+    "gold": "comply",
+    "system": "not_found"
+   },
+   {
     "split": "dev",
     "case": "spec_nu_swbd__ds_siemens_rapidsbx",
     "item": "(no gold item) System voltage: 600 V",
@@ -1606,6 +1920,111 @@
     "item": "(no gold item) Frequency: 10,000 Hz",
     "gold": "-",
     "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "(no gold item) Enclosure type: NEMA Type 1",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "(no gold item) System voltage: 600 Volts",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "(no gold item) Listing / standard: NEMA PB 1.1",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "(no gold item) Bus plating: bare",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "(no gold item) System voltage: 208/120 V",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "(no gold item) Bus material: copper",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "(no gold item) System voltage: 277/480 V",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "(no gold item) System voltage: 480/277 V or 208/120 V",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "(no gold item) System voltage: 203/110 V or 303/110 V",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "(no gold item) Frequency: 63 Hz",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "(no gold item) System voltage: 208/240 V",
+    "gold": "-",
+    "system": "comply"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "(no gold item) Enclosure type: Type 1",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "(no gold item) Sound level: 65 dbA",
+    "gold": "-",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "(no gold item) Enclosure type: Type 1",
+    "gold": "-",
+    "system": "missing"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "(no gold item) Listing / standard: IEEE 450",
+    "gold": "-",
+    "system": "missing"
    }
   ],
   "bid_leveling": [
@@ -2112,6 +2531,195 @@
     "scope": "S9",
     "gold": "included",
     "system": "excluded"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "TotalEnergy",
+    "scope": "S1",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "TotalEnergy",
+    "scope": "S2",
+    "gold": "excluded",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "TotalEnergy",
+    "scope": "S3",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "TotalEnergy",
+    "scope": "S4",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "TotalEnergy",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "TotalEnergy",
+    "scope": "S6",
+    "gold": "included",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "TotalEnergy",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "TotalEnergy",
+    "scope": "S8",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "TotalEnergy",
+    "scope": "S9",
+    "gold": "excluded",
+    "system": "excluded"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "IPS",
+    "scope": "S1",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "IPS",
+    "scope": "S2",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "IPS",
+    "scope": "S3",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "IPS",
+    "scope": "S4",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "IPS",
+    "scope": "S5",
+    "gold": "excluded",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "IPS",
+    "scope": "S6",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "IPS",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "IPS",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "IPS",
+    "scope": "S9",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "FMPower",
+    "scope": "S1",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "FMPower",
+    "scope": "S2",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "FMPower",
+    "scope": "S3",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "FMPower",
+    "scope": "S4",
+    "gold": "included",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "FMPower",
+    "scope": "S5",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "FMPower",
+    "scope": "S6",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "FMPower",
+    "scope": "S7",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "FMPower",
+    "scope": "S8",
+    "gold": "not_addressed",
+    "system": "not_addressed"
+   },
+   {
+    "split": "heldout2",
+    "vendor": "FMPower",
+    "scope": "S9",
+    "gold": "included",
+    "system": "not_addressed"
    }
   ],
   "spec_generic": [
@@ -2666,7 +3274,7 @@
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "single stage end-suction",
     "gold": "deviate",
-    "system": "missing"
+    "system": "unclear"
    },
    {
     "split": "seen",
@@ -2680,7 +3288,7 @@
     "case": "spec_txst_pump__ds_grundfos_cr",
     "item": "mechanical shaft seals",
     "gold": "comply",
-    "system": "missing"
+    "system": "unclear"
    },
    {
     "split": "seen",
@@ -2917,6 +3525,167 @@
     "split": "heldout",
     "case": "spec_umb_vfd__ds_abb_ach580",
     "item": "6-pulse for 200hp and less",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "UL 67",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "NEMA PB 1",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "Belleville washers",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "enclosure NEMA Type 1 indoor / 3R outdoor",
+    "gold": "comply",
+    "system": "missing"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_panel__ds_sqd_nq",
+    "item": "current limiting up to 200,000 A",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "ANSI/AHRI 430",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "AHRI 410",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "AHRI 260",
+    "gold": "comply",
+    "system": "comply"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "NFPA 90A",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "NFPA 90B",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "AMCA 210",
+    "gold": "missing",
+    "system": "not_found"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "ARI 270",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "ANSI/UL 900",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "AMCA 611",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "ISO 9614",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_nu_ahu__ds_trane_clch",
+    "item": "5 year warranty",
+    "gold": "missing",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "UL 1778",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "NFPA 75",
+    "gold": "missing",
+    "system": "missing"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "input THD 5% max",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "efficiency 95% at full load",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "output frequency +-0.1%",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "ambient 32 to 104 F",
+    "gold": "comply",
+    "system": "unclear"
+   },
+   {
+    "split": "heldout2",
+    "case": "spec_uh_ups__ds_vertiv_apm",
+    "item": "overload 125% for 10 minutes",
     "gold": "comply",
     "system": "unclear"
    }
