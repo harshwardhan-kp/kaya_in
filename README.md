@@ -190,6 +190,7 @@ evals/              real-document eval: fetch.py (URL + SHA-256), run_eval.py, d
 tests/              units, no built-in answers, sources, restart, gate, MCP wire protocol, discovery, schedule risk, extraction check, ingest/align
 examples/           another agent calling the suite over MCP (stdlib and official SDK)
 docs/               CONFIDENCE.md, pitch deck (deck/, pdf, pptx), screens/, runs/ (action logs), video/
+site/               landing page source (React + Vite, build notes in site/README.md)
 ```
 
 ## Confidence and calibration
