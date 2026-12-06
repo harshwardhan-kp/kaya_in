@@ -1,0 +1,25 @@
+Calder Electric proposal, switchboard package, Project Alpha
+SYNTHETIC SAMPLE for the Foreman demo.
+Vendor: Calder
+Date: 2026-11-25
+Validity: 45 days
+Delivery: 34 weeks, delivered
+Payment: 30% on order, 60% on shipment, 10% net 30
+
+SCOPE INCLUDED
+- Main switchboard assembly, 480 V, 3200 A, 65 kA | 1 | $436,000
+- Metering and monitoring package | 1 | $41,000
+- Factory witness testing | 1 | $11,000
+- Freight to site | 1 | $24,000
+- Site commissioning and energization | 1 | $20,000
+- Spare parts kit | 1 | $7,000
+- Operator training | 1 | $5,500
+
+EXCLUSIONS
+- Taxes and duties
+
+QUALIFICATIONS
+- Prices subject to commodity escalation if release is later than 30 days after award.
+- Calder does not accept liquidated damages for late delivery.
+- Lead time starts after approved submittal.
+- Total: $544,500

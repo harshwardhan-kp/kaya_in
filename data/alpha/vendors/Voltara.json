@@ -1,0 +1,49 @@
+{
+  "vendor": "Voltara",
+  "license": {
+    "value": {
+      "number": "EC-48812",
+      "expiry": "2027-08-31"
+    },
+    "source": {
+      "doc": "state_license_lookup.pdf",
+      "locator": "page 1",
+      "quote": "EC-48812 Active, expires 08/31/2027"
+    }
+  },
+  "emr": {
+    "value": 1.05,
+    "year": 2025,
+    "source": {
+      "doc": "insurer_letter_2025.pdf",
+      "locator": "page 1",
+      "quote": "Experience modification rate 1.05"
+    }
+  },
+  "insurance": {
+    "value": {
+      "general_liability_usd": 5000000
+    },
+    "source": {
+      "doc": "coi_voltara.pdf",
+      "locator": "page 1",
+      "quote": "General liability each occurrence 5,000,000"
+    }
+  },
+  "years_in_business": {
+    "value": 21,
+    "source": {
+      "doc": "company_profile.pdf",
+      "locator": "page 2",
+      "quote": "Founded 2005"
+    }
+  },
+  "litigation": {
+    "value": [],
+    "source": {
+      "doc": "court_search_2026-11-18.txt",
+      "locator": "line 1",
+      "quote": "No cases found"
+    }
+  }
+}

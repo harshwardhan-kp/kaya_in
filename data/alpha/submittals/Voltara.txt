@@ -1,0 +1,12 @@
+VOLTARA POWER SYSTEMS - SWITCHBOARD DATA SHEET VPS-3000-N3R
+SYNTHETIC SAMPLE for the Foreman demo.
+Rated system voltage: 480 V, 3 phase
+Rated continuous current (main bus): 3000 A
+Short circuit current rating (SCCR): 65 kA
+Frequency: 60 Hz
+Enclosure: NEMA 3R, walk-in aisle option not included
+Busbar material: Copper, tin plated
+Listed to: UL 891, CSA C22.2
+Metering: Revenue grade, ANSI C12.20 Class 0.2
+Communications: Modbus TCP, Modbus RTU
+Lead time: 38 weeks after release

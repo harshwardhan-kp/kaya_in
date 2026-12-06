@@ -1,0 +1,14 @@
+CALDER ELECTRIC - SWITCHBOARD SUBMITTAL CE-SB-3200
+SYNTHETIC SAMPLE for the Foreman demo.
+System voltage: 480 V
+Bus ampacity: 3200 A
+SCCR: 65 kA
+Frequency: 60 Hz
+Enclosure type: NEMA 3R
+Bus material: tin-plated copper
+Certification: UL 891
+Revenue metering: ANSI C12.20 Class 0.2
+Communications: Modbus TCP
+Lead time: 34 weeks
+Warranty: 24 months
+Exception: Factory witness test is at the vendor's schedule, buyer notice 10 days

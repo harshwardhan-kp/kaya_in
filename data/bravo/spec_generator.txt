@@ -1,0 +1,9 @@
+SECTION 26 32 13 - ENGINE GENERATORS
+SYNTHETIC SAMPLE SPEC written for the Foreman demo.
+A. Prime power rating: minimum 500 kW
+B. Voltage: 480 V
+C. Fuel tank runtime: minimum 24 hours
+D. Emissions: EPA Tier 4 Final
+E. Sound level: maximum 75 dBA at 7 m
+F. Delivery time: not more than 42 weeks
+G. Warranty: minimum 24 months

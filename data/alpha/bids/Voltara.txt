@@ -1,0 +1,20 @@
+PROPOSAL FOR SWITCHBOARD PACKAGE, PROJECT ALPHA
+SYNTHETIC SAMPLE for the Foreman demo.
+Vendor: Voltara
+Date: 2026-11-20
+Validity: 30 days
+Delivery: 38 weeks FOB factory
+Payment: 20% on order, 70% on shipment, 10% net 30
+
+SCOPE INCLUDED
+- Main switchboard assembly, 480 V, 3000 A, 65 kA | 1 | $412,000
+- Metering and monitoring package | 1 | $38,000
+- Factory witness testing | 1 | $12,000
+- Spare parts kit | 1 | $6,500
+
+EXCLUSIONS
+- Field testing and commissioning by others
+- Unloading and rigging at site
+
+QUALIFICATIONS
+- Prices held for the validity period. Taxes extra.

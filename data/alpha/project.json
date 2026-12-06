@@ -1,0 +1,51 @@
+{
+  "name": "Project Alpha, 480 V switchboard package (synthetic)",
+  "goal": "Get the 480 V switchgear package for Project Alpha ordered by 2026-12-14 within budget, delivered by 2027-09-15",
+  "decision_date": "2026-12-07",
+  "as_of": "2026-12-07",
+  "need_by": "2027-09-15",
+  "budget": 560000,
+  "category": "switchboard",
+  "spec": "spec_26_13_00.txt",
+  "task_for_award": {
+    "task_id": "T-310",
+    "name": "Set main switchboard",
+    "need_on_site": "2027-09-15",
+    "po_id": "PO-NEW"
+  },
+  "scope": [
+    {
+      "id": "S1",
+      "description": "Main switchboard assembly",
+      "keywords": [
+        "main",
+        "switchboard",
+        "assembly"
+      ]
+    },
+    {
+      "id": "S2",
+      "description": "Metering and monitoring package"
+    },
+    {
+      "id": "S3",
+      "description": "Factory witness testing"
+    },
+    {
+      "id": "S4",
+      "description": "Freight to site"
+    },
+    {
+      "id": "S5",
+      "description": "Site commissioning"
+    },
+    {
+      "id": "S6",
+      "description": "Spare parts kit"
+    },
+    {
+      "id": "S7",
+      "description": "Operator training"
+    }
+  ]
+}

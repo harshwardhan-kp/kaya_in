@@ -1,0 +1,8 @@
+SABLE S-480 DATA SHEET (SYNTHETIC SAMPLE)
+Prime rating: 480 kW
+Voltage: 480 V
+Runtime on base tank: 24 hours
+Emissions: EPA Tier 4 Final
+Sound level: 74 dBA at 7 m
+Lead time: 30 weeks
+Warranty: 24 months

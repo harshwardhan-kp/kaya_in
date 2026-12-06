@@ -1,0 +1,57 @@
+{
+  "vendor": "Calder",
+  "license": {
+    "value": {
+      "number": "EC-77120",
+      "expiry": "2028-01-31"
+    },
+    "source": {
+      "doc": "state_license_lookup.pdf",
+      "locator": "page 1",
+      "quote": "EC-77120 Active, expires 01/31/2028"
+    }
+  },
+  "emr": {
+    "value": 0.79,
+    "year": 2025,
+    "source": {
+      "doc": "insurer_letter_2025.pdf",
+      "locator": "page 1",
+      "quote": "EMR 0.79"
+    }
+  },
+  "insurance": {
+    "value": {
+      "general_liability_usd": 10000000
+    },
+    "source": {
+      "doc": "coi_calder.pdf",
+      "locator": "page 1",
+      "quote": "GL 10,000,000"
+    }
+  },
+  "years_in_business": {
+    "value": 34,
+    "source": {
+      "doc": "company_profile.pdf",
+      "locator": "page 1",
+      "quote": "Established 1992"
+    }
+  },
+  "current_ratio": {
+    "value": 2.1,
+    "source": {
+      "doc": "financials_2025.pdf",
+      "locator": "page 2",
+      "quote": "Current ratio 2.1"
+    }
+  },
+  "litigation": {
+    "value": [],
+    "source": {
+      "doc": "court_search_2026-11-18.txt",
+      "locator": "line 1",
+      "quote": "No cases found"
+    }
+  }
+}

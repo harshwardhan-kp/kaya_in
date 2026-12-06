@@ -1,0 +1,13 @@
+NORTHGRID SWITCHGEAR - DATA SHEET NG-SB-3000
+SYNTHETIC SAMPLE for the Foreman demo.
+System voltage: 480 V
+Main bus rating: 3000 A
+Short-circuit rating: 50 kA at 480 V
+Frequency: 60 Hz
+Enclosure type: NEMA 3R
+Bus material: Aluminum
+Standards: UL 891
+Revenue metering: ANSI C12.20 Class 0.5
+Communications: Modbus TCP
+Delivery: 36 weeks
+Warranty: 12 months

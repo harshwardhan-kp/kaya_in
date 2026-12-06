@@ -1,0 +1,42 @@
+{
+  "name": "Project Bravo, 500 kW generator set (synthetic)",
+  "goal": "Award the 500 kW standby generator set before 2026-12-12, delivered by 2027-10-01",
+  "decision_date": "2026-12-07",
+  "as_of": "2026-12-07",
+  "need_by": "2027-10-01",
+  "budget": 400000,
+  "category": "generator",
+  "spec": "spec_generator.txt",
+  "task_for_award": {
+    "task_id": "G-30",
+    "name": "Set generator",
+    "need_on_site": "2027-10-01",
+    "po_id": "PO-NEW"
+  },
+  "scope": [
+    {
+      "id": "G1",
+      "description": "Generator set 500 kW",
+      "keywords": [
+        "generator",
+        "500"
+      ]
+    },
+    {
+      "id": "G2",
+      "description": "Sound attenuated enclosure"
+    },
+    {
+      "id": "G3",
+      "description": "Fuel tank 24 hour"
+    },
+    {
+      "id": "G4",
+      "description": "Freight to site"
+    },
+    {
+      "id": "G5",
+      "description": "Startup and commissioning"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+PROPOSAL, SWITCHBOARD PACKAGE, PROJECT ALPHA
+SYNTHETIC SAMPLE for the Foreman demo.
+Vendor: Northgrid
+Date: 2026-11-02
+Validity: 30 days
+Delivery: 36 weeks, delivered to site
+Payment: 30% on order, 60% on shipment, 10% net 30
+
+SCOPE INCLUDED
+- Main switchboard assembly, 480 V, 3000 A | 1 | $389,000
+- Metering and monitoring package | 1 | $31,000
+- Factory witness testing | 1 | $9,000
+- Freight to site | 1 | $21,000
+- Site commissioning and energization | 1 | $18,500
+- Spare parts kit | 1 | $5,000
+- Operator training | 1 | $4,000
+
+EXCLUSIONS
+- Permits
+
+QUALIFICATIONS
+- Total: $477,500

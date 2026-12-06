@@ -1,0 +1,19 @@
+SECTION 26 13 00 - SWITCHBOARDS
+SYNTHETIC SAMPLE SPEC written for the Foreman demo. Not a real project document.
+Project Alpha, Phase 1 data hall
+
+PART 2 - PRODUCTS
+2.1 RATINGS
+A. System voltage: 480 V
+B. Main bus ampacity: minimum 3000 A
+C. Short-circuit withstand rating: minimum 65 kA
+D. Frequency: 60 Hz
+2.2 CONSTRUCTION
+A. Enclosure type: NEMA 3R
+B. Bus material: tin-plated copper
+C. Listing: UL 891
+D. Revenue metering: ANSI C12.20 Class 0.2
+E. Communications: Modbus TCP
+2.3 COMMERCIAL
+A. Delivery time: not more than 40 weeks
+B. Warranty: minimum 24 months

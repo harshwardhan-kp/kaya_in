@@ -1,0 +1,6 @@
+task_id,name,need_on_site,po_id
+T-210,Set transformer T1,2027-06-01,PO-1001
+T-215,Set transformer T2,2027-06-20,PO-1002
+T-230,Set generator G1,2027-06-15,PO-1003
+T-250,Install UPS room equipment,2027-07-30,PO-1004
+T-270,Set chiller CH-1,2027-07-10,PO-1005

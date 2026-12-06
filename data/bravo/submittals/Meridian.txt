@@ -1,0 +1,8 @@
+MERIDIAN M-500P DATA SHEET (SYNTHETIC SAMPLE)
+Prime rating: 500 kW
+Voltage: 480 V
+Runtime on base tank: 24 hours
+Emissions: EPA Tier 4 Final
+Sound level: 70 dBA at 7 m
+Lead time: 38 weeks
+Warranty: 36 months

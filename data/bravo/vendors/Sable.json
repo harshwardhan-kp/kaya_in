@@ -1,0 +1,57 @@
+{
+  "vendor": "Sable",
+  "license": {
+    "value": {
+      "number": "GC-9012",
+      "expiry": "2027-10-31"
+    },
+    "source": {
+      "doc": "license_lookup.pdf",
+      "locator": "page 2",
+      "quote": "GC-9012 expires 10/31/2027"
+    }
+  },
+  "emr": {
+    "value": 1.4,
+    "year": 2025,
+    "source": {
+      "doc": "insurer_letter.pdf",
+      "locator": "page 2",
+      "quote": "EMR 1.40"
+    }
+  },
+  "insurance": {
+    "value": {
+      "general_liability_usd": 2000000
+    },
+    "source": {
+      "doc": "coi.pdf",
+      "locator": "page 2",
+      "quote": "GL 2,000,000"
+    }
+  },
+  "years_in_business": {
+    "value": 7,
+    "source": {
+      "doc": "profile.pdf",
+      "locator": "page 2",
+      "quote": "Since 2019"
+    }
+  },
+  "current_ratio": {
+    "value": 1.3,
+    "source": {
+      "doc": "fin.pdf",
+      "locator": "page 2",
+      "quote": "1.3"
+    }
+  },
+  "litigation": {
+    "value": [],
+    "source": {
+      "doc": "court.txt",
+      "locator": "line 2",
+      "quote": "none"
+    }
+  }
+}

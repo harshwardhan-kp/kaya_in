@@ -1,0 +1,7 @@
+manufacturer,model,System voltage,Main bus ampacity,Short-circuit withstand rating,Frequency,Enclosure type,Bus material,Listing,Revenue metering,Communications,Delivery time,Warranty
+Arcwell,AW-3000T,480 V,3000 A,65 kA,60 Hz,NEMA 3R,tin-plated copper,UL 891,ANSI C12.20 Class 0.2,Modbus TCP,30 weeks,24 months
+Brightline,BL-S32,480 V,3200 A,100 kA,60 Hz,NEMA 3R,tin-plated copper,UL 891,ANSI C12.20 Class 0.2,Modbus TCP,36 weeks,36 months
+Cobalt Gear,CG-3000,480 V,3000 A,65 kA,60 Hz,NEMA 1,tin-plated copper,UL 891,ANSI C12.20 Class 0.2,Modbus TCP,28 weeks,24 months
+Delmar,DM-2500,480 V,2500 A,65 kA,60 Hz,NEMA 3R,tin-plated copper,UL 891,ANSI C12.20 Class 0.2,Modbus TCP,26 weeks,24 months
+Everfield,EF-3000S,480 V,3000 A,65 kA,60 Hz,NEMA 3R,silver-plated copper,UL 891,ANSI C12.20 Class 0.2,Modbus TCP,52 weeks,24 months
+Fenwick,FW-3000,480 V,3000 A,65 kA,60 Hz,NEMA 3R,tin-plated copper,UL 891,,Modbus TCP,32 weeks,24 months
