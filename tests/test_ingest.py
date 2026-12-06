@@ -63,3 +63,35 @@ class AlignTests(unittest.TestCase):
         out = doc_tools.document_check({"spec_text": self.SPEC, "datasheet_text": self.DS})
         self.assertEqual(out["result"]["counts"]["deviate"], 1)
         self.assertIn("error", doc_tools.document_check({"spec_pdf_base64": "!!!", "datasheet_text": self.DS}))
+
+
+class LlmCompareTests(unittest.TestCase):
+    SPEC = "PART 2 PRODUCTS\nA. Bus material shall be hard-drawn copper with silver plating throughout.\n"
+    DS = "Bus bars are tin plated aluminum with a rated bus material option.\n"
+
+    def _run(self, answer):
+        from foreman import align
+        return align.run(self.SPEC, self.DS, llm_compare=lambda req, lines: answer)
+
+    def test_default_is_offline(self):
+        from foreman import align
+        out = align.run(self.SPEC, self.DS)
+        self.assertIsNone(out["result"]["llm_compare"])
+
+    def test_verbatim_quote_accepted(self):
+        out = self._run({"verdict": "deviate", "quote": "tin plated aluminum", "reason": "different metal"})
+        row = out["result"]["requirements"][0]
+        self.assertEqual(row["status"], "deviate")
+        self.assertLessEqual(row["confidence"], 0.5)
+
+    def test_invented_quote_rejected_row_stays_unclear(self):
+        out = self._run({"verdict": "deviate", "quote": "bus bars are made of lead", "reason": "x"})
+        row = out["result"]["requirements"][0]
+        self.assertEqual(row["status"], "unclear")
+        self.assertEqual(out["result"]["llm_compare"]["accepted"], 0)
+        self.assertEqual(len(out["result"]["llm_compare"]["rejected"]), 1)
+
+    def test_pdf_confidence_cap(self):
+        from foreman import align
+        out = align.run("PART 2\nA. Rated short-circuit current shall be minimum 65 kA.\n", "Short-circuit current 100 kA\n", conf_cap=0.55)
+        self.assertTrue(all(r["confidence"] <= 0.55 for r in out["result"]["requirements"]))

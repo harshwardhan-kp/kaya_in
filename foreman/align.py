@@ -242,6 +242,9 @@ def _idf_index(segs: List[Dict[str, Any]]):
     return idf, inv
 
 
+_LAST_CANDS: List[Dict[str, Any]] = []
+
+
 def _best(req_tok: set, req_q: List[Dict[str, Any]], segs, idf, inv):
     if not req_tok:
         return None, 0.0, 0.0
@@ -272,6 +275,8 @@ def _best(req_tok: set, req_q: List[Dict[str, Any]], segs, idf, inv):
     scored.sort(reverse=True)
     best = scored[0]
     second = scored[1][0] if len(scored) > 1 else 0.0
+    global _LAST_CANDS
+    _LAST_CANDS = [segs[i] for _sc, i in scored[:3]]
     return segs[best[1]], best[0] * (1.0 - 0.5 * absent), best[0] - second
 
 
@@ -303,7 +308,7 @@ T_QUAL = 0.80     # qualitative statement: almost every distinctive word must be
 T_WEAK = 0.22     # below this nothing on the datasheet talks about it (only then do we say missing)
 
 
-def check(spec_text: str, ds_texts: List[str], spec_name: str, ds_name: str) -> List[Dict[str, Any]]:
+def check(spec_text: str, ds_texts: List[str], spec_name: str, ds_name: str, conf_cap: Optional[float] = None) -> List[Dict[str, Any]]:
     segs = datasheet_segments(ds_texts, ds_name)
     idf, inv = _idf_index(segs)
     ds_norm = re.sub(r"[^A-Z0-9.]", "", "\n".join(ds_texts).upper())
@@ -323,6 +328,7 @@ def check(spec_text: str, ds_texts: List[str], spec_name: str, ds_name: str) -> 
         base = {"req_id": f"REQ-{k:02d}", "requirement": label, "spec_value": s}
         spec_src = source(spec_name, f"line {st['line']}", s[:220])
         seg, score, margin = _best(rt, rq, segs, idf, inv)
+        cands = [dict(c) for c in _LAST_CANDS] if seg is not None else []
         miss = [c for c in rc if c not in ds_codes and c not in ds_norm]
         hit = [c for c in rc if c in ds_codes or c in ds_norm]
         results = []
@@ -356,17 +362,30 @@ def check(spec_text: str, ds_texts: List[str], spec_name: str, ds_name: str) -> 
             status = "unclear"
         srcs = [spec_src] + ([source(ds_name, f"line {seg['line']}", seg["text"][:220])] if seg and status != "missing" else [])
         conf = {"comply": 0.8, "deviate": 0.8, "missing": 0.6, "unclear": 0.35}[status]
-        rows.append({**base, "status": status, "confidence": round(conf * (0.75 + 0.25 * min(1.0, score)), 2),
+        conf = round(conf * (0.75 + 0.25 * min(1.0, score)), 2)
+        if conf_cap is not None:
+            conf = min(conf, conf_cap)  # text read from a PDF layout: never claim more than this
+        rows.append({**base, "status": status, "confidence": conf,
                      "explanation": expl, "sources": srcs, "submittal_value": seg["text"] if seg and status != "missing" else None,
-                     "align_score": round(score, 2)})
+                     "align_score": round(score, 2),
+                     "candidates": [{"line": c["line"], "text": c["text"][:300]} for c in cands]})
     return rows
 
 
+PDF_CONF_CAP = 0.55
+
+
 def run(spec_text: str, ds_texts: Any, spec_name: str = "spec", ds_name: str = "datasheet",
-        vendor: Optional[str] = None) -> Dict[str, Any]:
+        vendor: Optional[str] = None, conf_cap: Optional[float] = None, llm_compare: Any = None) -> Dict[str, Any]:
+    """conf_cap: ceiling on every row's confidence (callers pass PDF_CONF_CAP when the text came from a PDF).
+    llm_compare: None (default, offline), True (use FOREMAN_LLM_URL) or a call_model function; see foreman.llm_compare."""
     t = Timer()
     ds_texts = [ds_texts] if isinstance(ds_texts, str) else list(ds_texts)
-    rows = check(spec_text, ds_texts, spec_name, ds_name)
+    rows = check(spec_text, ds_texts, spec_name, ds_name, conf_cap)
+    llm_info = None
+    if llm_compare:
+        from . import llm_compare as lc
+        rows, llm_info = lc.refine(rows, "\n".join(ds_texts), ds_name, None if llm_compare is True else llm_compare, conf_cap)
     counts = {k: sum(1 for r in rows if r["status"] == k) for k in ("comply", "deviate", "missing", "unclear")}
     findings = [finding(r["req_id"], f"{r['requirement']}: {r['status']}, {r['explanation']}", r["sources"], r["confidence"],
                         r["status"], {"spec_value": r["spec_value"], "submittal_value": r["submittal_value"]}) for r in rows]
@@ -380,5 +399,6 @@ def run(spec_text: str, ds_texts: Any, spec_name: str = "spec", ds_name: str = "
     verdict = "reject_or_resubmit" if counts["deviate"] else ("incomplete" if counts["missing"] else ("review" if counts["unclear"] else "approve"))
     confs = [r["confidence"] for r in rows] or [0.0]
     result = {"vendor": vendor, "verdict": verdict, "counts": counts, "requirements": rows,
-              "declared_exceptions": [], "documents": {"spec": spec_name, "submittal": ds_name}, "method": "generic alignment"}
+              "declared_exceptions": [], "documents": {"spec": spec_name, "submittal": ds_name}, "method": "generic alignment",
+              "confidence_cap": conf_cap, "llm_compare": llm_info}
     return make_envelope(AGENT, result, findings, sum(confs) / len(confs), reasons, t)
