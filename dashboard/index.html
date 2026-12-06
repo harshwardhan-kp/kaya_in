@@ -254,6 +254,7 @@ function render(){
   h+=`<div class="grid"><div>${main}</div><div>${side}</div></div>`;
   app.innerHTML=h;
   const st=snap.steps||{};prevDone={};STEPS.forEach(s=>{if(st[s]&&st[s].status==='done')prevDone[s]=1});
+  if(qs.get('src')==='open')document.querySelectorAll('details').forEach(d=>d.open=true);
   document.querySelectorAll('.node').forEach(n=>n.onclick=()=>{sel=n.dataset.s;render()});
 }
 load().catch(e=>{$('#app').innerHTML='<div class="empty"><h2>Cannot reach the server</h2>'+esc(e.message)+'</div>'});
