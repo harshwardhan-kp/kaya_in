@@ -92,7 +92,7 @@ export function App() {
             <div><strong>8</strong><span>specialists</span></div>
             <div><strong>40 ms</strong><span>per full workflow</span></div>
             <div><strong>$0</strong><span>per run, no model needed</span></div>
-            <div><strong>60</strong><span>tests passing</span></div>
+            <div><strong>62</strong><span>tests passing</span></div>
         </section>
 
         <section className="fm-sec" id="leveling">
@@ -124,11 +124,11 @@ export function App() {
                     <p className="fm-p" data-reveal>Every finding carries the document, the line and the quoted text. The schema layer withholds a finding with no source and forces a human handoff. Missing evidence is shown as missing, not assumed.</p>
                 </div>
                 <div className="fm-find" data-reveal>
-                    <div className="fm-find-top"><span className="fm-tag">GAP-VOL-S4</span><span className="fm-conf">confidence 0.9</span></div>
-                    <p className="fm-find-claim">Voltara excludes freight to site</p>
+                    <div className="fm-find-top"><span className="fm-tag">GAP-VOL-S5</span><span className="fm-conf">confidence 0.9</span></div>
+                    <p className="fm-find-claim">Voltara excludes site commissioning (S5)</p>
                     <div className="fm-find-src">
-                        <span>bids/Voltara.txt &middot; line 6</span>
-                        <q>Delivery: 38 weeks FOB factory</q>
+                        <span>bids/Voltara.txt &middot; line 16</span>
+                        <q>- Field testing and commissioning by others</q>
                     </div>
                 </div>
             </div>
@@ -202,8 +202,8 @@ python -m foreman run alpha`}</code></pre>
             <h2 data-reveal>Where it is weak, it says so.</h2>
             <p className="fm-p" data-reveal>We ran the checks on real public documents the rules had never seen, once, with no tuning afterwards. These are the results.</p>
             <div className="fm-late fm-weak" data-reveal>
-                <div><strong>7 of 23</strong><span>spec items status-correct on the held-out set</span></div>
-                <div><strong>5 of 18</strong><span>bid scope items correct on held-out quotes (37 of 54 on dev)</span></div>
+                <div><strong>7 of 23</strong><span>spec items status-correct on the first held-out set; 11 of 23 on a second</span></div>
+                <div><strong>15 of 27</strong><span>bid scope items correct on second-set held-out quotes (41 of 54 on dev)</span></div>
             </div>
             <p className="fm-p" data-reveal>The bid rules do not transfer to a new quote format yet, and the generic spec matcher marks most requirements unclear or missing, which sends them to a person without answering them. Anything the numbers do not cover goes to a person.</p>
             <ul className="fm-list" data-reveal>
