@@ -371,11 +371,10 @@ notes = [
     "Missing evidence is shown as missing: no financials for Voltara, no warranty line in its submittal.",
     "Confidence 0.60, and the memo says why.",
 ]
-yy = 2.6
-for n in notes:
+ys = [2.6, 3.95, 4.95, 5.95]
+for n, yy in zip(notes, ys):
     rect(s, 9.6, yy + 0.07, 0.09, 0.62, fill=ACC)
     text(s, 9.87, yy, 2.9, 1.1, n, size=11.5, color=MUTE, line_spacing=1.2)
-    yy += 1.12
 footer(s, 7)
 
 # ================= S8: conductor decision logic =================
