@@ -21,6 +21,8 @@ UNITS: Dict[str, Tuple[str, float]] = {
     "month": ("time", 30.4375), "months": ("time", 30.4375), "mo": ("time", 30.4375),
     "mm": ("length", 1.0), "cm": ("length", 10.0), "m": ("length", 1000.0),
     "in": ("length", 25.4), "inch": ("length", 25.4), "inches": ("length", 25.4),
+    "gb": ("data", 1.0), "tb": ("data", 1000.0),
+    "hour": ("time", 1 / 24), "hours": ("time", 1 / 24), "hr": ("time", 1 / 24), "hrs": ("time", 1 / 24),
     "kg": ("mass", 1.0), "lb": ("mass", 0.45359237), "lbs": ("mass", 0.45359237),
 }
 
@@ -63,6 +65,12 @@ _CANON = [
     (r"spare parts|spares", " spares "),
     (r"training", " training "),
     (r"warranty|warrant", " warranty "),
+    # end-user computing vocabulary (added for the laptop example, data/charlie)
+    (r"system memory|memory|\bram\b", " memory "),
+    (r"storage capacity|storage|\bssd\b|hard drive", " storage "),
+    (r"display size|screen size|display|screen", " display "),
+    (r"processor cores?|cpu cores?|cores?", " cores "),
+    (r"operating system|\bos\b", " opsys "),
 ]
 _STOP = {
     "the", "a", "an", "of", "and", "or", "for", "to", "in", "on", "at", "by", "with", "per", "all", "any",

@@ -1,0 +1,2846 @@
+{
+  "project": "Project Charlie, 250 clinical laptops (synthetic)",
+  "goal": "Order 250 clinical laptops by 2026-12-14 within budget, delivered by 2027-03-15",
+  "steps": {
+    "prequal": {
+      "status": "done",
+      "input_hash": "e46680ec8d54d36c",
+      "finished": "2026-12-06T10:51:58+00:00",
+      "output": {
+        "Aster": {
+          "schema": "foreman.v1",
+          "agent": "vendor_prequal",
+          "status": "needs_human",
+          "confidence": 0.75,
+          "result": {
+            "vendor": "Aster",
+            "as_of": "2026-12-07",
+            "overall": "fail",
+            "criteria": [
+              {
+                "id": "LICENSE",
+                "criterion": "Contractor licence",
+                "status": "pass",
+                "detail": "valid until 2027-12-31",
+                "source": {
+                  "doc": "reseller_registry_extract.txt",
+                  "locator": "line 1",
+                  "quote": "RL-2209 Active, expires 12/31/2027"
+                }
+              },
+              {
+                "id": "SAFETY_EMR",
+                "criterion": "Safety record (EMR)",
+                "status": "fail",
+                "detail": "EMR 1.3 (2025); flag above 1, fail at 1.25",
+                "source": {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "Experience modification rate 1.30"
+                }
+              },
+              {
+                "id": "INSURANCE",
+                "criterion": "General liability insurance",
+                "status": "pass",
+                "detail": "$2,000,000 cover vs required $2,000,000",
+                "source": {
+                  "doc": "coi_aster.pdf",
+                  "locator": "page 1",
+                  "quote": "General liability each occurrence 2,000,000"
+                }
+              },
+              {
+                "id": "TENURE",
+                "criterion": "Years in business",
+                "status": "pass",
+                "detail": "6 years (minimum 5)",
+                "source": {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 2",
+                  "quote": "Founded 2020"
+                }
+              },
+              {
+                "id": "FINANCIAL",
+                "criterion": "Financial strength (current ratio)",
+                "status": "unknown",
+                "detail": "",
+                "source": null
+              },
+              {
+                "id": "LITIGATION",
+                "criterion": "Open litigation",
+                "status": "pass",
+                "detail": "no open cases",
+                "source": {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 1",
+                  "quote": "No cases found"
+                }
+              }
+            ],
+            "policy": {
+              "emr_flag": 1.0,
+              "emr_fail": 1.25,
+              "min_general_liability_usd": 2000000,
+              "license_buffer_days": 90,
+              "min_years_in_business": 5,
+              "current_ratio_flag": 1.2,
+              "current_ratio_fail": 1.0,
+              "open_litigation_flag": 1
+            }
+          },
+          "findings": [
+            {
+              "id": "LICENSE",
+              "claim": "Contractor licence: valid until 2027-12-31",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "reseller_registry_extract.txt",
+                  "locator": "line 1",
+                  "quote": "RL-2209 Active, expires 12/31/2027"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "SAFETY_EMR",
+              "claim": "Safety record (EMR): EMR 1.3 (2025); flag above 1, fail at 1.25",
+              "status": "fail",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "Experience modification rate 1.30"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "INSURANCE",
+              "claim": "General liability insurance: $2,000,000 cover vs required $2,000,000",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "coi_aster.pdf",
+                  "locator": "page 1",
+                  "quote": "General liability each occurrence 2,000,000"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "TENURE",
+              "claim": "Years in business: 6 years (minimum 5)",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 2",
+                  "quote": "Founded 2020"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "FINANCIAL",
+              "claim": "Financial strength (current ratio): no evidence supplied for Aster",
+              "status": "unknown",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "dossier:Aster",
+                  "locator": "dossier",
+                  "quote": "field absent"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "LITIGATION",
+              "claim": "Open litigation: no open cases",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 1",
+                  "quote": "No cases found"
+                }
+              ],
+              "data": {}
+            }
+          ],
+          "handoff": {
+            "required": true,
+            "reasons": [
+              "Aster: no evidence for Financial strength (current ratio)",
+              "Aster fails pre-qualification: a person must confirm before excluding them"
+            ]
+          },
+          "run": {
+            "latency_ms": 1,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        },
+        "Brisa": {
+          "schema": "foreman.v1",
+          "agent": "vendor_prequal",
+          "status": "needs_human",
+          "confidence": 0.75,
+          "result": {
+            "vendor": "Brisa",
+            "as_of": "2026-12-07",
+            "overall": "flag",
+            "criteria": [
+              {
+                "id": "LICENSE",
+                "criterion": "Contractor licence",
+                "status": "pass",
+                "detail": "valid until 2027-12-31",
+                "source": {
+                  "doc": "reseller_registry_extract.txt",
+                  "locator": "line 1",
+                  "quote": "RL-5531 Active, expires 12/31/2027"
+                }
+              },
+              {
+                "id": "SAFETY_EMR",
+                "criterion": "Safety record (EMR)",
+                "status": "pass",
+                "detail": "EMR 0.92 (2025); flag above 1, fail at 1.25",
+                "source": {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "Experience modification rate 0.92"
+                }
+              },
+              {
+                "id": "INSURANCE",
+                "criterion": "General liability insurance",
+                "status": "pass",
+                "detail": "$5,000,000 cover vs required $2,000,000",
+                "source": {
+                  "doc": "coi_brisa.pdf",
+                  "locator": "page 1",
+                  "quote": "General liability each occurrence 5,000,000"
+                }
+              },
+              {
+                "id": "TENURE",
+                "criterion": "Years in business",
+                "status": "pass",
+                "detail": "14 years (minimum 5)",
+                "source": {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 2",
+                  "quote": "Founded 2012"
+                }
+              },
+              {
+                "id": "FINANCIAL",
+                "criterion": "Financial strength (current ratio)",
+                "status": "unknown",
+                "detail": "",
+                "source": null
+              },
+              {
+                "id": "LITIGATION",
+                "criterion": "Open litigation",
+                "status": "pass",
+                "detail": "no open cases",
+                "source": {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 1",
+                  "quote": "No cases found"
+                }
+              }
+            ],
+            "policy": {
+              "emr_flag": 1.0,
+              "emr_fail": 1.25,
+              "min_general_liability_usd": 2000000,
+              "license_buffer_days": 90,
+              "min_years_in_business": 5,
+              "current_ratio_flag": 1.2,
+              "current_ratio_fail": 1.0,
+              "open_litigation_flag": 1
+            }
+          },
+          "findings": [
+            {
+              "id": "LICENSE",
+              "claim": "Contractor licence: valid until 2027-12-31",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "reseller_registry_extract.txt",
+                  "locator": "line 1",
+                  "quote": "RL-5531 Active, expires 12/31/2027"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "SAFETY_EMR",
+              "claim": "Safety record (EMR): EMR 0.92 (2025); flag above 1, fail at 1.25",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "Experience modification rate 0.92"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "INSURANCE",
+              "claim": "General liability insurance: $5,000,000 cover vs required $2,000,000",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "coi_brisa.pdf",
+                  "locator": "page 1",
+                  "quote": "General liability each occurrence 5,000,000"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "TENURE",
+              "claim": "Years in business: 14 years (minimum 5)",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 2",
+                  "quote": "Founded 2012"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "FINANCIAL",
+              "claim": "Financial strength (current ratio): no evidence supplied for Brisa",
+              "status": "unknown",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "dossier:Brisa",
+                  "locator": "dossier",
+                  "quote": "field absent"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "LITIGATION",
+              "claim": "Open litigation: no open cases",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 1",
+                  "quote": "No cases found"
+                }
+              ],
+              "data": {}
+            }
+          ],
+          "handoff": {
+            "required": true,
+            "reasons": [
+              "Brisa: no evidence for Financial strength (current ratio)"
+            ]
+          },
+          "run": {
+            "latency_ms": 0,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        },
+        "Corvid": {
+          "schema": "foreman.v1",
+          "agent": "vendor_prequal",
+          "status": "needs_human",
+          "confidence": 0.75,
+          "result": {
+            "vendor": "Corvid",
+            "as_of": "2026-12-07",
+            "overall": "flag",
+            "criteria": [
+              {
+                "id": "LICENSE",
+                "criterion": "Contractor licence",
+                "status": "pass",
+                "detail": "valid until 2027-12-31",
+                "source": {
+                  "doc": "reseller_registry_extract.txt",
+                  "locator": "line 1",
+                  "quote": "RL-7710 Active, expires 12/31/2027"
+                }
+              },
+              {
+                "id": "SAFETY_EMR",
+                "criterion": "Safety record (EMR)",
+                "status": "pass",
+                "detail": "EMR 1 (2025); flag above 1, fail at 1.25",
+                "source": {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "Experience modification rate 1.00"
+                }
+              },
+              {
+                "id": "INSURANCE",
+                "criterion": "General liability insurance",
+                "status": "pass",
+                "detail": "$5,000,000 cover vs required $2,000,000",
+                "source": {
+                  "doc": "coi_corvid.pdf",
+                  "locator": "page 1",
+                  "quote": "General liability each occurrence 5,000,000"
+                }
+              },
+              {
+                "id": "TENURE",
+                "criterion": "Years in business",
+                "status": "pass",
+                "detail": "18 years (minimum 5)",
+                "source": {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 2",
+                  "quote": "Founded 2008"
+                }
+              },
+              {
+                "id": "FINANCIAL",
+                "criterion": "Financial strength (current ratio)",
+                "status": "unknown",
+                "detail": "",
+                "source": null
+              },
+              {
+                "id": "LITIGATION",
+                "criterion": "Open litigation",
+                "status": "pass",
+                "detail": "no open cases",
+                "source": {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 1",
+                  "quote": "No cases found"
+                }
+              }
+            ],
+            "policy": {
+              "emr_flag": 1.0,
+              "emr_fail": 1.25,
+              "min_general_liability_usd": 2000000,
+              "license_buffer_days": 90,
+              "min_years_in_business": 5,
+              "current_ratio_flag": 1.2,
+              "current_ratio_fail": 1.0,
+              "open_litigation_flag": 1
+            }
+          },
+          "findings": [
+            {
+              "id": "LICENSE",
+              "claim": "Contractor licence: valid until 2027-12-31",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "reseller_registry_extract.txt",
+                  "locator": "line 1",
+                  "quote": "RL-7710 Active, expires 12/31/2027"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "SAFETY_EMR",
+              "claim": "Safety record (EMR): EMR 1 (2025); flag above 1, fail at 1.25",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "insurer_letter_2025.pdf",
+                  "locator": "page 1",
+                  "quote": "Experience modification rate 1.00"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "INSURANCE",
+              "claim": "General liability insurance: $5,000,000 cover vs required $2,000,000",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "coi_corvid.pdf",
+                  "locator": "page 1",
+                  "quote": "General liability each occurrence 5,000,000"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "TENURE",
+              "claim": "Years in business: 18 years (minimum 5)",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "company_profile.pdf",
+                  "locator": "page 2",
+                  "quote": "Founded 2008"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "FINANCIAL",
+              "claim": "Financial strength (current ratio): no evidence supplied for Corvid",
+              "status": "unknown",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "dossier:Corvid",
+                  "locator": "dossier",
+                  "quote": "field absent"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "id": "LITIGATION",
+              "claim": "Open litigation: no open cases",
+              "status": "pass",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "court_search_2026-11-18.txt",
+                  "locator": "line 1",
+                  "quote": "No cases found"
+                }
+              ],
+              "data": {}
+            }
+          ],
+          "handoff": {
+            "required": true,
+            "reasons": [
+              "Corvid: no evidence for Financial strength (current ratio)"
+            ]
+          },
+          "run": {
+            "latency_ms": 0,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        }
+      }
+    },
+    "compliance": {
+      "status": "done",
+      "input_hash": "64d010e550c2a9b3",
+      "finished": "2026-12-06T10:51:58+00:00",
+      "output": {
+        "Aster": {
+          "schema": "foreman.v1",
+          "agent": "spec_compliance",
+          "status": "ok",
+          "confidence": 0.95,
+          "result": {
+            "vendor": "Aster",
+            "verdict": "reject_or_resubmit",
+            "counts": {
+              "comply": 8,
+              "deviate": 2,
+              "missing": 0,
+              "unclear": 0
+            },
+            "requirements": [
+              {
+                "req_id": "REQ-01",
+                "requirement": "Display size",
+                "spec_value": "minimum 14 in",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 14 in meets minimum 14 in",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 4",
+                    "quote": "A. Display size: minimum 14 in"
+                  },
+                  {
+                    "doc": "submittals/Aster.txt",
+                    "locator": "line 3",
+                    "quote": "Screen size: 14 in"
+                  }
+                ],
+                "submittal_value": "14 in",
+                "matched_label": "Screen size"
+              },
+              {
+                "req_id": "REQ-02",
+                "requirement": "Memory",
+                "spec_value": "minimum 16 GB",
+                "status": "deviate",
+                "confidence": 0.95,
+                "explanation": "submittal 8 GB is below minimum 16 GB",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 5",
+                    "quote": "B. Memory: minimum 16 GB"
+                  },
+                  {
+                    "doc": "submittals/Aster.txt",
+                    "locator": "line 4",
+                    "quote": "RAM: 8 GB"
+                  }
+                ],
+                "submittal_value": "8 GB",
+                "matched_label": "RAM"
+              },
+              {
+                "req_id": "REQ-03",
+                "requirement": "Storage capacity",
+                "spec_value": "minimum 512 GB",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 512 GB meets minimum 512 GB",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 6",
+                    "quote": "C. Storage capacity: minimum 512 GB"
+                  },
+                  {
+                    "doc": "submittals/Aster.txt",
+                    "locator": "line 5",
+                    "quote": "SSD: 512 GB"
+                  }
+                ],
+                "submittal_value": "512 GB",
+                "matched_label": "SSD"
+              },
+              {
+                "req_id": "REQ-04",
+                "requirement": "Battery life",
+                "spec_value": "minimum 10 hours",
+                "status": "comply",
+                "confidence": 0.91,
+                "explanation": "submittal 12 hours meets minimum 10 hours",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 7",
+                    "quote": "D. Battery life: minimum 10 hours"
+                  },
+                  {
+                    "doc": "submittals/Aster.txt",
+                    "locator": "line 6",
+                    "quote": "Battery: 12 hours"
+                  }
+                ],
+                "submittal_value": "12 hours",
+                "matched_label": "Battery"
+              },
+              {
+                "req_id": "REQ-05",
+                "requirement": "Weight",
+                "spec_value": "not more than 1.5 kg",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 1.3 kg is within maximum 1.5 kg",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 8",
+                    "quote": "E. Weight: not more than 1.5 kg"
+                  },
+                  {
+                    "doc": "submittals/Aster.txt",
+                    "locator": "line 7",
+                    "quote": "Weight: 1.3 kg"
+                  }
+                ],
+                "submittal_value": "1.3 kg",
+                "matched_label": "Weight"
+              },
+              {
+                "req_id": "REQ-06",
+                "requirement": "Processor cores",
+                "spec_value": "minimum 8",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 8 meets minimum 8",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 9",
+                    "quote": "F. Processor cores: minimum 8"
+                  },
+                  {
+                    "doc": "submittals/Aster.txt",
+                    "locator": "line 8",
+                    "quote": "CPU cores: 8"
+                  }
+                ],
+                "submittal_value": "8",
+                "matched_label": "CPU cores"
+              },
+              {
+                "req_id": "REQ-07",
+                "requirement": "Operating system",
+                "spec_value": "Windows 11 Pro",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'Windows 11 Pro', which satisfies 'Windows 11 Pro'",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 10",
+                    "quote": "G. Operating system: Windows 11 Pro"
+                  },
+                  {
+                    "doc": "submittals/Aster.txt",
+                    "locator": "line 9",
+                    "quote": "OS: Windows 11 Pro"
+                  }
+                ],
+                "submittal_value": "Windows 11 Pro",
+                "matched_label": "OS"
+              },
+              {
+                "req_id": "REQ-08",
+                "requirement": "Wireless",
+                "spec_value": "Wi-Fi 6E",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'Wi-Fi 6E', which satisfies 'Wi-Fi 6E'",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 11",
+                    "quote": "H. Wireless: Wi-Fi 6E"
+                  },
+                  {
+                    "doc": "submittals/Aster.txt",
+                    "locator": "line 10",
+                    "quote": "Wireless: Wi-Fi 6E"
+                  }
+                ],
+                "submittal_value": "Wi-Fi 6E",
+                "matched_label": "Wireless"
+              },
+              {
+                "req_id": "REQ-09",
+                "requirement": "Warranty",
+                "spec_value": "minimum 36 months",
+                "status": "deviate",
+                "confidence": 0.95,
+                "explanation": "submittal 12 months is below minimum 36 months",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 12",
+                    "quote": "I. Warranty: minimum 36 months"
+                  },
+                  {
+                    "doc": "submittals/Aster.txt",
+                    "locator": "line 11",
+                    "quote": "Warranty: 12 months"
+                  }
+                ],
+                "submittal_value": "12 months",
+                "matched_label": "Warranty"
+              },
+              {
+                "req_id": "REQ-10",
+                "requirement": "Delivery time",
+                "spec_value": "not more than 8 weeks",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 5 weeks is within maximum 8 weeks",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 13",
+                    "quote": "J. Delivery time: not more than 8 weeks"
+                  },
+                  {
+                    "doc": "submittals/Aster.txt",
+                    "locator": "line 12",
+                    "quote": "Delivery: 5 weeks"
+                  }
+                ],
+                "submittal_value": "5 weeks",
+                "matched_label": "Delivery"
+              }
+            ],
+            "declared_exceptions": [
+              {
+                "label": "Exception",
+                "value": "16 GB memory available as a paid upgrade, 2 weeks added to delivery",
+                "line": 13
+              }
+            ],
+            "documents": {
+              "spec": "spec_laptops.txt",
+              "submittal": "submittals/Aster.txt"
+            }
+          },
+          "findings": [
+            {
+              "id": "REQ-01",
+              "claim": "Display size: comply, submittal 14 in meets minimum 14 in",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 4",
+                  "quote": "A. Display size: minimum 14 in"
+                },
+                {
+                  "doc": "submittals/Aster.txt",
+                  "locator": "line 3",
+                  "quote": "Screen size: 14 in"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 14 in",
+                "submittal_value": "14 in"
+              }
+            },
+            {
+              "id": "REQ-02",
+              "claim": "Memory: deviate, submittal 8 GB is below minimum 16 GB",
+              "status": "deviate",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 5",
+                  "quote": "B. Memory: minimum 16 GB"
+                },
+                {
+                  "doc": "submittals/Aster.txt",
+                  "locator": "line 4",
+                  "quote": "RAM: 8 GB"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 16 GB",
+                "submittal_value": "8 GB"
+              }
+            },
+            {
+              "id": "REQ-03",
+              "claim": "Storage capacity: comply, submittal 512 GB meets minimum 512 GB",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 6",
+                  "quote": "C. Storage capacity: minimum 512 GB"
+                },
+                {
+                  "doc": "submittals/Aster.txt",
+                  "locator": "line 5",
+                  "quote": "SSD: 512 GB"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 512 GB",
+                "submittal_value": "512 GB"
+              }
+            },
+            {
+              "id": "REQ-04",
+              "claim": "Battery life: comply, submittal 12 hours meets minimum 10 hours",
+              "status": "comply",
+              "confidence": 0.91,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 7",
+                  "quote": "D. Battery life: minimum 10 hours"
+                },
+                {
+                  "doc": "submittals/Aster.txt",
+                  "locator": "line 6",
+                  "quote": "Battery: 12 hours"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 10 hours",
+                "submittal_value": "12 hours"
+              }
+            },
+            {
+              "id": "REQ-05",
+              "claim": "Weight: comply, submittal 1.3 kg is within maximum 1.5 kg",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 8",
+                  "quote": "E. Weight: not more than 1.5 kg"
+                },
+                {
+                  "doc": "submittals/Aster.txt",
+                  "locator": "line 7",
+                  "quote": "Weight: 1.3 kg"
+                }
+              ],
+              "data": {
+                "spec_value": "not more than 1.5 kg",
+                "submittal_value": "1.3 kg"
+              }
+            },
+            {
+              "id": "REQ-06",
+              "claim": "Processor cores: comply, submittal 8 meets minimum 8",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 9",
+                  "quote": "F. Processor cores: minimum 8"
+                },
+                {
+                  "doc": "submittals/Aster.txt",
+                  "locator": "line 8",
+                  "quote": "CPU cores: 8"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 8",
+                "submittal_value": "8"
+              }
+            },
+            {
+              "id": "REQ-07",
+              "claim": "Operating system: comply, submittal states 'Windows 11 Pro', which satisfies 'Windows 11 Pro'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 10",
+                  "quote": "G. Operating system: Windows 11 Pro"
+                },
+                {
+                  "doc": "submittals/Aster.txt",
+                  "locator": "line 9",
+                  "quote": "OS: Windows 11 Pro"
+                }
+              ],
+              "data": {
+                "spec_value": "Windows 11 Pro",
+                "submittal_value": "Windows 11 Pro"
+              }
+            },
+            {
+              "id": "REQ-08",
+              "claim": "Wireless: comply, submittal states 'Wi-Fi 6E', which satisfies 'Wi-Fi 6E'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 11",
+                  "quote": "H. Wireless: Wi-Fi 6E"
+                },
+                {
+                  "doc": "submittals/Aster.txt",
+                  "locator": "line 10",
+                  "quote": "Wireless: Wi-Fi 6E"
+                }
+              ],
+              "data": {
+                "spec_value": "Wi-Fi 6E",
+                "submittal_value": "Wi-Fi 6E"
+              }
+            },
+            {
+              "id": "REQ-09",
+              "claim": "Warranty: deviate, submittal 12 months is below minimum 36 months",
+              "status": "deviate",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 12",
+                  "quote": "I. Warranty: minimum 36 months"
+                },
+                {
+                  "doc": "submittals/Aster.txt",
+                  "locator": "line 11",
+                  "quote": "Warranty: 12 months"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 36 months",
+                "submittal_value": "12 months"
+              }
+            },
+            {
+              "id": "REQ-10",
+              "claim": "Delivery time: comply, submittal 5 weeks is within maximum 8 weeks",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 13",
+                  "quote": "J. Delivery time: not more than 8 weeks"
+                },
+                {
+                  "doc": "submittals/Aster.txt",
+                  "locator": "line 12",
+                  "quote": "Delivery: 5 weeks"
+                }
+              ],
+              "data": {
+                "spec_value": "not more than 8 weeks",
+                "submittal_value": "5 weeks"
+              }
+            },
+            {
+              "id": "EXC-01",
+              "claim": "Supplier-declared exception: 16 GB memory available as a paid upgrade, 2 weeks added to delivery",
+              "status": "deviate",
+              "confidence": 0.9,
+              "sources": [
+                {
+                  "doc": "submittals/Aster.txt",
+                  "locator": "line 13",
+                  "quote": "Exception: 16 GB memory available as a paid upgrade, 2 weeks added to delivery"
+                }
+              ],
+              "data": {
+                "declared_by_supplier": true
+              }
+            }
+          ],
+          "handoff": {
+            "required": false,
+            "reasons": []
+          },
+          "run": {
+            "latency_ms": 3,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        },
+        "Brisa": {
+          "schema": "foreman.v1",
+          "agent": "spec_compliance",
+          "status": "ok",
+          "confidence": 0.95,
+          "result": {
+            "vendor": "Brisa",
+            "verdict": "approve",
+            "counts": {
+              "comply": 10,
+              "deviate": 0,
+              "missing": 0,
+              "unclear": 0
+            },
+            "requirements": [
+              {
+                "req_id": "REQ-01",
+                "requirement": "Display size",
+                "spec_value": "minimum 14 in",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 14 in meets minimum 14 in",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 4",
+                    "quote": "A. Display size: minimum 14 in"
+                  },
+                  {
+                    "doc": "submittals/Brisa.txt",
+                    "locator": "line 3",
+                    "quote": "Screen size: 14 in"
+                  }
+                ],
+                "submittal_value": "14 in",
+                "matched_label": "Screen size"
+              },
+              {
+                "req_id": "REQ-02",
+                "requirement": "Memory",
+                "spec_value": "minimum 16 GB",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 16 GB meets minimum 16 GB",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 5",
+                    "quote": "B. Memory: minimum 16 GB"
+                  },
+                  {
+                    "doc": "submittals/Brisa.txt",
+                    "locator": "line 4",
+                    "quote": "RAM: 16 GB"
+                  }
+                ],
+                "submittal_value": "16 GB",
+                "matched_label": "RAM"
+              },
+              {
+                "req_id": "REQ-03",
+                "requirement": "Storage capacity",
+                "spec_value": "minimum 512 GB",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 512 GB meets minimum 512 GB",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 6",
+                    "quote": "C. Storage capacity: minimum 512 GB"
+                  },
+                  {
+                    "doc": "submittals/Brisa.txt",
+                    "locator": "line 5",
+                    "quote": "SSD: 512 GB"
+                  }
+                ],
+                "submittal_value": "512 GB",
+                "matched_label": "SSD"
+              },
+              {
+                "req_id": "REQ-04",
+                "requirement": "Battery life",
+                "spec_value": "minimum 10 hours",
+                "status": "comply",
+                "confidence": 0.91,
+                "explanation": "submittal 10.5 hours meets minimum 10 hours",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 7",
+                    "quote": "D. Battery life: minimum 10 hours"
+                  },
+                  {
+                    "doc": "submittals/Brisa.txt",
+                    "locator": "line 6",
+                    "quote": "Battery: 10.5 hours"
+                  }
+                ],
+                "submittal_value": "10.5 hours",
+                "matched_label": "Battery"
+              },
+              {
+                "req_id": "REQ-05",
+                "requirement": "Weight",
+                "spec_value": "not more than 1.5 kg",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 1.45 kg is within maximum 1.5 kg",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 8",
+                    "quote": "E. Weight: not more than 1.5 kg"
+                  },
+                  {
+                    "doc": "submittals/Brisa.txt",
+                    "locator": "line 7",
+                    "quote": "Weight: 1.45 kg"
+                  }
+                ],
+                "submittal_value": "1.45 kg",
+                "matched_label": "Weight"
+              },
+              {
+                "req_id": "REQ-06",
+                "requirement": "Processor cores",
+                "spec_value": "minimum 8",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 8 meets minimum 8",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 9",
+                    "quote": "F. Processor cores: minimum 8"
+                  },
+                  {
+                    "doc": "submittals/Brisa.txt",
+                    "locator": "line 8",
+                    "quote": "CPU cores: 8"
+                  }
+                ],
+                "submittal_value": "8",
+                "matched_label": "CPU cores"
+              },
+              {
+                "req_id": "REQ-07",
+                "requirement": "Operating system",
+                "spec_value": "Windows 11 Pro",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'Windows 11 Pro', which satisfies 'Windows 11 Pro'",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 10",
+                    "quote": "G. Operating system: Windows 11 Pro"
+                  },
+                  {
+                    "doc": "submittals/Brisa.txt",
+                    "locator": "line 9",
+                    "quote": "OS: Windows 11 Pro"
+                  }
+                ],
+                "submittal_value": "Windows 11 Pro",
+                "matched_label": "OS"
+              },
+              {
+                "req_id": "REQ-08",
+                "requirement": "Wireless",
+                "spec_value": "Wi-Fi 6E",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'Wi-Fi 6E', which satisfies 'Wi-Fi 6E'",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 11",
+                    "quote": "H. Wireless: Wi-Fi 6E"
+                  },
+                  {
+                    "doc": "submittals/Brisa.txt",
+                    "locator": "line 10",
+                    "quote": "Wireless: Wi-Fi 6E"
+                  }
+                ],
+                "submittal_value": "Wi-Fi 6E",
+                "matched_label": "Wireless"
+              },
+              {
+                "req_id": "REQ-09",
+                "requirement": "Warranty",
+                "spec_value": "minimum 36 months",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 36 months meets minimum 36 months",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 12",
+                    "quote": "I. Warranty: minimum 36 months"
+                  },
+                  {
+                    "doc": "submittals/Brisa.txt",
+                    "locator": "line 11",
+                    "quote": "Warranty: 36 months"
+                  }
+                ],
+                "submittal_value": "36 months",
+                "matched_label": "Warranty"
+              },
+              {
+                "req_id": "REQ-10",
+                "requirement": "Delivery time",
+                "spec_value": "not more than 8 weeks",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 7 weeks is within maximum 8 weeks",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 13",
+                    "quote": "J. Delivery time: not more than 8 weeks"
+                  },
+                  {
+                    "doc": "submittals/Brisa.txt",
+                    "locator": "line 12",
+                    "quote": "Delivery: 7 weeks"
+                  }
+                ],
+                "submittal_value": "7 weeks",
+                "matched_label": "Delivery"
+              }
+            ],
+            "declared_exceptions": [],
+            "documents": {
+              "spec": "spec_laptops.txt",
+              "submittal": "submittals/Brisa.txt"
+            }
+          },
+          "findings": [
+            {
+              "id": "REQ-01",
+              "claim": "Display size: comply, submittal 14 in meets minimum 14 in",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 4",
+                  "quote": "A. Display size: minimum 14 in"
+                },
+                {
+                  "doc": "submittals/Brisa.txt",
+                  "locator": "line 3",
+                  "quote": "Screen size: 14 in"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 14 in",
+                "submittal_value": "14 in"
+              }
+            },
+            {
+              "id": "REQ-02",
+              "claim": "Memory: comply, submittal 16 GB meets minimum 16 GB",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 5",
+                  "quote": "B. Memory: minimum 16 GB"
+                },
+                {
+                  "doc": "submittals/Brisa.txt",
+                  "locator": "line 4",
+                  "quote": "RAM: 16 GB"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 16 GB",
+                "submittal_value": "16 GB"
+              }
+            },
+            {
+              "id": "REQ-03",
+              "claim": "Storage capacity: comply, submittal 512 GB meets minimum 512 GB",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 6",
+                  "quote": "C. Storage capacity: minimum 512 GB"
+                },
+                {
+                  "doc": "submittals/Brisa.txt",
+                  "locator": "line 5",
+                  "quote": "SSD: 512 GB"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 512 GB",
+                "submittal_value": "512 GB"
+              }
+            },
+            {
+              "id": "REQ-04",
+              "claim": "Battery life: comply, submittal 10.5 hours meets minimum 10 hours",
+              "status": "comply",
+              "confidence": 0.91,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 7",
+                  "quote": "D. Battery life: minimum 10 hours"
+                },
+                {
+                  "doc": "submittals/Brisa.txt",
+                  "locator": "line 6",
+                  "quote": "Battery: 10.5 hours"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 10 hours",
+                "submittal_value": "10.5 hours"
+              }
+            },
+            {
+              "id": "REQ-05",
+              "claim": "Weight: comply, submittal 1.45 kg is within maximum 1.5 kg",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 8",
+                  "quote": "E. Weight: not more than 1.5 kg"
+                },
+                {
+                  "doc": "submittals/Brisa.txt",
+                  "locator": "line 7",
+                  "quote": "Weight: 1.45 kg"
+                }
+              ],
+              "data": {
+                "spec_value": "not more than 1.5 kg",
+                "submittal_value": "1.45 kg"
+              }
+            },
+            {
+              "id": "REQ-06",
+              "claim": "Processor cores: comply, submittal 8 meets minimum 8",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 9",
+                  "quote": "F. Processor cores: minimum 8"
+                },
+                {
+                  "doc": "submittals/Brisa.txt",
+                  "locator": "line 8",
+                  "quote": "CPU cores: 8"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 8",
+                "submittal_value": "8"
+              }
+            },
+            {
+              "id": "REQ-07",
+              "claim": "Operating system: comply, submittal states 'Windows 11 Pro', which satisfies 'Windows 11 Pro'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 10",
+                  "quote": "G. Operating system: Windows 11 Pro"
+                },
+                {
+                  "doc": "submittals/Brisa.txt",
+                  "locator": "line 9",
+                  "quote": "OS: Windows 11 Pro"
+                }
+              ],
+              "data": {
+                "spec_value": "Windows 11 Pro",
+                "submittal_value": "Windows 11 Pro"
+              }
+            },
+            {
+              "id": "REQ-08",
+              "claim": "Wireless: comply, submittal states 'Wi-Fi 6E', which satisfies 'Wi-Fi 6E'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 11",
+                  "quote": "H. Wireless: Wi-Fi 6E"
+                },
+                {
+                  "doc": "submittals/Brisa.txt",
+                  "locator": "line 10",
+                  "quote": "Wireless: Wi-Fi 6E"
+                }
+              ],
+              "data": {
+                "spec_value": "Wi-Fi 6E",
+                "submittal_value": "Wi-Fi 6E"
+              }
+            },
+            {
+              "id": "REQ-09",
+              "claim": "Warranty: comply, submittal 36 months meets minimum 36 months",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 12",
+                  "quote": "I. Warranty: minimum 36 months"
+                },
+                {
+                  "doc": "submittals/Brisa.txt",
+                  "locator": "line 11",
+                  "quote": "Warranty: 36 months"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 36 months",
+                "submittal_value": "36 months"
+              }
+            },
+            {
+              "id": "REQ-10",
+              "claim": "Delivery time: comply, submittal 7 weeks is within maximum 8 weeks",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 13",
+                  "quote": "J. Delivery time: not more than 8 weeks"
+                },
+                {
+                  "doc": "submittals/Brisa.txt",
+                  "locator": "line 12",
+                  "quote": "Delivery: 7 weeks"
+                }
+              ],
+              "data": {
+                "spec_value": "not more than 8 weeks",
+                "submittal_value": "7 weeks"
+              }
+            }
+          ],
+          "handoff": {
+            "required": false,
+            "reasons": []
+          },
+          "run": {
+            "latency_ms": 1,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        },
+        "Corvid": {
+          "schema": "foreman.v1",
+          "agent": "spec_compliance",
+          "status": "ok",
+          "confidence": 0.95,
+          "result": {
+            "vendor": "Corvid",
+            "verdict": "reject_or_resubmit",
+            "counts": {
+              "comply": 9,
+              "deviate": 1,
+              "missing": 0,
+              "unclear": 0
+            },
+            "requirements": [
+              {
+                "req_id": "REQ-01",
+                "requirement": "Display size",
+                "spec_value": "minimum 14 in",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 14 in meets minimum 14 in",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 4",
+                    "quote": "A. Display size: minimum 14 in"
+                  },
+                  {
+                    "doc": "submittals/Corvid.txt",
+                    "locator": "line 3",
+                    "quote": "Screen size: 14 in"
+                  }
+                ],
+                "submittal_value": "14 in",
+                "matched_label": "Screen size"
+              },
+              {
+                "req_id": "REQ-02",
+                "requirement": "Memory",
+                "spec_value": "minimum 16 GB",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 32 GB meets minimum 16 GB",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 5",
+                    "quote": "B. Memory: minimum 16 GB"
+                  },
+                  {
+                    "doc": "submittals/Corvid.txt",
+                    "locator": "line 4",
+                    "quote": "RAM: 32 GB"
+                  }
+                ],
+                "submittal_value": "32 GB",
+                "matched_label": "RAM"
+              },
+              {
+                "req_id": "REQ-03",
+                "requirement": "Storage capacity",
+                "spec_value": "minimum 512 GB",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 1 TB meets minimum 512 GB",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 6",
+                    "quote": "C. Storage capacity: minimum 512 GB"
+                  },
+                  {
+                    "doc": "submittals/Corvid.txt",
+                    "locator": "line 5",
+                    "quote": "SSD: 1 TB"
+                  }
+                ],
+                "submittal_value": "1 TB",
+                "matched_label": "SSD"
+              },
+              {
+                "req_id": "REQ-04",
+                "requirement": "Battery life",
+                "spec_value": "minimum 10 hours",
+                "status": "comply",
+                "confidence": 0.91,
+                "explanation": "submittal 14 hours meets minimum 10 hours",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 7",
+                    "quote": "D. Battery life: minimum 10 hours"
+                  },
+                  {
+                    "doc": "submittals/Corvid.txt",
+                    "locator": "line 6",
+                    "quote": "Battery: 14 hours"
+                  }
+                ],
+                "submittal_value": "14 hours",
+                "matched_label": "Battery"
+              },
+              {
+                "req_id": "REQ-05",
+                "requirement": "Weight",
+                "spec_value": "not more than 1.5 kg",
+                "status": "deviate",
+                "confidence": 0.95,
+                "explanation": "submittal 1.6 kg exceeds maximum 1.5 kg",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 8",
+                    "quote": "E. Weight: not more than 1.5 kg"
+                  },
+                  {
+                    "doc": "submittals/Corvid.txt",
+                    "locator": "line 7",
+                    "quote": "Weight: 1.6 kg"
+                  }
+                ],
+                "submittal_value": "1.6 kg",
+                "matched_label": "Weight"
+              },
+              {
+                "req_id": "REQ-06",
+                "requirement": "Processor cores",
+                "spec_value": "minimum 8",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 10 meets minimum 8",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 9",
+                    "quote": "F. Processor cores: minimum 8"
+                  },
+                  {
+                    "doc": "submittals/Corvid.txt",
+                    "locator": "line 8",
+                    "quote": "CPU cores: 10"
+                  }
+                ],
+                "submittal_value": "10",
+                "matched_label": "CPU cores"
+              },
+              {
+                "req_id": "REQ-07",
+                "requirement": "Operating system",
+                "spec_value": "Windows 11 Pro",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'Windows 11 Pro', which satisfies 'Windows 11 Pro'",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 10",
+                    "quote": "G. Operating system: Windows 11 Pro"
+                  },
+                  {
+                    "doc": "submittals/Corvid.txt",
+                    "locator": "line 9",
+                    "quote": "OS: Windows 11 Pro"
+                  }
+                ],
+                "submittal_value": "Windows 11 Pro",
+                "matched_label": "OS"
+              },
+              {
+                "req_id": "REQ-08",
+                "requirement": "Wireless",
+                "spec_value": "Wi-Fi 6E",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal states 'Wi-Fi 6E', which satisfies 'Wi-Fi 6E'",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 11",
+                    "quote": "H. Wireless: Wi-Fi 6E"
+                  },
+                  {
+                    "doc": "submittals/Corvid.txt",
+                    "locator": "line 10",
+                    "quote": "Wireless: Wi-Fi 6E"
+                  }
+                ],
+                "submittal_value": "Wi-Fi 6E",
+                "matched_label": "Wireless"
+              },
+              {
+                "req_id": "REQ-09",
+                "requirement": "Warranty",
+                "spec_value": "minimum 36 months",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 48 months meets minimum 36 months",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 12",
+                    "quote": "I. Warranty: minimum 36 months"
+                  },
+                  {
+                    "doc": "submittals/Corvid.txt",
+                    "locator": "line 11",
+                    "quote": "Warranty: 48 months"
+                  }
+                ],
+                "submittal_value": "48 months",
+                "matched_label": "Warranty"
+              },
+              {
+                "req_id": "REQ-10",
+                "requirement": "Delivery time",
+                "spec_value": "not more than 8 weeks",
+                "status": "comply",
+                "confidence": 0.95,
+                "explanation": "submittal 6 weeks is within maximum 8 weeks",
+                "sources": [
+                  {
+                    "doc": "spec_laptops.txt",
+                    "locator": "line 13",
+                    "quote": "J. Delivery time: not more than 8 weeks"
+                  },
+                  {
+                    "doc": "submittals/Corvid.txt",
+                    "locator": "line 12",
+                    "quote": "Delivery: 6 weeks"
+                  }
+                ],
+                "submittal_value": "6 weeks",
+                "matched_label": "Delivery"
+              }
+            ],
+            "declared_exceptions": [],
+            "documents": {
+              "spec": "spec_laptops.txt",
+              "submittal": "submittals/Corvid.txt"
+            }
+          },
+          "findings": [
+            {
+              "id": "REQ-01",
+              "claim": "Display size: comply, submittal 14 in meets minimum 14 in",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 4",
+                  "quote": "A. Display size: minimum 14 in"
+                },
+                {
+                  "doc": "submittals/Corvid.txt",
+                  "locator": "line 3",
+                  "quote": "Screen size: 14 in"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 14 in",
+                "submittal_value": "14 in"
+              }
+            },
+            {
+              "id": "REQ-02",
+              "claim": "Memory: comply, submittal 32 GB meets minimum 16 GB",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 5",
+                  "quote": "B. Memory: minimum 16 GB"
+                },
+                {
+                  "doc": "submittals/Corvid.txt",
+                  "locator": "line 4",
+                  "quote": "RAM: 32 GB"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 16 GB",
+                "submittal_value": "32 GB"
+              }
+            },
+            {
+              "id": "REQ-03",
+              "claim": "Storage capacity: comply, submittal 1 TB meets minimum 512 GB",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 6",
+                  "quote": "C. Storage capacity: minimum 512 GB"
+                },
+                {
+                  "doc": "submittals/Corvid.txt",
+                  "locator": "line 5",
+                  "quote": "SSD: 1 TB"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 512 GB",
+                "submittal_value": "1 TB"
+              }
+            },
+            {
+              "id": "REQ-04",
+              "claim": "Battery life: comply, submittal 14 hours meets minimum 10 hours",
+              "status": "comply",
+              "confidence": 0.91,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 7",
+                  "quote": "D. Battery life: minimum 10 hours"
+                },
+                {
+                  "doc": "submittals/Corvid.txt",
+                  "locator": "line 6",
+                  "quote": "Battery: 14 hours"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 10 hours",
+                "submittal_value": "14 hours"
+              }
+            },
+            {
+              "id": "REQ-05",
+              "claim": "Weight: deviate, submittal 1.6 kg exceeds maximum 1.5 kg",
+              "status": "deviate",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 8",
+                  "quote": "E. Weight: not more than 1.5 kg"
+                },
+                {
+                  "doc": "submittals/Corvid.txt",
+                  "locator": "line 7",
+                  "quote": "Weight: 1.6 kg"
+                }
+              ],
+              "data": {
+                "spec_value": "not more than 1.5 kg",
+                "submittal_value": "1.6 kg"
+              }
+            },
+            {
+              "id": "REQ-06",
+              "claim": "Processor cores: comply, submittal 10 meets minimum 8",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 9",
+                  "quote": "F. Processor cores: minimum 8"
+                },
+                {
+                  "doc": "submittals/Corvid.txt",
+                  "locator": "line 8",
+                  "quote": "CPU cores: 10"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 8",
+                "submittal_value": "10"
+              }
+            },
+            {
+              "id": "REQ-07",
+              "claim": "Operating system: comply, submittal states 'Windows 11 Pro', which satisfies 'Windows 11 Pro'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 10",
+                  "quote": "G. Operating system: Windows 11 Pro"
+                },
+                {
+                  "doc": "submittals/Corvid.txt",
+                  "locator": "line 9",
+                  "quote": "OS: Windows 11 Pro"
+                }
+              ],
+              "data": {
+                "spec_value": "Windows 11 Pro",
+                "submittal_value": "Windows 11 Pro"
+              }
+            },
+            {
+              "id": "REQ-08",
+              "claim": "Wireless: comply, submittal states 'Wi-Fi 6E', which satisfies 'Wi-Fi 6E'",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 11",
+                  "quote": "H. Wireless: Wi-Fi 6E"
+                },
+                {
+                  "doc": "submittals/Corvid.txt",
+                  "locator": "line 10",
+                  "quote": "Wireless: Wi-Fi 6E"
+                }
+              ],
+              "data": {
+                "spec_value": "Wi-Fi 6E",
+                "submittal_value": "Wi-Fi 6E"
+              }
+            },
+            {
+              "id": "REQ-09",
+              "claim": "Warranty: comply, submittal 48 months meets minimum 36 months",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 12",
+                  "quote": "I. Warranty: minimum 36 months"
+                },
+                {
+                  "doc": "submittals/Corvid.txt",
+                  "locator": "line 11",
+                  "quote": "Warranty: 48 months"
+                }
+              ],
+              "data": {
+                "spec_value": "minimum 36 months",
+                "submittal_value": "48 months"
+              }
+            },
+            {
+              "id": "REQ-10",
+              "claim": "Delivery time: comply, submittal 6 weeks is within maximum 8 weeks",
+              "status": "comply",
+              "confidence": 0.95,
+              "sources": [
+                {
+                  "doc": "spec_laptops.txt",
+                  "locator": "line 13",
+                  "quote": "J. Delivery time: not more than 8 weeks"
+                },
+                {
+                  "doc": "submittals/Corvid.txt",
+                  "locator": "line 12",
+                  "quote": "Delivery: 6 weeks"
+                }
+              ],
+              "data": {
+                "spec_value": "not more than 8 weeks",
+                "submittal_value": "6 weeks"
+              }
+            }
+          ],
+          "handoff": {
+            "required": false,
+            "reasons": []
+          },
+          "run": {
+            "latency_ms": 1,
+            "models": [],
+            "cost_usd": 0.0
+          }
+        }
+      }
+    },
+    "leveling": {
+      "status": "done",
+      "input_hash": "c50c8340cacf0fa7",
+      "finished": "2026-12-06T10:51:58+00:00",
+      "output": {
+        "schema": "foreman.v1",
+        "agent": "bid_leveling",
+        "status": "needs_human",
+        "confidence": 0.4,
+        "result": {
+          "decision_date": "2026-12-07",
+          "need_by": "2027-03-15",
+          "budget": 400000,
+          "recommendation": {
+            "vendor": "Brisa",
+            "leveled_total": 367750.0
+          },
+          "bids": [
+            {
+              "vendor": "Aster",
+              "doc": "bids/Aster.txt",
+              "base_total": 310500.0,
+              "gap_adders": [
+                {
+                  "scope_id": "L5",
+                  "status": "excluded",
+                  "estimate": 16000.0,
+                  "low": 14000.0,
+                  "high": 18000.0,
+                  "basis": "median of 2 other bid price(s) for this item"
+                }
+              ],
+              "leveled_total": 326500.0,
+              "leveled_low": 324500.0,
+              "leveled_high": 328500.0,
+              "unpriceable": [],
+              "lead_weeks": 5.0,
+              "conditions": [
+                {
+                  "code": "heavy_down_payment",
+                  "message": "100% payable at order",
+                  "doc": "bids/Aster.txt",
+                  "line": 7,
+                  "quote": "Payment: 100% net 30"
+                },
+                {
+                  "code": "freight_excluded",
+                  "message": "Freight is not in the price (FOB / ex-works)",
+                  "doc": "bids/Aster.txt",
+                  "line": 6,
+                  "quote": "Delivery: 5 weeks FOB warehouse"
+                }
+              ],
+              "compliance_verdict": "reject_or_resubmit",
+              "prequal_overall": "fail",
+              "disqualifiers": [
+                "submittal deviates from spec",
+                "failed vendor pre-qualification"
+              ]
+            },
+            {
+              "vendor": "Brisa",
+              "doc": "bids/Brisa.txt",
+              "base_total": 351000.0,
+              "gap_adders": [
+                {
+                  "scope_id": "L3",
+                  "status": "not_addressed",
+                  "estimate": 10000.0,
+                  "low": 9000.0,
+                  "high": 11000.0,
+                  "basis": "median of 2 other bid price(s) for this item"
+                },
+                {
+                  "scope_id": "L4",
+                  "status": "excluded",
+                  "estimate": 6750.0,
+                  "low": 6000.0,
+                  "high": 7500.0,
+                  "basis": "median of 2 other bid price(s) for this item"
+                }
+              ],
+              "leveled_total": 367750.0,
+              "leveled_low": 366000.0,
+              "leveled_high": 369500.0,
+              "unpriceable": [],
+              "lead_weeks": 7.0,
+              "conditions": [
+                {
+                  "code": "heavy_down_payment",
+                  "message": "50% payable at order",
+                  "doc": "bids/Brisa.txt",
+                  "line": 7,
+                  "quote": "Payment: 50% on order, 50% net 30"
+                },
+                {
+                  "code": "freight_excluded",
+                  "message": "Freight is not in the price (FOB / ex-works)",
+                  "doc": "bids/Brisa.txt",
+                  "line": 6,
+                  "quote": "Delivery: 7 weeks FOB warehouse"
+                }
+              ],
+              "compliance_verdict": "approve",
+              "prequal_overall": "flag",
+              "disqualifiers": []
+            },
+            {
+              "vendor": "Corvid",
+              "doc": "bids/Corvid.txt",
+              "base_total": 423000.0,
+              "gap_adders": [],
+              "leveled_total": 423000.0,
+              "leveled_low": 423000.0,
+              "leveled_high": 423000.0,
+              "unpriceable": [],
+              "lead_weeks": 6.0,
+              "conditions": [
+                {
+                  "code": "escalation",
+                  "message": "Price can move after award (escalation or surcharge clause)",
+                  "doc": "bids/Corvid.txt",
+                  "line": 21,
+                  "quote": "- Prices subject to component cost escalation if the order is released later than 30 days after award."
+                }
+              ],
+              "compliance_verdict": "reject_or_resubmit",
+              "prequal_overall": "flag",
+              "disqualifiers": [
+                "submittal deviates from spec"
+              ]
+            }
+          ],
+          "scope_matrix": {
+            "Aster": {
+              "L1": "included",
+              "L2": "included",
+              "L3": "included",
+              "L4": "included",
+              "L5": "excluded",
+              "L6": "included"
+            },
+            "Brisa": {
+              "L1": "included",
+              "L2": "included",
+              "L3": "not_addressed",
+              "L4": "excluded",
+              "L5": "included",
+              "L6": "included"
+            },
+            "Corvid": {
+              "L1": "included",
+              "L2": "included",
+              "L3": "included",
+              "L4": "included",
+              "L5": "included",
+              "L6": "included"
+            }
+          },
+          "scope": [
+            {
+              "id": "L1",
+              "description": "Clinical laptops 250 units",
+              "keywords": [
+                "laptop",
+                "250"
+              ]
+            },
+            {
+              "id": "L2",
+              "description": "Docking stations",
+              "keywords": [
+                "docking"
+              ]
+            },
+            {
+              "id": "L3",
+              "description": "Imaging and asset tagging",
+              "keywords": [
+                "imaging",
+                "tagging"
+              ]
+            },
+            {
+              "id": "L4",
+              "description": "Freight to site"
+            },
+            {
+              "id": "L5",
+              "description": "On-site warranty service",
+              "keywords": [
+                "warranty",
+                "service"
+              ]
+            },
+            {
+              "id": "L6",
+              "description": "Spare units",
+              "keywords": [
+                "spare"
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "GAP-AST-L5",
+            "claim": "Aster excludes on-site warranty service (L5)",
+            "status": "gap",
+            "confidence": 0.9,
+            "sources": [
+              {
+                "doc": "bids/Aster.txt",
+                "locator": "line 17",
+                "quote": "- On-site warranty service"
+              }
+            ],
+            "data": {
+              "vendor": "Aster",
+              "scope_id": "L5",
+              "kind": "excluded"
+            }
+          },
+          {
+            "id": "COND-AST-heavy_down_payment",
+            "claim": "Aster: 100% payable at order",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Aster.txt",
+                "locator": "line 7",
+                "quote": "Payment: 100% net 30"
+              }
+            ],
+            "data": {
+              "vendor": "Aster",
+              "code": "heavy_down_payment"
+            }
+          },
+          {
+            "id": "COND-AST-freight_excluded",
+            "claim": "Aster: Freight is not in the price (FOB / ex-works)",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Aster.txt",
+                "locator": "line 6",
+                "quote": "Delivery: 5 weeks FOB warehouse"
+              }
+            ],
+            "data": {
+              "vendor": "Aster",
+              "code": "freight_excluded"
+            }
+          },
+          {
+            "id": "GAP-BRI-L3",
+            "claim": "Brisa does not address imaging and asset tagging (L3): hidden gap",
+            "status": "gap",
+            "confidence": 0.75,
+            "sources": [
+              {
+                "doc": "bids/Brisa.txt",
+                "locator": "whole document",
+                "quote": "no line addresses this scope item"
+              }
+            ],
+            "data": {
+              "vendor": "Brisa",
+              "scope_id": "L3",
+              "kind": "not_addressed"
+            }
+          },
+          {
+            "id": "GAP-BRI-L4",
+            "claim": "Brisa excludes freight to site (L4)",
+            "status": "gap",
+            "confidence": 0.9,
+            "sources": [
+              {
+                "doc": "bids/Brisa.txt",
+                "locator": "line 6",
+                "quote": "Delivery: 7 weeks FOB warehouse"
+              }
+            ],
+            "data": {
+              "vendor": "Brisa",
+              "scope_id": "L4",
+              "kind": "excluded"
+            }
+          },
+          {
+            "id": "COND-BRI-heavy_down_payment",
+            "claim": "Brisa: 50% payable at order",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Brisa.txt",
+                "locator": "line 7",
+                "quote": "Payment: 50% on order, 50% net 30"
+              }
+            ],
+            "data": {
+              "vendor": "Brisa",
+              "code": "heavy_down_payment"
+            }
+          },
+          {
+            "id": "COND-BRI-freight_excluded",
+            "claim": "Brisa: Freight is not in the price (FOB / ex-works)",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Brisa.txt",
+                "locator": "line 6",
+                "quote": "Delivery: 7 weeks FOB warehouse"
+              }
+            ],
+            "data": {
+              "vendor": "Brisa",
+              "code": "freight_excluded"
+            }
+          },
+          {
+            "id": "COND-COR-escalation",
+            "claim": "Corvid: Price can move after award (escalation or surcharge clause)",
+            "status": "risk",
+            "confidence": 0.85,
+            "sources": [
+              {
+                "doc": "bids/Corvid.txt",
+                "locator": "line 21",
+                "quote": "- Prices subject to component cost escalation if the order is released later than 30 days after award."
+              }
+            ],
+            "data": {
+              "vendor": "Corvid",
+              "code": "escalation"
+            }
+          },
+          {
+            "id": "AWARD",
+            "claim": "Recommend Brisa: lowest leveled price 367,750; submittal verdict: approve; pre-qualification: flag",
+            "status": "recommendation",
+            "confidence": 0.4,
+            "sources": [
+              {
+                "doc": "bids/Brisa.txt",
+                "locator": "line 10",
+                "quote": "- Clinical laptop, 14 in, 250 units | 250 | $300,000"
+              },
+              {
+                "doc": "bids/Brisa.txt",
+                "locator": "line 11",
+                "quote": "- Docking stations | 250 | $25,000"
+              },
+              {
+                "doc": "bids/Brisa.txt",
+                "locator": "line 12",
+                "quote": "- On-site warranty service, 36 months | 1 | $14,000"
+              }
+            ],
+            "data": {
+              "vendor": "Brisa"
+            }
+          }
+        ],
+        "handoff": {
+          "required": true,
+          "reasons": [
+            "only one bid remains eligible after disqualifiers"
+          ]
+        },
+        "run": {
+          "latency_ms": 3,
+          "models": [],
+          "cost_usd": 0.0
+        }
+      }
+    },
+    "lead_time": {
+      "status": "done",
+      "input_hash": "ab0ee0d048f3583d",
+      "finished": "2026-12-06T10:51:58+00:00",
+      "output": {
+        "schema": "foreman.v1",
+        "agent": "lead_time",
+        "status": "ok",
+        "confidence": 0.66,
+        "result": {
+          "category": "laptop",
+          "as_of": "2026-12-07",
+          "n_records": 36,
+          "vendor": "Brisa",
+          "prediction": {
+            "basis": "vendor Brisa (14 orders)",
+            "days": {
+              "p10": 42,
+              "p50": 48,
+              "p90": 59
+            },
+            "weeks": {
+              "p10": 6.0,
+              "p50": 6.9,
+              "p90": 8.4
+            },
+            "delivery_dates": {
+              "p10": "2027-01-18",
+              "p50": "2027-01-24",
+              "p90": "2027-02-04"
+            },
+            "order_date": "2026-12-07"
+          },
+          "drivers": []
+        },
+        "findings": [
+          {
+            "id": "LT-RANGE",
+            "claim": "laptop: typically 6.9 weeks (p10 6, p90 8.4) based on vendor Brisa (14 orders)",
+            "status": "estimate",
+            "confidence": 0.66,
+            "sources": [
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 35",
+                "quote": "laptop,Brisa,2026-06-05,2026-07-25"
+              },
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 36",
+                "quote": "laptop,Brisa,2026-09-05,2026-11-03"
+              },
+              {
+                "doc": "lead_history.csv",
+                "locator": "row 37",
+                "quote": "laptop,Brisa,2026-09-25,2026-11-07"
+              }
+            ],
+            "data": {
+              "n": 14
+            }
+          }
+        ],
+        "handoff": {
+          "required": false,
+          "reasons": []
+        },
+        "run": {
+          "latency_ms": 0,
+          "models": [],
+          "cost_usd": 0.0
+        }
+      }
+    },
+    "risk": {
+      "status": "done",
+      "input_hash": "6fa551d689d44444",
+      "finished": "2026-12-06T10:51:58+00:00",
+      "output": {
+        "schema": "foreman.v1",
+        "agent": "delivery_risk",
+        "status": "ok",
+        "confidence": 0.61,
+        "result": {
+          "as_of": "2026-12-07",
+          "ranked": [
+            {
+              "po_id": "PO-3001",
+              "item": "48-port network switches, 30 units",
+              "vendor": "Quillon Networks",
+              "task": "Install network switches",
+              "need_on_site": "2027-02-20",
+              "promised": "2027-02-15",
+              "expected_arrival_p50": "2027-03-05",
+              "expected_arrival_p90": "2027-03-07",
+              "float_days_at_p90": -15,
+              "probability_late": 1.0,
+              "tier": "high",
+              "basis": "Quillon Networks own history (7 deliveries)",
+              "stale_days": null,
+              "actions": [
+                "Ask vendor for a written ship date this week and price an expedite",
+                "Check if the install task can be resequenced or an alternate source exists"
+              ],
+              "score": 1.1
+            },
+            {
+              "po_id": "PO-3002",
+              "item": "Wi-Fi 6E access points, 120 units",
+              "vendor": "Quillon Networks",
+              "task": "Install access points",
+              "need_on_site": "2027-03-05",
+              "promised": "2027-02-26",
+              "expected_arrival_p50": "2027-03-16",
+              "expected_arrival_p90": "2027-03-18",
+              "float_days_at_p90": -13,
+              "probability_late": 0.86,
+              "tier": "high",
+              "basis": "Quillon Networks own history (7 deliveries)",
+              "stale_days": null,
+              "actions": [
+                "Ask vendor for a written ship date this week and price an expedite",
+                "Check if the install task can be resequenced or an alternate source exists"
+              ],
+              "score": 0.957
+            },
+            {
+              "po_id": "PO-3003",
+              "item": "Charging carts, 20 units",
+              "vendor": "Dunmore",
+              "task": "Place charging carts on wards",
+              "need_on_site": "2027-03-20",
+              "promised": "2027-03-10",
+              "expected_arrival_p50": "2027-03-18",
+              "expected_arrival_p90": "2027-03-25",
+              "float_days_at_p90": -5,
+              "probability_late": 0.25,
+              "tier": "medium",
+              "basis": "Dunmore own history (8 deliveries)",
+              "stale_days": 36,
+              "actions": [
+                "Get a confirmed ship date and re-check weekly",
+                "No vendor update for 36 days: request status"
+              ],
+              "score": 0.45
+            },
+            {
+              "po_id": "PO-NEW",
+              "item": "laptop package (pending award)",
+              "vendor": "Brisa",
+              "task": "laptop package (pending award)",
+              "need_on_site": "2027-03-15",
+              "promised": "2027-01-25",
+              "expected_arrival_p50": "2027-02-06",
+              "expected_arrival_p90": "2027-02-11",
+              "float_days_at_p90": 32,
+              "probability_late": 0.0,
+              "tier": "low",
+              "basis": "Brisa own history (10 deliveries)",
+              "stale_days": null,
+              "actions": [],
+              "score": 0.0
+            }
+          ],
+          "summary": {
+            "high": 2,
+            "medium": 1,
+            "low": 1
+          }
+        },
+        "findings": [
+          {
+            "id": "RISK-PO-3001",
+            "claim": "48-port network switches, 30 units (PO-3001): 100% chance of arriving after 2027-02-20; p90 arrival 2027-03-07 leaves -15 days of float. Tier: high.",
+            "status": "high",
+            "confidence": 0.58,
+            "sources": [
+              {
+                "doc": "pos.csv",
+                "locator": "row 2",
+                "quote": "PO-3001,48-port network switches, 30 units,Quillon Networks,2027-02-15,open,5,2026-11-20"
+              },
+              {
+                "doc": "schedule.csv",
+                "locator": "row 2",
+                "quote": "W-110,Install network switches,2027-02-20,PO-3001"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 40",
+                "quote": "Quillon Networks,H-039,2025-04-20,2025-05-05"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 41",
+                "quote": "Quillon Networks,H-040,2025-11-15,2025-11-29"
+              }
+            ],
+            "data": {
+              "po_id": "PO-3001",
+              "probability_late": 1.0
+            }
+          },
+          {
+            "id": "RISK-PO-3002",
+            "claim": "Wi-Fi 6E access points, 120 units (PO-3002): 85% chance of arriving after 2027-03-05; p90 arrival 2027-03-18 leaves -13 days of float. Tier: high.",
+            "status": "high",
+            "confidence": 0.58,
+            "sources": [
+              {
+                "doc": "pos.csv",
+                "locator": "row 3",
+                "quote": "PO-3002,Wi-Fi 6E access points, 120 units,Quillon Networks,2027-02-26,open,5,2026-12-02"
+              },
+              {
+                "doc": "schedule.csv",
+                "locator": "row 3",
+                "quote": "W-120,Install access points,2027-03-05,PO-3002"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 40",
+                "quote": "Quillon Networks,H-039,2025-04-20,2025-05-05"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 41",
+                "quote": "Quillon Networks,H-040,2025-11-15,2025-11-29"
+              }
+            ],
+            "data": {
+              "po_id": "PO-3002",
+              "probability_late": 0.86
+            }
+          },
+          {
+            "id": "RISK-PO-3003",
+            "claim": "Charging carts, 20 units (PO-3003): 25% chance of arriving after 2027-03-20; p90 arrival 2027-03-25 leaves -5 days of float. Tier: medium.",
+            "status": "medium",
+            "confidence": 0.62,
+            "sources": [
+              {
+                "doc": "pos.csv",
+                "locator": "row 4",
+                "quote": "PO-3003,Charging carts, 20 units,Dunmore,2027-03-10,open,4,2026-11-01"
+              },
+              {
+                "doc": "schedule.csv",
+                "locator": "row 4",
+                "quote": "W-130,Place charging carts on wards,2027-03-20,PO-3003"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 32",
+                "quote": "Dunmore,H-031,2025-03-20,2025-03-19"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 33",
+                "quote": "Dunmore,H-032,2026-02-23,2026-02-21"
+              }
+            ],
+            "data": {
+              "po_id": "PO-3003",
+              "probability_late": 0.25
+            }
+          },
+          {
+            "id": "RISK-PO-NEW",
+            "claim": "laptop package (pending award) (PO-NEW): 0% chance of arriving after 2027-03-15; p90 arrival 2027-02-11 leaves 32 days of float. Tier: low.",
+            "status": "low",
+            "confidence": 0.68,
+            "sources": [
+              {
+                "doc": "pending_award",
+                "locator": "pending award",
+                "quote": "PO-NEW,laptop package (pending award),Brisa,2027-01-25,pending,7,2026-12-07,2027-03-15,W-310"
+              },
+              {
+                "doc": "pending_award",
+                "locator": "pending award",
+                "quote": "W-310,laptop package (pending award),2027-03-15,PO-NEW"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 13",
+                "quote": "Brisa,H-012,2026-02-14,2026-02-24"
+              },
+              {
+                "doc": "vendor_history.csv",
+                "locator": "row 14",
+                "quote": "Brisa,H-013,2025-06-12,2025-06-15"
+              }
+            ],
+            "data": {
+              "po_id": "PO-NEW",
+              "probability_late": 0.0
+            }
+          }
+        ],
+        "handoff": {
+          "required": false,
+          "reasons": []
+        },
+        "run": {
+          "latency_ms": 0,
+          "models": [],
+          "cost_usd": 0.0
+        }
+      }
+    },
+    "memo": {
+      "status": "done",
+      "input_hash": "752ab8f26021334d",
+      "finished": "2026-12-06T10:51:58+00:00",
+      "output": {
+        "headline": "Recommend Brisa at 367,750 leveled",
+        "decision": {
+          "vendor": "Brisa",
+          "leveled_total": 367750.0,
+          "budget": 400000,
+          "within_budget": true
+        },
+        "confidence": 0.4,
+        "why": [
+          "Lowest leveled price among eligible bids: 367,750 (quoted base 351,000 plus 16,750 to cover scope the bid leaves out)",
+          "Aster: leveled 326,500, out because submittal deviates from spec; failed vendor pre-qualification",
+          "Corvid: leveled 423,000, out because submittal deviates from spec"
+        ],
+        "risks": [
+          {
+            "severity": "medium",
+            "text": "Brisa does not address imaging and asset tagging (L3): hidden gap",
+            "sources": [
+              {
+                "doc": "bids/Brisa.txt",
+                "locator": "whole document",
+                "quote": "no line addresses this scope item"
+              }
+            ],
+            "from": "bid_leveling"
+          },
+          {
+            "severity": "medium",
+            "text": "Brisa excludes freight to site (L4)",
+            "sources": [
+              {
+                "doc": "bids/Brisa.txt",
+                "locator": "line 6",
+                "quote": "Delivery: 7 weeks FOB warehouse"
+              }
+            ],
+            "from": "bid_leveling"
+          },
+          {
+            "severity": "medium",
+            "text": "Brisa: 50% payable at order",
+            "sources": [
+              {
+                "doc": "bids/Brisa.txt",
+                "locator": "line 7",
+                "quote": "Payment: 50% on order, 50% net 30"
+              }
+            ],
+            "from": "bid_leveling"
+          },
+          {
+            "severity": "medium",
+            "text": "Brisa: Freight is not in the price (FOB / ex-works)",
+            "sources": [
+              {
+                "doc": "bids/Brisa.txt",
+                "locator": "line 6",
+                "quote": "Delivery: 7 weeks FOB warehouse"
+              }
+            ],
+            "from": "bid_leveling"
+          },
+          {
+            "severity": "medium",
+            "text": "Financial strength (current ratio): no evidence supplied for Brisa",
+            "sources": [
+              {
+                "doc": "dossier:Brisa",
+                "locator": "dossier",
+                "quote": "field absent"
+              }
+            ],
+            "from": "vendor_prequal"
+          }
+        ],
+        "other_projects_at_risk": [
+          {
+            "po_id": "PO-3001",
+            "item": "48-port network switches, 30 units",
+            "probability_late": 1.0,
+            "float_days_at_p90": -15
+          },
+          {
+            "po_id": "PO-3002",
+            "item": "Wi-Fi 6E access points, 120 units",
+            "probability_late": 0.86,
+            "float_days_at_p90": -13
+          }
+        ],
+        "lead_time_check": {
+          "quoted_weeks": 7.0,
+          "history_weeks": {
+            "p10": 6.0,
+            "p50": 6.9,
+            "p90": 8.4
+          },
+          "p50_date": "2027-01-24",
+          "p90_date": "2027-02-04",
+          "need_by": "2027-03-15",
+          "p90_after_need_by": false
+        },
+        "alternates": [],
+        "open_questions": [
+          "[bid_leveling] only one bid remains eligible after disqualifiers",
+          "[vendor_prequal Aster] Aster: no evidence for Financial strength (current ratio)",
+          "[vendor_prequal Aster] Aster fails pre-qualification: a person must confirm before excluding them",
+          "[vendor_prequal Brisa] Brisa: no evidence for Financial strength (current ratio)",
+          "[vendor_prequal Corvid] Corvid: no evidence for Financial strength (current ratio)"
+        ],
+        "next_actions": [
+          {
+            "action": "Send award notice to Brisa",
+            "status": "waiting_for_human_approval",
+            "irreversible": true
+          },
+          {
+            "action": "Request missing/unclear items from the supplier before order release",
+            "status": "ready_to_draft",
+            "irreversible": false
+          }
+        ],
+        "generated": "2026-12-06T10:51:58+00:00"
+      }
+    }
+  },
+  "gates": {
+    "award": {
+      "status": "pending",
+      "memo_hash": "242e422ba7682132",
+      "opened": "2026-12-06T10:51:58+00:00",
+      "vendor": "Brisa",
+      "question": "Approve awarding to Brisa?"
+    }
+  },
+  "started": "2026-12-06T10:51:58+00:00",
+  "finished": "2026-12-06T10:51:58+00:00"
+}

@@ -1,0 +1,49 @@
+{
+  "vendor": "Brisa",
+  "license": {
+    "value": {
+      "number": "RL-5531",
+      "expiry": "2027-12-31"
+    },
+    "source": {
+      "doc": "reseller_registry_extract.txt",
+      "locator": "line 1",
+      "quote": "RL-5531 Active, expires 12/31/2027"
+    }
+  },
+  "emr": {
+    "value": 0.92,
+    "year": 2025,
+    "source": {
+      "doc": "insurer_letter_2025.pdf",
+      "locator": "page 1",
+      "quote": "Experience modification rate 0.92"
+    }
+  },
+  "insurance": {
+    "value": {
+      "general_liability_usd": 5000000
+    },
+    "source": {
+      "doc": "coi_brisa.pdf",
+      "locator": "page 1",
+      "quote": "General liability each occurrence 5,000,000"
+    }
+  },
+  "years_in_business": {
+    "value": 14,
+    "source": {
+      "doc": "company_profile.pdf",
+      "locator": "page 2",
+      "quote": "Founded 2012"
+    }
+  },
+  "litigation": {
+    "value": [],
+    "source": {
+      "doc": "court_search_2026-11-18.txt",
+      "locator": "line 1",
+      "quote": "No cases found"
+    }
+  }
+}

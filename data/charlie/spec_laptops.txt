@@ -1,0 +1,13 @@
+SECTION 12 - END USER COMPUTING DEVICES
+SYNTHETIC SAMPLE SPEC written for the Foreman demo. Not a real project document.
+Project Charlie, 250 clinical laptops for a hospital network rollout
+A. Display size: minimum 14 in
+B. Memory: minimum 16 GB
+C. Storage capacity: minimum 512 GB
+D. Battery life: minimum 10 hours
+E. Weight: not more than 1.5 kg
+F. Processor cores: minimum 8
+G. Operating system: Windows 11 Pro
+H. Wireless: Wi-Fi 6E
+I. Warranty: minimum 36 months
+J. Delivery time: not more than 8 weeks

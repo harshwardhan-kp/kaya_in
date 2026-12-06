@@ -1,0 +1,8 @@
+task_id,name,duration_days,predecessors,po_id,start_no_earlier
+W-100,Ward cabling survey and fixes,30,,,2027-01-15
+W-110,Install network switches,10,W-100,PO-3001,
+W-120,Install access points,12,W-110,PO-3002,
+W-130,Place charging carts on wards,5,W-100,PO-3003,
+W-310,"Image, tag and stage laptops",15,,PO-NEW,
+W-320,Ward-by-ward laptop rollout,20,W-310;W-120;W-130,,
+W-500,Go-live,0,W-320,,

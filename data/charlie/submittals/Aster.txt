@@ -1,0 +1,13 @@
+ASTER 14 DATA SHEET, model A14-C
+SYNTHETIC SAMPLE for the Foreman demo.
+Screen size: 14 in
+RAM: 8 GB
+SSD: 512 GB
+Battery: 12 hours
+Weight: 1.3 kg
+CPU cores: 8
+OS: Windows 11 Pro
+Wireless: Wi-Fi 6E
+Warranty: 12 months
+Delivery: 5 weeks
+Exception: 16 GB memory available as a paid upgrade, 2 weeks added to delivery

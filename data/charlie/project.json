@@ -1,0 +1,60 @@
+{
+  "name": "Project Charlie, 250 clinical laptops (synthetic)",
+  "goal": "Order 250 clinical laptops by 2026-12-14 within budget, delivered by 2027-03-15",
+  "decision_date": "2026-12-07",
+  "as_of": "2026-12-07",
+  "need_by": "2027-03-15",
+  "budget": 400000,
+  "category": "laptop",
+  "spec": "spec_laptops.txt",
+  "task_for_award": {
+    "task_id": "W-310",
+    "name": "Image, tag and stage laptops",
+    "need_on_site": "2027-03-15",
+    "po_id": "PO-NEW"
+  },
+  "scope": [
+    {
+      "id": "L1",
+      "description": "Clinical laptops 250 units",
+      "keywords": [
+        "laptop",
+        "250"
+      ]
+    },
+    {
+      "id": "L2",
+      "description": "Docking stations",
+      "keywords": [
+        "docking"
+      ]
+    },
+    {
+      "id": "L3",
+      "description": "Imaging and asset tagging",
+      "keywords": [
+        "imaging",
+        "tagging"
+      ]
+    },
+    {
+      "id": "L4",
+      "description": "Freight to site"
+    },
+    {
+      "id": "L5",
+      "description": "On-site warranty service",
+      "keywords": [
+        "warranty",
+        "service"
+      ]
+    },
+    {
+      "id": "L6",
+      "description": "Spare units",
+      "keywords": [
+        "spare"
+      ]
+    }
+  ]
+}

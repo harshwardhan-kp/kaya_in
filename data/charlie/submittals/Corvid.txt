@@ -1,0 +1,12 @@
+CORVID Field 14 DATA SHEET, model CF14
+SYNTHETIC SAMPLE for the Foreman demo.
+Screen size: 14 in
+RAM: 32 GB
+SSD: 1 TB
+Battery: 14 hours
+Weight: 1.6 kg
+CPU cores: 10
+OS: Windows 11 Pro
+Wireless: Wi-Fi 6E
+Warranty: 48 months
+Delivery: 6 weeks

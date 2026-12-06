@@ -1,0 +1,23 @@
+{"ts": "2026-12-06T10:51:58+00:00", "event": "workflow_start", "goal": "Order 250 clinical laptops by 2026-12-14 within budget, delivered by 2027-03-15", "vendors": ["Aster", "Brisa", "Corvid"]}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "step_start", "step": "prequal", "input_hash": "e46680ec8d54d36c"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "specialist_call", "step": "prequal", "agent": "vendor_prequal", "status": "needs_human", "confidence": 0.75, "findings": 6, "handoff": ["Aster: no evidence for Financial strength (current ratio)", "Aster fails pre-qualification: a person must confirm before excluding them"], "schema_errors": [], "latency_ms": 1}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "specialist_call", "step": "prequal", "agent": "vendor_prequal", "status": "needs_human", "confidence": 0.75, "findings": 6, "handoff": ["Brisa: no evidence for Financial strength (current ratio)"], "schema_errors": [], "latency_ms": 0}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "specialist_call", "step": "prequal", "agent": "vendor_prequal", "status": "needs_human", "confidence": 0.75, "findings": 6, "handoff": ["Corvid: no evidence for Financial strength (current ratio)"], "schema_errors": [], "latency_ms": 0}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "step_done", "step": "prequal"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "step_start", "step": "compliance", "input_hash": "64d010e550c2a9b3"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "specialist_call", "step": "compliance", "agent": "spec_compliance", "status": "ok", "confidence": 0.95, "findings": 11, "handoff": [], "schema_errors": [], "latency_ms": 3}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "specialist_call", "step": "compliance", "agent": "spec_compliance", "status": "ok", "confidence": 0.95, "findings": 10, "handoff": [], "schema_errors": [], "latency_ms": 1}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "specialist_call", "step": "compliance", "agent": "spec_compliance", "status": "ok", "confidence": 0.95, "findings": 10, "handoff": [], "schema_errors": [], "latency_ms": 1}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "step_done", "step": "compliance"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "step_start", "step": "leveling", "input_hash": "c50c8340cacf0fa7"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "specialist_call", "step": "leveling", "agent": "bid_leveling", "status": "needs_human", "confidence": 0.4, "findings": 9, "handoff": ["only one bid remains eligible after disqualifiers"], "schema_errors": [], "latency_ms": 3}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "step_done", "step": "leveling"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "step_start", "step": "lead_time", "input_hash": "ab0ee0d048f3583d"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "specialist_call", "step": "lead_time", "agent": "lead_time", "status": "ok", "confidence": 0.66, "findings": 1, "handoff": [], "schema_errors": [], "latency_ms": 0}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "step_done", "step": "lead_time"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "step_start", "step": "risk", "input_hash": "6fa551d689d44444"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "specialist_call", "step": "risk", "agent": "delivery_risk", "status": "ok", "confidence": 0.61, "findings": 4, "handoff": [], "schema_errors": [], "latency_ms": 0}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "step_done", "step": "risk"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "step_not_needed", "step": "discovery", "reason": "recommended bid is clean and award delivery risk is not high"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "gate_opened", "gate": "award", "vendor": "Brisa"}
+{"ts": "2026-12-06T10:51:58+00:00", "event": "workflow_done", "gate": "pending"}

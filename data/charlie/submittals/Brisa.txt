@@ -1,0 +1,12 @@
+BRISA ProBook 14 DATA SHEET, model BP14
+SYNTHETIC SAMPLE for the Foreman demo.
+Screen size: 14 in
+RAM: 16 GB
+SSD: 512 GB
+Battery: 10.5 hours
+Weight: 1.45 kg
+CPU cores: 8
+OS: Windows 11 Pro
+Wireless: Wi-Fi 6E
+Warranty: 36 months
+Delivery: 7 weeks

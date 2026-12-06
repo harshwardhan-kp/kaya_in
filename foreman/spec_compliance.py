@@ -128,6 +128,17 @@ def _compare(req: Entry, sub: Entry) -> Tuple[str, str]:
                 return ("comply" if ok else "deviate", f"submittal {s:g} {sl[1]} {'is within' if ok else 'exceeds'} maximum {r:g} {rl[1]}")
             ok = abs(s - r) <= abs(r) * 0.01
             return ("comply" if ok else "deviate", f"submittal {s:g} {sl[1]} {'equals' if ok else 'differs from'} required {r:g} {rl[1]}")
+    # bare numbers with no unit on either side (for example 'Processor cores: minimum 8' vs '10')
+    bn = re.compile(r"^\s*([-+]?\d[\d,]*(?:\.\d+)?)\s*$")
+    mr, ms = bn.match(req_val), bn.match(sub.value)
+    if mr and ms:
+        r, sv = float(mr.group(1).replace(",", "")), float(ms.group(1).replace(",", ""))
+        if op == "ge":
+            return ("comply" if sv >= r else "deviate", f"submittal {sv:g} {'meets' if sv >= r else 'is below'} minimum {r:g}")
+        if op == "le":
+            return ("comply" if sv <= r else "deviate", f"submittal {sv:g} {'is within' if sv <= r else 'exceeds'} maximum {r:g}")
+        ok = abs(sv - r) <= max(abs(r) * 0.01, 1e-9)
+        return ("comply" if ok else "deviate", f"submittal {sv:g} {'equals' if ok else 'differs from'} required {r:g}")
     # categorical: every token of at least one alternative must appear in the submittal value
     alts = [a for a in re.split(r"\s+or\s+|;|/", req_val, flags=re.I) if a.strip()]
     sub_tokens = set(_cat_tokens(sub.value))
