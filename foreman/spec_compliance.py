@@ -189,9 +189,12 @@ def check_entries(reqs: List[Entry], subs: List[Entry], canonical: Optional[set]
                          "sources": [spec_src], "submittal_value": None})
             continue
         if match is None or score < 0.4:
-            rows.append({**base, "status": "missing", "confidence": 0.85,
+            # 0.85 only for labels from the fixed vocabulary (16/18 right on the public gold set, see evals/calibration.py).
+            # Free-text labels (generic mode) have no vocabulary to be sure the attribute is really absent rather than
+            # worded differently: on that path 'missing' was right in only a few % of rows (evals/results.md), so 0.35.
+            rows.append({**base, "status": "missing", "confidence": 0.85 if req.label in canonical else 0.35,
                          "explanation": "the submittal has no line for this requirement",
-                         "sources": [spec_src], "submittal_value": None})
+                         "sources": [spec_src], "submittal_value": None, "closest_match_score": round(score, 2)})
             continue
         sub_src = source(match.doc, f"line {match.line}", match.raw)
         if score < 0.6 or margin < 0.08:

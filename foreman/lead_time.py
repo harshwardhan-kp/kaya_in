@@ -37,6 +37,43 @@ def _range(recs: List[Dict[str, Any]], as_of) -> Dict[str, float]:
     return {q: weighted_quantile(vals, ws, p) for q, p in (("p10", 0.1), ("p50", 0.5), ("p90", 0.9))}
 
 
+def _small_sample(recs: List[Dict[str, Any]], pred: Dict[str, float]) -> Dict[str, float]:
+    """With few records the empirical p10..p90 is too narrow (6 points can not show the tails). Widen to a
+    Student-t style 80% interval, median +/- t * s * sqrt(1 + 1/n), and keep whichever band is wider."""
+    n = len(recs)
+    vals = [r["days"] for r in recs]
+    m = sum(vals) / n
+    sd = (sum((v - m) ** 2 for v in vals) / max(n - 1, 1)) ** 0.5
+    t90 = 1.282 + 0.97 / max(n - 1, 1)  # close to the Student-t 90th percentile for n-1 degrees of freedom
+    half = t90 * sd * (1 + 1 / n) ** 0.5
+    return {"p10": min(pred["p10"], pred["p50"] - half), "p50": pred["p50"], "p90": max(pred["p90"], pred["p50"] + half)}
+
+
+def _error_calibrated(recs: List[Dict[str, Any]], pred: Dict[str, float], as_of) -> Optional[Dict[str, Any]]:
+    """Calibrate the band on this history's own forecast errors (walk-forward, only data known at the time).
+
+    For each past order, predict its lead time from orders delivered before it was placed (same method as
+    `_range`), and record error = actual - predicted p50. If errors are consistently positive (lead times
+    lengthening, which a backward-looking estimate always under-states) the band is shifted and widened to the
+    empirical error quantiles. It is never made narrower than the plain band. Needs 6+ past forecasts."""
+    ordered = sorted(recs, key=lambda r: r["order"])
+    errs: List[float] = []
+    for i, r in enumerate(ordered):
+        known = [x for x in ordered if x["delivery"] < r["order"]]
+        if len(known) < MIN_RECORDS:
+            continue
+        errs.append(r["days"] - _range(known, r["order"])["p50"])
+    if len(errs) < 6:
+        return None
+    errs.sort()
+    q = lambda p: errs[min(len(errs) - 1, int(round(p * (len(errs) - 1))))]  # noqa: E731
+    p10, p50, p90 = pred["p50"] + q(0.1), pred["p50"] + q(0.5), pred["p50"] + q(0.9)
+    out = {"p10": min(pred["p10"], p10), "p50": max(pred["p50"], p50), "p90": max(pred["p90"], p90)}
+    if all(abs(out[k] - pred[k]) < 1 for k in out):
+        return None
+    return {"range": out, "n_past_forecasts": len(errs), "median_error_weeks": round(q(0.5) / 7, 1)}
+
+
 def run(history_csv: str, category: str, as_of: str, order_date: Optional[str] = None,
         vendor: Optional[str] = None, history_name: str = "lead_history.csv") -> Dict[str, Any]:
     t = Timer()
@@ -62,6 +99,14 @@ def run(history_csv: str, category: str, as_of: str, order_date: Optional[str] =
         basis_recs = vrecs
     elif vendor:
         reasons.append(f"vendor '{vendor}' has {len(vrecs)} order(s) in history (<4): used category-wide history instead")
+    pred = _small_sample(basis_recs, pred)
+    cal = _error_calibrated(basis_recs, pred, ao)
+    cal_note = None
+    if cal:
+        cal_note = {"unadjusted_weeks": {k: round(v / 7, 1) for k, v in pred.items()}, "n_past_forecasts": cal["n_past_forecasts"],
+                    "median_past_error_weeks": cal["median_error_weeks"]}
+        pred = cal["range"]
+        basis += ", band calibrated on this history's own past forecast errors"
     spread = (pred["p90"] - pred["p10"]) / max(pred["p50"], 1)
     conf = max(0.2, min(0.9, 0.5 + min(len(recs), 30) / 100 - spread * 0.4))
 
@@ -71,6 +116,7 @@ def run(history_csv: str, category: str, as_of: str, order_date: Optional[str] =
         "weeks": {k: round(v / 7, 1) for k, v in pred.items()},
         "delivery_dates": {k: iso(add_days(od, v)) for k, v in pred.items()} if od else None,
         "order_date": iso(od),
+        "error_calibration": cal_note,
     }
     src_all = [source(history_name, f"row {r['row']}", r["raw"]) for r in sorted(basis_recs, key=lambda r: r["delivery"])[-3:]]  # only rows behind the stated basis
     findings.append(finding("LT-RANGE",
