@@ -209,13 +209,15 @@ See [docs/CONFIDENCE.md](docs/CONFIDENCE.md): every rule that sets a confidence 
 PDF text comes from `pdftotext -layout` when present, with a pure-Python fallback for Flate-compressed text streams. Scanned PDFs return a warning and go to a person.
 From MCP or HTTP, `foreman/doc_tools.py` takes inline text or base64 PDF bytes (`document_ingest`, `document_check`); wiring into the tool registry is owned by the MCP batch.
 
-**Eval set.** 27 public documents listed by URL and SHA-256 in `evals/data/manifest.json` (not committed; `python evals/fetch.py` downloads and verifies). Gold labels are in `evals/data/gold.json`; `python evals/run_eval.py` writes `evals/results.md` and `evals/results.json`, and the table below is copied from `results.md`. Three splits:
+**Eval set.** 39 public documents listed by URL and SHA-256 in `evals/data/manifest.json` (not committed; `python evals/fetch.py` downloads and verifies). Gold labels are in `evals/data/gold.json`; `python evals/run_eval.py` writes `evals/results.md` and `evals/results.json`, and the table below is copied from `results.md`. Four splits:
 
 * **dev** (70 spec items, 6 bid cases, 54 bid items): switchboard specs (Northwestern, Texas State) against Siemens, Noark and Modular sheets; generator specs against Generac sheets; bids Myers/Banning, Quinn/Banning, Polarity/Holland, WPI/Webb, Cummins/Holland, Cummins/Ecorse. The code and rules were written and tuned against these. **The old "held-out" set (generator specs, last three bids) was contaminated** (seen in round 1, then used while tuning), so it was relabelled dev. Any older claim of a held-out score on it is withdrawn.
 * **seen** (22 spec items): UH chiller spec with the Trane CenTraVac catalog; Texas State pump spec with Grundfos CR; Texas State transformer spec with the ERMCO brochure. I read these documents while labelling and fixed two matcher bugs after the first run (4 of 22 became 6 of 22; first run kept in `evals/results_round2_first_run.json`). Not a clean held-out set.
 * **heldout** (23 spec items, 2 bids with 18 items): chosen and labelled after the rules were frozen, run once, no change afterwards. UH boiler spec with the Lochinvar KHB110N sheet; UMB rooftop unit spec with the Carrier 48/50FE product data; UMB variable frequency drive spec with the ABB ACH580 catalog; two Energy Systems Southeast generator quotes (Stonecrest and Stone Mountain, Georgia, public agenda attachments). The two bids come from the same vendor and format, so they are not independent. Full output of the single run: `evals/results_round2_true_heldout.json`. After it I changed one thing in `align.py` (a finished sentence followed by a new capitalised line now starts a new statement; found by a tool user on tiny inline text, not by looking at held-out errors). The table below is from the re-run after that change; headline held-out numbers are the same (7 of 23, 5 of 18), unlabelled generic findings went from 78 to 77. I looked at the system output only after the run. The gold labels were written from grep checks of the documents, one annotator (AI-assisted), and are small in number: treat the numbers as a rough guide.
 
-**What the true held-out run scored (generic mode, no vocabulary):** 7 of 23 spec items status-correct, 0 deviations found (0 of 0 gold deviations in this set, 3 wrong deviate calls), missing recall 6 of 14, 78 unlabelled findings in that first run. Bids (switchgear-vocabulary pipeline): 5 of 18 scope items correct; excluded precision 0.20 and recall 0.33 (1 of 3). On dev the same bid pipeline gets 37 of 54, so **the bid rules do not transfer to a different quote format**. The vocabulary pipeline gets 0 of 23 on the new spec categories (it only knows switchboards). These are the real numbers; they are weak.
+* **heldout2** (23 spec items in 3 new categories, 3 bids with 27 items): added later, labelled before any run, run once with the rules frozen (after the `heldout` fixes above). UH panelboards spec with the Square D NQ/NF/I-Line brochure; Northwestern air-handling-unit spec with the Trane Performance Climate Changer catalog; UH static UPS spec with the Vertiv Liebert APM brochure; bids from Total Energy Systems (Kohler, Dodgeville WI), IPS Power Systems (Kohler, Madeira Beach FL) and FM Power Systems (Westford MA), three different vendors and layouts. Output of the single run: `evals/results_round3_heldout2.json`. Scores: generic spec check 11 of 23 status-correct with 0 deviations found and 5 false deviate calls (gold has none), so **`deviate` is unreliable on new documents**; bid pipeline 13 of 27 scope items correct, excluded precision 0.60, recall 0.50.
+
+**What the first held-out run (`heldout`) scored (generic mode, no vocabulary):** 7 of 23 spec items status-correct, 0 deviations found (0 of 0 gold deviations in this set, 3 wrong deviate calls), missing recall 6 of 14, 78 unlabelled findings in that first run. Bids (switchgear-vocabulary pipeline): 5 of 18 scope items correct; excluded precision 0.20 and recall 0.33 (1 of 3). On dev the same bid pipeline gets 37 of 54, so **the bid rules do not transfer to a different quote format**. The vocabulary pipeline gets 0 of 23 on the new spec categories (it only knows switchboards). These are the real numbers; they are weak.
 
 * "Precision (all findings)" counts every system finding with no gold label as a false positive. "Gold items only" counts only labelled items. Generic mode reads every requirement sentence, so most of its findings are unlabelled.
 * `raw` feeds `pdftotext` output to the line-based specialist with no ingestion.
@@ -228,52 +230,72 @@ From MCP or HTTP, `foreman/doc_tools.py` takes inline text or base64 PDF bytes (
 |  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 2 / 9 |  |
 | spec_compliance | pipeline | heldout | 23 | deviate | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 23 |
 |  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 1 / 14 |  |
-| spec_compliance | pipeline | all | 115 | deviate | 0.50 | 0.60 | 0.25 | 3 / 3 / 9 | 32 / 106 |
-|  |  |  |  | missing | 0.59 | 0.80 | 0.32 | 16 / 11 / 34 |  |
+| spec_compliance | pipeline | heldout2 | 23 | deviate | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 23 |
+|  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 3 / 12 |  |
+| spec_compliance | pipeline | all | 138 | deviate | 0.50 | 0.60 | 0.25 | 3 / 3 / 9 | 32 / 129 |
+|  |  |  |  | missing | 0.53 | 0.80 | 0.26 | 16 / 14 / 46 |  |
 | spec_compliance | generic | dev | 70 | deviate | 0.00 | 0.00 | 0.00 | 0 / 3 / 9 | 12 / 61 |
-|  |  |  |  | missing | 0.03 | 0.54 | 0.26 | 7 / 269 / 20 |  |
+|  |  |  |  | missing | 0.03 | 0.54 | 0.26 | 7 / 268 / 20 |  |
 | spec_compliance | generic | seen | 22 | deviate | 0.00 | n/a | 0.00 | 0 / 2 / 3 | 6 / 22 |
-|  |  |  |  | missing | 0.05 | 0.60 | 0.33 | 3 / 60 / 6 |  |
+|  |  |  |  | missing | 0.05 | 1.00 | 0.33 | 3 / 59 / 6 |  |
 | spec_compliance | generic | heldout | 23 | deviate | 0.00 | n/a | n/a | 0 / 3 / 0 | 7 / 23 |
 |  |  |  |  | missing | 0.07 | 0.60 | 0.43 | 6 / 77 / 8 |  |
-| spec_compliance | generic | all | 115 | deviate | 0.00 | 0.00 | 0.00 | 0 / 8 / 12 | 25 / 106 |
-|  |  |  |  | missing | 0.04 | 0.57 | 0.32 | 16 / 406 / 34 |  |
+| spec_compliance | generic | heldout2 | 23 | deviate | 0.00 | n/a | n/a | 0 / 5 / 0 | 11 / 23 |
+|  |  |  |  | missing | 0.08 | 0.89 | 0.67 | 8 / 98 / 4 |  |
+| spec_compliance | generic | all | 138 | deviate | 0.00 | 0.00 | 0.00 | 0 / 13 / 12 | 36 / 129 |
+|  |  |  |  | missing | 0.05 | 0.69 | 0.39 | 24 / 502 / 38 |  |
 | spec_compliance | raw | dev | 70 | deviate | 0.00 | n/a | 0.00 | 0 / 2 / 9 | 3 / 61 |
 |  |  |  |  | missing | 0.00 | 0.19 | 0.11 | 3 / 810 / 24 |  |
 | spec_compliance | raw | seen | 22 | deviate | 0.00 | n/a | 0.00 | 0 / 3 / 3 | 0 / 22 |
 |  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 167 / 9 |  |
 | spec_compliance | raw | heldout | 23 | deviate | 0.00 | n/a | n/a | 0 / 15 / 0 | 0 / 23 |
 |  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 298 / 14 |  |
-| spec_compliance | raw | all | 115 | deviate | 0.00 | n/a | 0.00 | 0 / 20 / 12 | 3 / 106 |
-|  |  |  |  | missing | 0.00 | 0.19 | 0.06 | 3 / 1275 / 47 |  |
+| spec_compliance | raw | heldout2 | 23 | deviate | 0.00 | n/a | n/a | 0 / 4 / 0 | 0 / 23 |
+|  |  |  |  | missing | 0.00 | n/a | 0.00 | 0 / 274 / 12 |  |
+| spec_compliance | raw | all | 138 | deviate | 0.00 | n/a | 0.00 | 0 / 24 / 12 | 3 / 129 |
+|  |  |  |  | missing | 0.00 | 0.19 | 0.05 | 3 / 1549 / 59 |  |
 | bid_leveling | pipeline | dev | 54 | excluded | 0.65 | 0.65 | 0.96 | 22 / 12 / 1 | 37 / 54 |
 |  |  |  |  | not_addressed | 0.74 | 0.74 | 1.00 | 14 / 5 / 0 |  |
 | bid_leveling | pipeline | seen | 0 | excluded | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 0 |
 |  |  |  |  | not_addressed | n/a | n/a | n/a | 0 / 0 / 0 |  |
 | bid_leveling | pipeline | heldout | 18 | excluded | 0.20 | 0.20 | 0.33 | 1 / 4 / 2 | 5 / 18 |
 |  |  |  |  | not_addressed | 0.31 | 0.31 | 1.00 | 4 / 9 / 0 |  |
-| bid_leveling | pipeline | all | 72 | excluded | 0.59 | 0.59 | 0.88 | 23 / 16 / 3 | 42 / 72 |
-|  |  |  |  | not_addressed | 0.56 | 0.56 | 1.00 | 18 / 14 / 0 |  |
+| bid_leveling | pipeline | heldout2 | 27 | excluded | 0.60 | 0.60 | 0.50 | 3 / 2 / 3 | 13 / 27 |
+|  |  |  |  | not_addressed | 0.45 | 0.45 | 1.00 | 10 / 12 / 0 |  |
+| bid_leveling | pipeline | all | 99 | excluded | 0.59 | 0.59 | 0.81 | 26 / 18 / 6 | 55 / 99 |
+|  |  |  |  | not_addressed | 0.52 | 0.52 | 1.00 | 28 / 26 / 0 |  |
 | bid_leveling | raw | dev | 54 | excluded | 0.71 | 0.71 | 0.22 | 5 / 2 / 18 | 19 / 54 |
 |  |  |  |  | not_addressed | 0.30 | 0.30 | 1.00 | 14 / 33 / 0 |  |
 | bid_leveling | raw | seen | 0 | excluded | n/a | n/a | n/a | 0 / 0 / 0 | 0 / 0 |
 |  |  |  |  | not_addressed | n/a | n/a | n/a | 0 / 0 / 0 |  |
 | bid_leveling | raw | heldout | 18 | excluded | n/a | n/a | 0.00 | 0 / 0 / 3 | 4 / 18 |
 |  |  |  |  | not_addressed | 0.22 | 0.22 | 1.00 | 4 / 14 / 0 |  |
-| bid_leveling | raw | all | 72 | excluded | 0.71 | 0.71 | 0.19 | 5 / 2 / 21 | 23 / 72 |
-|  |  |  |  | not_addressed | 0.28 | 0.28 | 1.00 | 18 / 47 / 0 |  |
+| bid_leveling | raw | heldout2 | 27 | excluded | 0.00 | 0.00 | 0.00 | 0 / 1 / 6 | 10 / 27 |
+|  |  |  |  | not_addressed | 0.38 | 0.38 | 1.00 | 10 / 16 / 0 |  |
+| bid_leveling | raw | all | 99 | excluded | 0.62 | 0.62 | 0.16 | 5 / 3 / 27 | 33 / 99 |
+|  |  |  |  | not_addressed | 0.31 | 0.31 | 1.00 | 28 / 63 / 0 |  |
 
 **Confidence cap.** Text read from a PDF layout is never trusted fully, so `align.PDF_CONF_CAP = 0.55` caps every confidence on a PDF-based spec check. Why: uncapped, 12 matched gold items scored 0.7 or higher, and only 9 of them were right (table below). With the cap, none do. The cap makes the number less informative, not the answers better.
 
-Generic modeconfidence calibration (uncapped confidence of matched gold items, rows correct / rows):
+Generic mode confidence calibration (uncapped confidence of matched gold items, rows correct / rows):
 
 | Split | conf 0.0-0.5 | 0.5-0.7 | 0.7-1.0 |
 |---|---|---|---|
 | dev | 13 / 54 | 1 / 5 | 5 / 8 |
 | seen | 0 / 11 | 3 / 3 | 3 / 3 |
 | heldout | 2 / 13 | 4 / 7 | 1 / 1 |
+| heldout2 | 3 / 13 | 6 / 7 | 2 / 2 |
 
-Cap effect: with the PDF cap (0.55), rows at confidence >= 0.7 go from 12 to 0.
+Findings surfaced (generic mode). Before, every requirement row was a finding; now only comply and deviate rows are, and unclear and missing rows are one grouped handoff per pair:
+
+| Split | Pairs | Requirement rows (old findings) | Findings now |
+|---|---|---|---|
+| dev | 10 | 1213 | 48 |
+| seen | 3 | 296 | 28 |
+| heldout | 3 | 309 | 16 |
+| heldout2 | 3 | 509 | 30 |
+
+Cap effect: with the PDF cap (0.55), rows at confidence >= 0.7 go from 14 to 0.
 
 **Optional `llm_compare` (off by default).** `--llm` or `FOREMAN_LLM_URL` (any OpenAI-compatible endpoint) sends only `unclear` rows to a model to judge comply or deviate. A verdict is used only if it quotes a line that appears verbatim in both the datasheet and the lines sent; otherwise it is reported as rejected and ignored. It cannot create `missing`. Accepted rows are capped at confidence 0.5. It is **not measured**: it is tested with a fake model only, because no model endpoint was available to this eval run.
 
