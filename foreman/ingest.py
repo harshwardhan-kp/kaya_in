@@ -443,6 +443,18 @@ def finalize(entries: List[Dict[str, Any]], merge: bool) -> List[Dict[str, Any]]
     return out
 
 
+def check_documents_generic(spec_path: str, datasheet_path: str, vendor: Optional[str] = None) -> Dict[str, Any]:
+    """Any product category: no vocabulary. Sentence-level alignment with numeric-with-units comparison (foreman.align)."""
+    from . import align
+    sp = ingest_file(spec_path, "spec")
+    ds_raw = [pdf_to_text(datasheet_path, layout=True)[0], pdf_to_text(datasheet_path, layout=False)[0]] \
+        if datasheet_path.lower().endswith(".pdf") else [open(datasheet_path, encoding="utf-8", errors="replace").read()]
+    spec_raw = sp.get("raw", "")
+    env = align.run(spec_raw, ds_raw, spec_path, datasheet_path, vendor)
+    env["ingest"] = {"spec": {"method": sp.get("method")}, "datasheet": {"method": "pdftotext layout + reading order"}}
+    return env
+
+
 def check_documents(spec_path: str, datasheet_path: str, vendor: Optional[str] = None) -> Dict[str, Any]:
     """PDF/text spec + PDF/text datasheet -> a normal spec_compliance envelope, plus the ingestion reports.
     Requirements whose label comes from the fixed vocabulary are compared only with datasheet lines of the same label."""

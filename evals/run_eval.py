@@ -18,7 +18,7 @@ import json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from foreman import bid_leveling, ingest, spec_compliance  # noqa: E402
+from foreman import align, bid_leveling, ingest, spec_compliance  # noqa: E402
 
 CACHE = HERE / "cache"
 GOLD = json.loads((HERE / "data" / "gold.json").read_text())
@@ -39,6 +39,11 @@ def ingest_doc(doc_id, kind, vendor=None):
     return _cache[k]
 
 
+def layout_and_reading(doc_id):
+    p = pdf(doc_id)
+    return [ingest.pdf_to_text(p, layout=True)[0], ingest.pdf_to_text(p, layout=False)[0]]
+
+
 def raw_text(doc_id):
     return ingest.pdf_to_text(pdf(doc_id), layout=True)[0]
 
@@ -48,12 +53,18 @@ def score_spec(mode):
     rows = []  # per gold item: (split, gold, system_status)
     extra = []  # system findings that match no gold item: (split, status)
     for c in GOLD["spec_cases"]:
-        if mode == "pipeline":
+        if mode == "generic":
+            spec_t = raw_text(c["spec"])
+            res = align.run(spec_t, layout_and_reading(c["datasheet"]), c["spec"], c["datasheet"])["result"]
+            spec_t = ds_t = None
+        elif mode == "pipeline":
             spec_t = ingest_doc(c["spec"], "spec")["text"]
             ds_t = ingest_doc(c["datasheet"], "datasheet")["text"]
         else:
             spec_t, ds_t = raw_text(c["spec"]), raw_text(c["datasheet"])
-        if mode == "pipeline":
+        if mode == "generic":
+            pass
+        elif mode == "pipeline":
             res = spec_compliance.run(spec_t, ds_t, c["spec"], c["datasheet"], canonical=ingest.CANONICAL,
                                       list_valued=ingest.LIST_VALUED, soft=ingest.SOFT,
                                       mentioned=ingest.mention_checker(ingest_doc(c["datasheet"], "datasheet")["raw"]))["result"]
@@ -65,9 +76,9 @@ def score_spec(mode):
             sys_status = "not_found"
             if not it["label"].startswith("("):
                 for i, r in enumerate(reqs):
-                    if i in used:
+                    if i in used and mode != "generic":
                         continue
-                    lab_ok = ingest._canon_label(r["requirement"]) == it["label"] or r["requirement"].lower() == it["label"].lower()
+                    lab_ok = mode == "generic" or ingest._canon_label(r["requirement"]) == it["label"] or r["requirement"].lower() == it["label"].lower()
                     if lab_ok and re.search(it["value_re"], r["spec_value"], re.I):
                         sys_status = r["status"]; used.add(i); break
             rows.append((c["split"], it["gold"], sys_status, c["id"], it["key"]))
@@ -90,9 +101,10 @@ def spec_table(rows, extra, split):
     for cls in ("deviate", "missing"):
         tp = sum(1 for s, g, y, *_ in R if g == cls and y == cls)
         fn = sum(1 for s, g, y, *_ in R if g == cls and y != cls)
-        fp = sum(1 for s, g, y, *_ in R if g != cls and y == cls) + sum(1 for s, y, *_ in E if y == cls)
+        fp_gold = sum(1 for s, g, y, *_ in R if g != cls and y == cls)
+        fp = fp_gold + sum(1 for s, y, *_ in E if y == cls)
         p, r = prf(tp, fp, fn)
-        out[cls] = {"tp": tp, "fp": fp, "fn": fn, "precision": p, "recall": r}
+        out[cls] = {"tp": tp, "fp": fp, "fn": fn, "precision": p, "recall": r, "precision_gold_only": prf(tp, fp_gold, fn)[0]}
     scored = [x for x in R if x[1] in ("comply", "deviate", "missing")]
     out["status_accuracy"] = {"n": len(scored), "correct": sum(1 for s, g, y, *_ in scored if g == y)}
     out["gold_items"] = len(R)
@@ -140,9 +152,13 @@ def fmt(x):
 def main():
     results = {"spec_compliance": {}, "bid_leveling": {}}
     detail = {"spec_compliance": [], "bid_leveling": []}
-    for mode in ("pipeline", "raw"):
+    for mode in ("pipeline", "generic", "raw"):
         rows, extra = score_spec(mode)
         results["spec_compliance"][mode] = {sp: spec_table(rows, extra, sp) for sp in ("dev", "heldout", "all")}
+        results["spec_compliance"][mode]["extra_findings"] = {sp: sum(1 for x in extra if sp == "all" or x[0] == sp) for sp in ("dev", "heldout")}
+        if mode == "generic":
+            detail["spec_generic"] = [{"split": s, "case": c, "item": k, "gold": g, "system": y} for s, g, y, c, k in rows]
+            continue
         brows = score_bids(mode)
         results["bid_leveling"][mode] = {sp: bid_table(brows, sp) for sp in ("dev", "heldout", "all")}
         if mode == "pipeline":
@@ -154,7 +170,7 @@ def main():
     (HERE / "results.json").write_text(json.dumps({"summary": results, "detail": detail}, indent=1))
     md = ["| Specialist | Mode | Split | Gold items | Finding class | Precision | Recall | TP / FP / FN | Status accuracy |", "|---|---|---|---|---|---|---|---|---|"]
     for sp_name, key, classes in (("spec_compliance", "spec_compliance", ("deviate", "missing")), ("bid_leveling", "bid_leveling", ("excluded", "not_addressed"))):
-        for mode in ("pipeline", "raw"):
+        for mode in (("pipeline", "generic", "raw") if key == "spec_compliance" else ("pipeline", "raw")):
             for split in ("dev", "heldout", "all"):
                 t = results[key][mode][split]
                 for i, cls in enumerate(classes):

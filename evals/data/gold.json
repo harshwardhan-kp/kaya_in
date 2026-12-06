@@ -107,7 +107,8 @@
      "gold": "missing",
      "note": "Noark and Modular mention communication devices without a protocol."
     }
-   ]
+   ],
+   "origin": "round-1 dev"
   },
   {
    "id": "spec_nu_swbd__ds_noark_mxs",
@@ -178,7 +179,8 @@
      "gold": "unclear",
      "note": "Noark and Modular mention communication devices without a protocol."
     }
-   ]
+   ],
+   "origin": "round-1 dev"
   },
   {
    "id": "spec_nu_swbd__ds_modular_ul891",
@@ -249,7 +251,8 @@
      "gold": "unclear",
      "note": "Noark and Modular mention communication devices without a protocol."
     }
-   ]
+   ],
+   "origin": "round-1 dev"
   },
   {
    "id": "spec_txst_swbd__ds_siemens_rapidsbx",
@@ -306,7 +309,8 @@
      "gold": "missing",
      "note": "Requirement outside the extractor vocabulary. Siemens 'available unit space 28.75' is a size, not a 15 percent allowance."
     }
-   ]
+   ],
+   "origin": "round-1 dev"
   },
   {
    "id": "spec_txst_swbd__ds_noark_mxs",
@@ -363,7 +367,8 @@
      "gold": "missing",
      "note": "Requirement outside the extractor vocabulary. Siemens 'available unit space 28.75' is a size, not a 15 percent allowance."
     }
-   ]
+   ],
+   "origin": "round-1 dev"
   },
   {
    "id": "spec_txst_swbd__ds_modular_ul891",
@@ -420,11 +425,12 @@
      "gold": "missing",
      "note": "Requirement outside the extractor vocabulary. Siemens 'available unit space 28.75' is a size, not a 15 percent allowance."
     }
-   ]
+   ],
+   "origin": "round-1 dev"
   },
   {
    "id": "spec_nu_gen__ds_generac_sd175",
-   "split": "heldout",
+   "split": "dev",
    "spec": "spec_nu_gen",
    "datasheet": "ds_generac_sd175",
    "items": [
@@ -491,11 +497,12 @@
      "gold": "missing",
      "note": "Requirement outside the extractor vocabulary. Neither sheet states it."
     }
-   ]
+   ],
+   "origin": "round-1 held-out, used as dev from round 2"
   },
   {
    "id": "spec_nu_gen__ds_generac_md1000",
-   "split": "heldout",
+   "split": "dev",
    "spec": "spec_nu_gen",
    "datasheet": "ds_generac_md1000",
    "items": [
@@ -562,11 +569,12 @@
      "gold": "missing",
      "note": "Requirement outside the extractor vocabulary. Neither sheet states it."
     }
-   ]
+   ],
+   "origin": "round-1 held-out, used as dev from round 2"
   },
   {
    "id": "spec_txst_gen__ds_generac_sd175",
-   "split": "heldout",
+   "split": "dev",
    "spec": "spec_txst_gen",
    "datasheet": "ds_generac_sd175",
    "items": [
@@ -584,11 +592,12 @@
      "gold": "deviate",
      "note": "Both are Generac sets (MD1000 has a Perkins engine)."
     }
-   ]
+   ],
+   "origin": "round-1 held-out, used as dev from round 2"
   },
   {
    "id": "spec_txst_gen__ds_generac_md1000",
-   "split": "heldout",
+   "split": "dev",
    "spec": "spec_txst_gen",
    "datasheet": "ds_generac_md1000",
    "items": [
@@ -606,7 +615,8 @@
      "gold": "deviate",
      "note": "Both are Generac sets (MD1000 has a Perkins engine)."
     }
-   ]
+   ],
+   "origin": "round-1 held-out, used as dev from round 2"
   }
  ],
  "bid_cases": [
@@ -625,7 +635,8 @@
     "S8": "excluded",
     "S9": "not_addressed"
    },
-   "note": "Freight FOB destination, offloading included. Excludes field installation, start-up, field testing, commissioning, training, studies. No permits line."
+   "note": "Freight FOB destination, offloading included. Excludes field installation, start-up, field testing, commissioning, training, studies. No permits line.",
+   "origin": "round-1 dev"
   },
   {
    "split": "dev",
@@ -642,7 +653,8 @@
     "S8": "not_addressed",
     "S9": "included"
    },
-   "note": "Freight to jobsite included, offload by others. Budget price covers installation. Startup, basic demonstration, SCAQMD permit included. No studies or testing line."
+   "note": "Freight to jobsite included, offload by others. Budget price covers installation. Startup, basic demonstration, SCAQMD permit included. No studies or testing line.",
+   "origin": "round-1 dev"
   },
   {
    "split": "dev",
@@ -659,10 +671,11 @@
     "S8": "not_addressed",
     "S9": "not_addressed"
    },
-   "note": "Installation contractor scope. Arc flash study excluded. No line on freight, rigging, training, other studies, permits."
+   "note": "Installation contractor scope. Arc flash study excluded. No line on freight, rigging, training, other studies, permits.",
+   "origin": "round-1 dev"
   },
   {
-   "split": "heldout",
+   "split": "dev",
    "doc": "bid_wpi_webb",
    "vendor": "WPI",
    "gold": {
@@ -676,10 +689,11 @@
     "S8": "not_addressed",
     "S9": "excluded"
    },
-   "note": "Freight prepaid to jobsite, lifting support included. Startup and commissioning, third-party testing, permit fees excluded."
+   "note": "Freight prepaid to jobsite, lifting support included. Startup and commissioning, third-party testing, permit fees excluded.",
+   "origin": "round-1 held-out, used as dev from round 2"
   },
   {
-   "split": "heldout",
+   "split": "dev",
    "doc": "bid_cummins_holland",
    "vendor": "CumminsHolland",
    "gold": {
@@ -693,10 +707,11 @@
     "S8": "excluded",
     "S9": "excluded"
    },
-   "note": "FOB origin freight prepaid (terms). Offloading, rigging and installation by others. Start-up included, NETA by others, owner training not provided, coordination study not provided, permits not included."
+   "note": "FOB origin freight prepaid (terms). Offloading, rigging and installation by others. Start-up included, NETA by others, owner training not provided, coordination study not provided, permits not included.",
+   "origin": "round-1 held-out, used as dev from round 2"
   },
   {
-   "split": "heldout",
+   "split": "dev",
    "doc": "bid_cummins_ecorse",
    "vendor": "CumminsEcorse",
    "gold": {
@@ -710,8 +725,9 @@
     "S8": "excluded",
     "S9": "excluded"
    },
-   "note": "Delivery to jobsite priced. Otherwise same notes as the Holland quote."
+   "note": "Delivery to jobsite priced. Otherwise same notes as the Holland quote.",
+   "origin": "round-1 held-out, used as dev from round 2"
   }
  ],
- "annotation": "Labels written by one annotator (the engineer who built Foreman, an AI-assisted workflow) from reading the source documents, before the held-out cases were run. Not independently double-labelled. Items marked unclear are ones where a human reviewer could reasonably go either way; they are scored as 'not a deviate or missing finding'."
+ "annotation": "Labels written by one annotator (the engineer who built Foreman, an AI-assisted workflow) from reading the source documents, before the held-out cases were run. Not independently double-labelled. Items marked unclear are ones where a human reviewer could reasonably go either way; they are scored as 'not a deviate or missing finding'. Round 2: the round-1 held-out cases are now dev cases (they were seen). A fresh held-out set (new categories) was added after the generic matcher was frozen."
 }

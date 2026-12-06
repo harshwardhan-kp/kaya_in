@@ -7,7 +7,7 @@
   mcp                                            MCP server on stdio (for Amber or any MCP client)
   tool <name> <args.json>                        call one specialist directly
   ingest FILE [--kind spec|datasheet|bid] [--vendor NAME]   PDF or text -> normalised text + report
-  check-docs SPEC DATASHEET [--vendor NAME]      PDF/text spec + datasheet -> spec_compliance envelope
+  check-docs SPEC DATASHEET [--vendor NAME] [--mode generic|switchgear]   PDF/text spec + datasheet -> spec_compliance envelope
 """
 from __future__ import annotations
 
@@ -82,9 +82,11 @@ def main(argv=None) -> int:
         print(json.dumps({"method": res.get("method"), **res.get("report", {})}, indent=2), file=sys.stderr)
         return 0
     if cmd == "check-docs":
-        from .ingest import check_documents
+        from .ingest import check_documents, check_documents_generic
         vendor = a[a.index("--vendor") + 1] if "--vendor" in a else None
-        print(json.dumps(check_documents(a[1], a[2], vendor), indent=2))
+        mode = a[a.index("--mode") + 1] if "--mode" in a else "generic"
+        fn = check_documents if mode == "switchgear" else check_documents_generic
+        print(json.dumps(fn(a[1], a[2], vendor), indent=2))
         return 0
     print(__doc__)
     return 2
