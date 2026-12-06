@@ -13,7 +13,8 @@ from typing import Any, Dict, Optional
 
 from .registry import TOOLS, call
 
-PROTOCOL = "2025-06-18"
+SUPPORTED = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
+PROTOCOL = SUPPORTED[0]
 SERVER = {"name": "foreman-procurement-specialists", "version": "1.0.0"}
 
 WORKFLOW_TOOL = {
@@ -24,8 +25,10 @@ WORKFLOW_TOOL = {
 
 
 def tool_list() -> list:
-    out = [{"name": n, "description": t["description"], "inputSchema": t["schema"]} for n, t in TOOLS.items()]
-    out.append(WORKFLOW_TOOL)
+    out = [{"name": n, "description": t["description"], "inputSchema": t["schema"],
+            "annotations": {"readOnlyHint": True, "idempotentHint": True, "openWorldHint": bool(t.get("network"))}}
+           for n, t in TOOLS.items()]
+    out.append({**WORKFLOW_TOOL, "annotations": {"readOnlyHint": False, "idempotentHint": True, "openWorldHint": False}})
     return out
 
 
@@ -45,7 +48,9 @@ def handle(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return {"jsonrpc": "2.0", "id": mid, "error": {"code": code, "message": text}}
 
     if method == "initialize":
-        return ok({"protocolVersion": params.get("protocolVersion", PROTOCOL), "capabilities": {"tools": {}}, "serverInfo": SERVER})
+        # Version negotiation: answer with the client's version when we support it, else our latest.
+        asked = params.get("protocolVersion")
+        return ok({"protocolVersion": asked if asked in SUPPORTED else PROTOCOL, "capabilities": {"tools": {}}, "serverInfo": SERVER})
     if method == "ping":
         return ok({})
     if method == "tools/list":
@@ -63,7 +68,11 @@ def handle(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                 r.execute()
                 return ok(_result({"memo": r.state["steps"]["memo"]["output"], "gate": r.state["gates"]["award"]}))
             return ok(_result(call(name, args)))
-        except (KeyError, ValueError) as e:
+        except KeyError as e:
+            if name not in TOOLS and name != "run_procurement_workflow":
+                return err(-32602, f"unknown tool: {name}")  # protocol-level error per the MCP spec
+            return ok(_result({"error": f"missing or bad argument: {e}"}, True))
+        except ValueError as e:
             return ok(_result({"error": str(e)}, True))
         except Exception as e:  # never crash the server on a bad call
             return ok(_result({"error": f"{type(e).__name__}: {e}"}, True))
