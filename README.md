@@ -165,6 +165,7 @@ What it took, honestly: the first run, with no changes, handed 5 of 10 spec line
 
 * Parsing expects `label: value` text and the bid layout above. PDFs are converted by `foreman/ingest.py` (see the eval section for how well); scanned PDFs are not read. A messy layout becomes `unclear` or `missing` and goes to a person, it is not guessed.
 * Label matching uses a small domain vocabulary (short-circuit rating, ampacity, enclosure, and so on) plus token overlap. A new product family may need more vocabulary in `foreman/common.py`.
+* Real-document accuracy ceiling, measured (see the eval section): the vocabulary-free spec check is status-correct on about 25 to 50% of labelled items depending on the split, finds almost no deviations and makes false deviate calls on new documents; bid scope reading is correct on about 55% of items on documents it was not tuned on. Treat every document result as a lead for a person to check. The optional `llm_compare` step is not measured.
 * Lead-time and delay ranges are empirical quantiles of the supplied history, not a forecasting model.
 * `product_discovery` searches a catalogue you supply. `vendor_discovery` reads the open web but only produces leads for a person to verify; it skips PDFs and depends on a search engine that may block automated use.
 * No live ERP, email or project-software connectors. The award notice is a draft.
