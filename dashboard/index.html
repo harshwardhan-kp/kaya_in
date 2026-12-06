@@ -246,9 +246,10 @@ function render(){
   document.body.classList.toggle('noanim',qs.get('anim')==='off');
   const P=snap.project;
   let h=`<div class="goal"><span class="kick">Goal</span><span><b>${esc(P.goal)}</b></span></div>`;
-  if(!snap.ran){app.innerHTML=h+`<div class="card"><div class="empty"><h2>No run yet for ${esc(P.name)}</h2>Press <b>Run workflow</b>. Six specialists will check vendors, compare bids, test the submittals, predict lead times and rank delivery risk, then ask you for the award decision.</div></div>`;return}
+  if(!snap.ran && !(snap.steps&&Object.values(snap.steps).some(x=>x.status==='done'))){app.innerHTML=h+`<div class="card"><div class="empty"><h2>No run yet for ${esc(P.name)}</h2>Press <b>Run workflow</b>. Six specialists will check vendors, compare bids, test the submittals, predict lead times and rank delivery risk, then ask you for the award decision.</div></div>`;return}
   h+=pipe();
-  const main=sel==='memo'?memoView():agentView(sel);
+  const stopped=()=>`<div class="card"><div class="empty"><h2>Run stopped before the award memo</h2>The conductor halted partway (see the action log). Press <b>Run workflow</b> to start fresh, or use the crash-and-resume demo: finished steps are skipped, never repeated.</div></div>`;
+  const main=sel==='memo'?(snap.memo?memoView():stopped()):agentView(sel);
   const side=(sel==='memo'?compactMatrix():'')+gateView()+logView();
   h+=`<div class="grid"><div>${main}</div><div>${side}</div></div>`;
   app.innerHTML=h;
